@@ -13,7 +13,9 @@ const marques = defineCollection({
       accroche: z.string(),
       logo: image(),
       photos: z.array(z.object({ src: image(), alt: z.string() })).min(1),
-      /** Vrai tant que le texte de la fiche est un texte d'exemple. */
+      /** Site officiel de la marque, affiché en lien sur la fiche. */
+      site: z.url().optional(),
+      /** Vrai tant que le texte de la fiche attend la validation de la boutique. */
       provisoire: z.boolean().default(false),
     }),
 });
