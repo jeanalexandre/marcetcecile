@@ -1,16 +1,21 @@
 ---
 nom: XIT
 ordre: 4
-accroche: Des lignes graphiques et des teintes franches.
+accroche: Le design français de Lio, fabriqué dans trois ateliers en France.
 logo: ../../assets/marques/xit.png
 photos:
   - src: ../../assets/photos/xit-1.jpg
     alt: Monture verte XIT sur fond vert
   - src: ../../assets/photos/xit-2.jpg
     alt: Monture XIT
+site: https://www.xiteyewear.com/
 provisoire: true
 ---
 
-Texte d'exemple : présenter la marque en quelques phrases. D'où vient-elle, quel est son style, à qui la conseillez-vous ?
+XIT, c'est d'abord un homme : Lionel Bellet, dit Lio. Opticien de formation, il dessine des lunettes depuis 1995 et a fait de XIT une marque à part entière en 2012. La marque résume son approche en trois mots : l'élégance en essence.
 
-Ajouter ensuite ce que vous en dites en boutique : pourquoi vous l'avez choisie et quels modèles vous préférez.
+Son terrain de jeu : des montures asymétriques, des poèmes de Baudelaire gravés sur les branches, des modèles multicolores et quelques noms de montures franchement impertinents. Les collections s'appellent Wasabi, Sculpt, Josette, Combi, Como, Fanny, Slippy ou Lio, avec une ligne solaire.
+
+Toute la production est confiée à trois fabricants français, en Bourgogne, dans le Jura et dans les Landes.
+
+À compléter par la boutique : pourquoi vous avez choisi XIT, à qui vous la conseillez et les modèles que vous avez en ce moment.

@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 
 const { marque } = Astro.props;
 const { Content } = await render(marque);
-const { nom, accroche, logo, photos, provisoire } = marque.data;
+const { nom, accroche, logo, photos, provisoire, site: siteMarque } = marque.data;
 const nomCourt = nom.split(',')[0];
 ---
 <Layout
@@ -32,13 +32,18 @@ const nomCourt = nom.split(',')[0];
       <div class="duo__texte">
         <Image class="fiche__logo" src={logo} alt={`Logo ${nomCourt}`} width={180} />
         {provisoire ? (
-          <Provisoire aFournir="le texte de présentation de la marque">
+          <Provisoire aFournir="validation du texte et mot de la boutique sur la marque">
             <div class="prose"><Content /></div>
           </Provisoire>
         ) : (
           <div class="prose"><Content /></div>
         )}
-        <a class="bouton bouton--plein" href="/rendezvous/">Venir l’essayer</a>
+        <div class="fiche__actions">
+          <a class="bouton bouton--plein" href="/rendezvous/">Venir l’essayer</a>
+          {siteMarque && (
+            <a href={siteMarque} target="_blank" rel="noopener noreferrer">Site officiel de {nomCourt}</a>
+          )}
+        </div>
       </div>
       <div class="galerie galerie--egale">
         {photos.map((image, i) => (
@@ -63,6 +68,13 @@ const nomCourt = nom.split(',')[0];
 
   .fiche {
     align-items: start;
+  }
+
+  .fiche__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    align-items: center;
   }
 
   .fiche__logo {
