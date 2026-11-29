@@ -1,41 +1,144 @@
 ---
-// src/layouts/PageLayout.astro
+import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Decor from '../components/Decor.astro';
+import { site, estStaging } from '../config/site';
+import { saisons } from '../config/saisons';
+import { photo } from '../lib/photos';
 import '../styles/global.css';
-import ScrollToTop from '../components/ScrollToTop.astro';
-import Background from "../components/Background.astro";
-const { title, description } = Astro.props;
+
+// Charge tous les thèmes saisonniers présents (aucun pour l'instant).
+import.meta.glob('../styles/saisons/*.css', { eager: true });
+
+interface Props {
+  title: string;
+  description: string;
+  /** Empêche l'indexation de la page (404, pages légales…). */
+  noindex?: boolean;
+}
+const { title, description, noindex = false } = Astro.props;
+
+const canonique = new URL(Astro.url.pathname, Astro.site).href;
+const imagePartage = await getImage({
+  src: photo('facade'),
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  format: 'jpg',
+});
+const urlImagePartage = new URL(imagePartage.src, Astro.site).href;
+
+const donneesStructurees = {
+  '@context': 'https://schema.org',
+  '@type': 'Optician',
+  '@id': new URL('/#boutique', Astro.site).href,
+  name: site.nom,
+  description: site.description,
+  url: new URL('/', Astro.site).href,
+  image: urlImagePartage,
+  telephone: site.telephone.lien,
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.adresse.rue,
+    postalCode: site.adresse.codePostal,
+    addressLocality: site.adresse.ville,
+    addressCountry: site.adresse.pays,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: site.adresse.latitude,
+    longitude: site.adresse.longitude,
+  },
+  openingHoursSpecification: site.horaires.structure.map((plage) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: plage.jours,
+    opens: plage.ouverture,
+    closes: plage.fermeture,
+  })),
+  hasMap: site.liens.googleMaps,
+  sameAs: [site.liens.facebook, site.liens.instagram],
+  potentialAction: {
+    '@type': 'ReserveAction',
+    target: new URL('/rendezvous/', Astro.site).href,
+    name: 'Prendre rendez-vous',
+  },
+};
 ---
 <!doctype html>
 <html lang="fr">
 <head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width,initial-scale=1" />
-	<title>{title}</title>
-	<meta name="description" content={description} />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonique} />
+  {(noindex || estStaging) && <meta name="robots" content="noindex, nofollow" />}
 
-	<!-- Favicon principale (Google) -->
-	<link rel="icon" href="/favicon.ico">
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content={site.nom} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonique} />
+  <meta property="og:image" content={urlImagePartage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Façade de la boutique Marc & Cécile à Cambrai" />
+  <meta name="twitter:card" content="summary_large_image" />
 
-	<!-- Favicon PNG (fallback Google SERP) -->
-	<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <meta name="theme-color" content="#0e28a3" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
 
-	<!-- Apple -->
-	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(donneesStructurees)} />
 
-	<!-- PWA / Android -->
-	<link rel="manifest" href="/site.webmanifest">
-
+  {/* Thème saisonnier : pose data-saison sur <html> avant le premier rendu. */}
+  <script is:inline define:vars={{ saisons }}>
+    (function () {
+      if (!saisons.length) return;
+      var d = new Date();
+      var jour = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      var demande = new URLSearchParams(location.search).get('saison');
+      var active = null;
+      for (var i = 0; i < saisons.length; i++) {
+        var s = saisons[i];
+        var dansPeriode = s.debut <= s.fin ? jour >= s.debut && jour <= s.fin : jour >= s.debut || jour <= s.fin;
+        if (demande ? s.id === demande : dansPeriode) { active = s.id; break; }
+      }
+      if (active) document.documentElement.setAttribute('data-saison', active);
+    })();
+  </script>
 </head>
-<body class="antialiased">
-<Header />
-<main id="main-content" style="position:relative;">
-	<!--<BackgroundGrid />-->
-	<Background src="/brand/multi-waves.svg" size="250px" opacity="0.08" />
-	<slot />
-</main>
-<Footer />
-<ScrollToTop />
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <Header />
+  <main id="contenu">
+    <slot />
+  </main>
+  <Footer />
+  <Decor />
+  {estStaging && <p class="staging">Démonstration · blocs en pointillés = provisoires</p>}
 </body>
 </html>
+
+<style>
+  .staging {
+    position: fixed;
+    left: 0.5rem;
+    bottom: 0.5rem;
+    z-index: 60;
+    margin: 0;
+    padding: 0.3rem 0.6rem;
+    border: 1px dashed #c2410c;
+    border-radius: 0.3rem;
+    background: #fff1e7;
+    color: #7c2d12;
+    font-family: var(--police-cote);
+    font-size: 0.68rem;
+  }
+</style>

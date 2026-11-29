@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../config/site';
+---
+<Layout
+  title="Confidentialité et cookies | Marc & Cécile, opticien à Cambrai"
+  description="Politique de confidentialité du site marcetcecile.fr : aucune mesure d’audience, aucun cookie sans votre accord, services tiers chargés à la demande."
+  noindex
+>
+  <section class="bandeau">
+    <div class="conteneur bandeau__texte">
+      <h1>Confidentialité</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur conteneur--etroit prose">
+      <h2>Ce que le site collecte</h2>
+      <p>
+        Ce site ne contient ni formulaire, ni outil de mesure d’audience, ni publicité. Il ne dépose aucun
+        cookie de son propre fait.
+      </p>
+
+      <h2>Services tiers, chargés à votre demande</h2>
+      <p>Deux contenus externes ne sont chargés que lorsque vous cliquez sur le bouton correspondant :</p>
+      <ul>
+        <li>
+          <strong>L’agenda de prise de rendez-vous</strong>, fourni par Calendly. Les informations que vous
+          y saisissez (nom, adresse électronique, créneau) sont traitées par Calendly pour notre compte,
+          afin de gérer votre rendez-vous.
+        </li>
+        <li>
+          <strong>La carte</strong>, fournie par Google Maps.
+        </li>
+      </ul>
+      <p>
+        Ces services peuvent déposer leurs propres cookies une fois affichés. Votre choix est mémorisé sur
+        votre appareil pour vos prochaines visites. Pour revenir dessus, effacez les données de ce site
+        dans votre navigateur.
+      </p>
+
+      <h2>Hébergement</h2>
+      <p>
+        Le site est hébergé par GitHub Pages. Comme tout hébergeur, GitHub enregistre des journaux
+        techniques (dont l’adresse IP) pour assurer la sécurité du service.
+      </p>
+
+      <h2>Vos droits</h2>
+      <p>
+        Vous pouvez demander l’accès, la rectification ou la suppression des données vous concernant en
+        écrivant à <a href={`mailto:${site.email}`}>{site.email}</a>. Vous pouvez aussi adresser une
+        réclamation à la CNIL (<a href="https://www.cnil.fr/" rel="noopener noreferrer">cnil.fr</a>).
+      </p>
+    </div>
+  </section>
+</Layout>

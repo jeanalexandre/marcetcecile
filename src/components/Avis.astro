@@ -1,0 +1,110 @@
+---
+// Note Google et emplacements pour des avis choisis par la boutique.
+// La note et le nombre d'avis viennent de src/config/site.ts.
+// Aucun avis n'est inventé : les citations sont des emplacements à remplir.
+import Provisoire from './Provisoire.astro';
+import { site } from '../config/site';
+
+interface Props {
+  idTitre: string;
+}
+const { idTitre } = Astro.props;
+
+const emplacements = [
+  'Citation d’un avis Google sur l’accueil et le conseil.',
+  'Citation d’un avis Google sur une monture sur mesure.',
+  'Citation d’un avis Google sur l’examen de vue ou le suivi.',
+];
+---
+<div class="avis">
+  <div class="avis__note">
+    <p class="cote">Avis clients</p>
+    <h2 id={idTitre}>
+      <span class="avis__chiffre">{site.avisGoogle.note}<small>/5</small></span>
+      <span class="masque-visuel"> : </span>
+      la note que vous nous donnez
+    </h2>
+    <p>
+      {site.avisGoogle.nombre} avis sur Google, relevés en {site.avisGoogle.releve}.
+    </p>
+    <a class="lien-fleche" href={site.liens.googleMaps} target="_blank" rel="noopener noreferrer">Lire les avis sur Google</a>
+  </div>
+
+  <Provisoire aFournir="trois avis Google choisis, avec l’accord de leurs auteurs">
+    <ul class="avis__liste">
+      {emplacements.map((texte) => (
+        <li>
+          <blockquote>
+            <p>« {texte} »</p>
+            <footer>Prénom, mois et année</footer>
+          </blockquote>
+        </li>
+      ))}
+    </ul>
+  </Provisoire>
+</div>
+
+<style>
+  .avis {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .avis__note {
+    display: grid;
+    gap: 0.8rem;
+    justify-items: start;
+    align-content: start;
+  }
+
+  .avis__chiffre {
+    display: block;
+    font-size: clamp(3rem, 9vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--lien);
+    margin-bottom: 0.3rem;
+  }
+
+  .avis__chiffre small {
+    font-size: 0.4em;
+    font-weight: 600;
+    color: var(--texte-doux);
+  }
+
+  .avis__liste {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  blockquote {
+    margin: 0;
+    height: 100%;
+    display: grid;
+    gap: 0.75rem;
+    align-content: space-between;
+    padding: 1.25rem 1.4rem;
+    background: var(--fond);
+    border-radius: var(--rayon);
+    border-left: 6px solid var(--accent);
+  }
+
+  blockquote footer {
+    font-family: var(--police-cote);
+    font-size: 0.78rem;
+    color: var(--texte-doux);
+  }
+
+  @media (min-width: 52rem) {
+    .avis {
+      grid-template-columns: 1fr 2fr;
+      align-items: start;
+    }
+    .avis__liste {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

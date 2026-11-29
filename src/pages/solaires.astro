@@ -1,0 +1,101 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Provisoire from '../components/Provisoire.astro';
+import { site } from '../config/site';
+import { photo } from '../lib/photos';
+---
+<Layout
+  title="Lunettes de soleil de créateurs à Cambrai | Marc & Cécile"
+  description="Lunettes de soleil à Cambrai : solaires de créateurs pour adultes et enfants, à votre vue si besoin, chez Marc & Cécile, opticien indépendant et artisan lunetier."
+>
+  <section class="bandeau">
+    <div class="conteneur bandeau__grille">
+      <div class="bandeau__texte">
+        <p class="cote">Adultes et enfants · {site.ville}</p>
+        <h1>Lunettes <em>de soleil</em></h1>
+        <p class="chapo">
+          Des solaires de créateurs, à essayer en boutique. Elles peuvent être équipées de verres à votre vue.
+        </p>
+        <a class="bouton" href="/rendezvous/">Prendre rendez-vous</a>
+      </div>
+      <Image
+        class="photo photo--arche bandeau__visuel solaire"
+        src={photo('c-cile-1')}
+        alt="Monture solaire ronde de la collection maison, présentée sur un buste"
+        widths={[320, 480, 704]}
+        sizes="(min-width: 52rem) 22rem, 80vw"
+        loading="eager"
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-selection">
+    <div class="conteneur">
+      <div class="entete-section">
+        <p class="cote">La sélection</p>
+        <h2 id="titre-selection">Nos solaires</h2>
+      </div>
+      <Provisoire aFournir="les marques solaires réellement en boutique et des photos de modèles">
+        <div class="tuiles">
+          <div class="tuile" style="--tuile:var(--turquoise)">
+            <h3>Solaires de créateurs</h3>
+            <p>Texte d’exemple : les marques proposées en solaire et ce qui les distingue.</p>
+          </div>
+          <div class="tuile" style="--tuile:var(--bleu)">
+            <h3>Solaires à votre vue</h3>
+            <p>Texte d’exemple : verres correcteurs teintés, polarisés ou photochromiques.</p>
+          </div>
+          <div class="tuile" style="--tuile:var(--marine)">
+            <h3>Solaires sur mesure</h3>
+            <p>Texte d’exemple : une monture solaire fabriquée dans l’atelier, à vos mesures.</p>
+          </div>
+        </div>
+      </Provisoire>
+    </div>
+  </section>
+
+  <section class="section section--douce" aria-labelledby="titre-enfants">
+    <div class="conteneur duo duo--inverse">
+      <div class="duo__texte">
+        <p class="cote">Pour les plus jeunes</p>
+        <h2 id="titre-enfants">Des solaires pour les enfants</h2>
+        <p>
+          Nous proposons une sélection conçue pour les enfants, avec Very French Gangsters : des solaires
+          adaptées à tous les âges, avec de nombreuses formes et couleurs pour plaire à chacun.
+        </p>
+        <a class="lien-fleche" href="/marques/very-french-gangsters/">Découvrir Very French Gangsters</a>
+      </div>
+      <Image
+        class="photo enfants"
+        src={photo('very-french-gangsters-3')}
+        alt="Enfant portant des lunettes de soleil rondes et mangeant une glace"
+        widths={[320, 480, 640]}
+        sizes="(min-width: 52rem) 28rem, 100vw"
+      />
+    </div>
+  </section>
+
+  <section class="section section--forte" aria-labelledby="titre-rdv">
+    <div class="conteneur appel">
+      <div class="entete-section" style="margin:0">
+        <h2 id="titre-rdv">Venez les essayer</h2>
+        <p class="chapo">{site.adresse.rue}, {site.horaires.jours.toLowerCase()}.</p>
+      </div>
+      <div class="appel__actions">
+        <a class="bouton" href="/rendezvous/">Prendre rendez-vous</a>
+        <a class="bouton bouton--contour" href="/la-boutique/">Voir la boutique</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .solaire {
+    aspect-ratio: 4 / 5;
+  }
+
+  .enfants {
+    aspect-ratio: 4 / 3;
+  }
+</style>

@@ -1,0 +1,52 @@
+---
+// Dessin technique d'une monture avec ses cotes (calibre, pont, branche).
+// Purement décoratif. Les couleurs suivent le texte (trait) et l'accent (cotes).
+---
+<svg class="cotes" viewBox="0 0 320 196" aria-hidden="true">
+  <g class="cotes__verres">
+    <rect x="36" y="66" width="98" height="68" rx="28" />
+    <rect x="186" y="66" width="98" height="68" rx="28" />
+  </g>
+  <g class="cotes__monture">
+    <rect x="30" y="60" width="110" height="80" rx="34" />
+    <rect x="180" y="60" width="110" height="80" rx="34" />
+    <path d="M140 88 q20 -16 40 0" />
+  </g>
+  <g class="cotes__traits">
+    <path d="M30 36 h110 M30 30 v12 M140 30 v12" />
+    <path d="M140 162 h40 M140 156 v12 M180 156 v12" />
+    <path d="M30 184 h260 M30 178 v12 M290 178 v12" />
+  </g>
+  <g class="cotes__chiffres">
+    <text x="85" y="26" text-anchor="middle">52</text>
+    <text x="160" y="154" text-anchor="middle">18</text>
+    <text x="160" y="178" text-anchor="middle">branche 145</text>
+  </g>
+</svg>
+
+<style>
+  .cotes {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .cotes__monture {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+  }
+  .cotes__verres {
+    fill: var(--accent);
+    opacity: 0.28;
+  }
+  .cotes__traits {
+    fill: none;
+    stroke: var(--cote-couleur, var(--accent));
+    stroke-width: 1;
+  }
+  .cotes__chiffres {
+    font-family: var(--police-cote);
+    font-size: 11px;
+    fill: var(--cote-couleur, var(--accent));
+  }
+</style>

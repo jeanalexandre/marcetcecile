@@ -1,6 +1,6 @@
 {
-  "name": "Marc & Cécile",
-  "short_name": "Marc&Cécile",
+  "name": "Marc & Cécile, opticien à Cambrai",
+  "short_name": "Marc & Cécile",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -13,7 +13,8 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#ffffff",
+  "theme_color": "#0e28a3",
   "background_color": "#ffffff",
-  "display": "standalone"
+  "display": "browser",
+  "lang": "fr"
 }

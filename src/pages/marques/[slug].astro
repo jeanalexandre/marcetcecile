@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Provisoire from '../../components/Provisoire.astro';
+import { site } from '../../config/site';
+
+export async function getStaticPaths() {
+  const marques = await getCollection('marques');
+  return marques.map((marque) => ({ params: { slug: marque.id }, props: { marque } }));
+}
+
+const { marque } = Astro.props;
+const { Content } = await render(marque);
+const { nom, accroche, logo, photos, provisoire } = marque.data;
+const nomCourt = nom.split(',')[0];
+---
+<Layout
+  title={`${nomCourt} à Cambrai | Marc & Cécile, opticien`}
+  description={`Lunettes ${nomCourt} à Cambrai chez Marc & Cécile, opticien indépendant. ${accroche}`}
+>
+  <section class="bandeau">
+    <div class="conteneur bandeau__texte">
+      <p class="cote"><a href="/marques/">Marques</a></p>
+      <h1>{nom}</h1>
+      <p class="chapo">{accroche}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur duo fiche">
+      <div class="duo__texte">
+        <Image class="fiche__logo" src={logo} alt={`Logo ${nomCourt}`} width={180} />
+        {provisoire ? (
+          <Provisoire aFournir="le texte de présentation de la marque">
+            <div class="prose"><Content /></div>
+          </Provisoire>
+        ) : (
+          <div class="prose"><Content /></div>
+        )}
+        <a class="bouton bouton--plein" href="/rendezvous/">Venir l’essayer</a>
+      </div>
+      <div class="galerie galerie--egale">
+        {photos.map((image, i) => (
+          <Image class="photo" src={image.src} alt={image.alt} widths={[320, 480, 800]} sizes={photos.length % 2 === 1 && i === photos.length - 1 ? '(min-width: 52rem) 34rem, 100vw' : '(min-width: 52rem) 17rem, 50vw'} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--douce">
+    <div class="conteneur appel">
+      <p class="chapo">En boutique au {site.adresse.rue}, {site.horaires.jours.toLowerCase()}.</p>
+      <a class="lien-fleche" href="/marques/">Toutes les marques</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .bandeau .cote a {
+    color: inherit;
+  }
+
+  .fiche {
+    align-items: start;
+  }
+
+  .fiche__logo {
+    width: 9rem;
+    height: auto;
+    max-height: 5rem;
+    object-fit: contain;
+    object-position: left center;
+  }
+</style>

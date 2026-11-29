@@ -1,7 +1,138 @@
 ---
+import { navigation, site } from '../config/site';
 ---
-<footer class="bg-white border-t mt-16">
-  <div class="container-max py-8 text-center text-sm text-gray-600">
-    © {new Date().getFullYear()} Marc & Cécile — Opticien & Artisan Lunetier, Cambrai
+<footer class="pied">
+  <span data-decor="pied" aria-hidden="true"></span>
+  <div class="conteneur pied__grille">
+    <div class="pied__marque">
+      <span class="pied__logo" role="img" aria-label={site.nom}></span>
+      <p>{site.metier} à {site.ville}.</p>
+      <ul class="pied__reseaux">
+        <li><a href={site.liens.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href={site.liens.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>
+      </ul>
+    </div>
+
+    <dl class="infos">
+      <div>
+        <dt>Adresse</dt>
+        <dd>
+          {site.adresse.rue}<br />
+          {site.adresse.codePostal} {site.adresse.ville}<br />
+          <a href={site.liens.googleMaps} target="_blank" rel="noopener noreferrer">Itinéraire</a>
+        </dd>
+      </div>
+      <div>
+        <dt>Contact</dt>
+        <dd>
+          <a href={`tel:${site.telephone.lien}`}>{site.telephone.affichage}</a><br />
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </dd>
+      </div>
+    </dl>
+
+    <dl class="infos">
+      <div>
+        <dt>Horaires</dt>
+        <dd>
+          {site.horaires.jours}<br />
+          {site.horaires.plages.map((plage) => <>{plage}<br /></>)}
+          <small>{site.horaires.fermeture}</small>
+        </dd>
+      </div>
+    </dl>
+
+    <nav aria-label="Pied de page">
+      <ul class="pied__liens">
+        {navigation.map((lien) => <li><a href={lien.href}>{lien.libelle}</a></li>)}
+        <li><a href="/rendezvous/">Prendre rendez-vous</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="conteneur pied__bas">
+    <p>© {new Date().getFullYear()} {site.nom}</p>
+    <ul>
+      <li><a href="/mentions-legales/">Mentions légales</a></li>
+      <li><a href="/confidentialite/">Confidentialité</a></li>
+    </ul>
   </div>
 </footer>
+
+<style>
+  .pied {
+    position: relative;
+    background: var(--fond-profond);
+    color: var(--sur-fort-doux);
+    padding-block: clamp(2.5rem, 6vw, 4rem) 1.5rem;
+    font-size: 0.97rem;
+  }
+
+  .pied a {
+    color: var(--sur-fort);
+  }
+
+  .pied a:hover {
+    color: var(--accent);
+  }
+
+  .pied__grille {
+    position: relative;
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  }
+
+  .pied__marque {
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
+  }
+
+  .pied__logo {
+    display: block;
+    width: 9rem;
+    aspect-ratio: 1364 / 902;
+    background: var(--sur-fort);
+    -webkit-mask: url('/brand/logo-3.svg') left center / contain no-repeat;
+    mask: url('/brand/logo-3.svg') left center / contain no-repeat;
+  }
+
+  .pied ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pied__reseaux {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  .pied__liens {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .pied small {
+    font-size: 0.85rem;
+  }
+
+  .pied__bas {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    justify-content: space-between;
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--filet-sur-fort);
+    font-size: 0.88rem;
+  }
+
+  .pied__bas ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+</style>

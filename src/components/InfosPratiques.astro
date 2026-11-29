@@ -1,0 +1,75 @@
+---
+// Adresse, horaires, contact et carte (chargée au clic).
+import ChargeAuClic from './ChargeAuClic.astro';
+import { site } from '../config/site';
+
+interface Props {
+  idTitre: string;
+  titre?: string;
+}
+const { idTitre, titre = 'Nous trouver' } = Astro.props;
+---
+<div class="pratique">
+  <div class="pratique__texte">
+    <p class="cote">Infos pratiques</p>
+    <h2 id={idTitre}>{titre}</h2>
+    <dl class="infos">
+      <div>
+        <dt>Adresse</dt>
+        <dd>
+          {site.adresse.rue}<br />
+          {site.adresse.codePostal} {site.adresse.ville}
+        </dd>
+      </div>
+      <div>
+        <dt>Horaires</dt>
+        <dd>
+          {site.horaires.jours}<br />
+          {site.horaires.plages.join(' et ')}<br />
+          {site.horaires.fermeture}
+        </dd>
+      </div>
+      <div>
+        <dt>Contact</dt>
+        <dd>
+          <a href={`tel:${site.telephone.lien}`}>{site.telephone.affichage}</a><br />
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </dd>
+      </div>
+    </dl>
+    <a class="bouton bouton--contour" href={site.liens.googleMaps} target="_blank" rel="noopener noreferrer">
+      Itinéraire sur Google Maps
+    </a>
+  </div>
+
+  <ChargeAuClic
+    type="carte"
+    url={site.liens.carteIntegree}
+    titre="Carte : Marc & Cécile, 23 avenue de la Victoire à Cambrai"
+    bouton="Afficher la carte"
+    lien={site.liens.googleMaps}
+    libelleLien="Ouvrir dans Google Maps"
+    fournisseur="Google Maps"
+  />
+</div>
+
+<style>
+  .pratique {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .pratique__texte {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    align-content: start;
+  }
+
+  @media (min-width: 52rem) {
+    .pratique {
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+    }
+  }
+</style>

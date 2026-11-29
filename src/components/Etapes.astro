@@ -1,0 +1,131 @@
+---
+// Les cinq étapes du sur-mesure.
+// - variante « resume » : une frise compacte (accueil)
+// - variante « detail » : une étape par ligne, avec texte et photo
+import { Image } from 'astro:assets';
+import { etapes } from '../config/etapes';
+import { photo } from '../lib/photos';
+
+interface Props {
+  variante?: 'resume' | 'detail';
+}
+const { variante = 'resume' } = Astro.props;
+---
+{variante === 'resume' ? (
+  <ol class="frise">
+    {etapes.map((etape, i) => (
+      <li>
+        <span class="frise__numero">Étape {i + 1}</span>
+        <span class="frise__titre">{etape.court}</span>
+      </li>
+    ))}
+  </ol>
+) : (
+  <ol class="parcours">
+    {etapes.map((etape, i) => (
+      <li class="parcours__etape">
+        <span class="parcours__numero" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <div class="parcours__texte">
+          <h3><span class="masque-visuel">Étape {i + 1} : </span>{etape.titre}</h3>
+          <p>{etape.texte}</p>
+        </div>
+        <Image
+          class="photo parcours__photo"
+          src={photo(etape.photo)}
+          alt={etape.alt}
+          widths={[320, 480, 640]}
+          sizes="(min-width: 52rem) 18rem, 100vw"
+        />
+      </li>
+    ))}
+  </ol>
+)}
+
+<style>
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Frise compacte */
+  .frise {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    border-top: 2px solid currentColor;
+  }
+
+  .frise li {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.9rem 1rem 1rem 0;
+    font-weight: 700;
+  }
+
+  .frise__numero {
+    font-family: var(--police-cote);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* Parcours détaillé */
+  .parcours {
+    display: grid;
+    gap: 0;
+    counter-reset: etape;
+  }
+
+  .parcours__etape {
+    display: grid;
+    gap: 1rem;
+    padding-block: 1.75rem;
+    border-top: 1.5px solid var(--filet);
+  }
+
+  .parcours__etape:last-child {
+    border-bottom: 1.5px solid var(--filet);
+  }
+
+  .parcours__numero {
+    font-family: var(--police-cote);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--lien);
+  }
+
+  .parcours__numero::before {
+    content: "Étape ";
+    text-transform: uppercase;
+  }
+
+  .parcours__texte {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .parcours__texte h3 {
+    font-size: 1.25rem;
+  }
+
+  .parcours__texte p {
+    color: var(--texte-doux);
+    max-width: 34rem;
+  }
+
+  .parcours__photo {
+    aspect-ratio: 3 / 2;
+  }
+
+  @media (min-width: 52rem) {
+    .parcours__etape {
+      grid-template-columns: 7rem 1fr 18rem;
+      align-items: center;
+      gap: 2rem;
+    }
+  }
+</style>

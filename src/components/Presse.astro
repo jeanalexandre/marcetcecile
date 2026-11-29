@@ -1,0 +1,49 @@
+---
+// « On parle de nous » : reportages consacrés à la boutique.
+// Les deux reportages existent (ils figurent sur la fiche Google), mais leurs
+// liens et leurs dates restent à fournir : le bloc est donc provisoire.
+import Provisoire from './Provisoire.astro';
+
+interface Props {
+  idTitre: string;
+}
+const { idTitre } = Astro.props;
+
+const reportages = [
+  { media: 'Made in Nord', sujet: 'Reportage sur nos lunettes fabriquées à Cambrai.' },
+  { media: 'Le Petit Reportage', sujet: 'Reportage dans l’atelier de la boutique.' },
+];
+---
+<div class="entete-section">
+  <p class="cote">On parle de nous</p>
+  <h2 id={idTitre}>L’atelier vu par les médias</h2>
+</div>
+
+<Provisoire aFournir="lien, date et description exacte de chaque reportage">
+  <ul class="presse">
+    {reportages.map((reportage) => (
+      <li class="tuile">
+        <h3>{reportage.media}</h3>
+        <p>{reportage.sujet}</p>
+        <p class="presse__lien">Lien vers la vidéo à ajouter</p>
+      </li>
+    ))}
+  </ul>
+</Provisoire>
+
+<style>
+  .presse {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+  }
+
+  .presse__lien {
+    font-family: var(--police-cote);
+    font-size: 0.78rem !important;
+    margin-top: 0.4rem;
+  }
+</style>

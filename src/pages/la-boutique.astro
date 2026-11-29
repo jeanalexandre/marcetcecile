@@ -1,0 +1,123 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import InfosPratiques from '../components/InfosPratiques.astro';
+import Presse from '../components/Presse.astro';
+import Provisoire from '../components/Provisoire.astro';
+import { site } from '../config/site';
+import { photo } from '../lib/photos';
+import cecile from '../assets/equipe/cecile.jpg';
+import marc from '../assets/equipe/marc.jpg';
+---
+<Layout
+  title="La boutique : opticien avenue de la Victoire à Cambrai | Marc & Cécile"
+  description="La boutique Marc & Cécile, 23 avenue de la Victoire à Cambrai : un showroom décoré par des artistes locaux, une salle d’examen de vue et un atelier de fabrication. Horaires et accès."
+>
+  <section class="bandeau">
+    <div class="conteneur bandeau__grille">
+      <div class="bandeau__texte">
+        <p class="cote">{site.adresse.rue} · {site.ville}</p>
+        <h1>La <em>boutique</em></h1>
+        <p class="chapo">
+          Un espace lumineux et chaleureux en plein centre de Cambrai, décoré par des artistes locaux.
+        </p>
+      </div>
+      <Image
+        class="photo photo--arche bandeau__visuel fresque"
+        src={photo('boutique-interieur-2')}
+        alt="La fresque colorée de la boutique, au-dessus d’un canapé en cuir"
+        widths={[320, 480, 766]}
+        sizes="(min-width: 52rem) 22rem, 80vw"
+        loading="eager"
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-lieu">
+    <div class="conteneur">
+      <div class="entete-section">
+        <p class="cote">Le lieu</p>
+        <h2 id="titre-lieu">Showroom, salle d’examen et atelier</h2>
+        <p class="chapo">
+          Tout se passe au même endroit : vous essayez les montures, nous contrôlons votre vue, et nous
+          fabriquons dans l’atelier.
+        </p>
+      </div>
+      <div class="galerie galerie--trois">
+        <Image class="photo" src={photo('facade')} alt="Façade bleue de la boutique Marc & Cécile" widths={[320, 480, 800]} sizes="(min-width: 40rem) 22rem, 100vw" />
+        <Image class="photo" src={photo('boutique-interieur-3')} alt="Bureaux d’essayage et présentoirs de montures" widths={[320, 480, 766]} sizes="(min-width: 40rem) 22rem, 50vw" />
+        <Image class="photo" src={photo('atelier')} alt="L’atelier de fabrication des montures" widths={[320, 480, 766]} sizes="(min-width: 40rem) 22rem, 50vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--douce" aria-labelledby="titre-histoire">
+    <div class="conteneur duo">
+      <div class="duo__texte">
+        <p class="cote">L’histoire</p>
+        <h2 id="titre-histoire">Marc et Cécile</h2>
+        <Provisoire aFournir="l’histoire de la boutique : parcours, date d’ouverture, artistes de la fresque">
+          <div class="prose">
+            <p>Texte d’exemple : qui sont Marc et Cécile, leur parcours, pourquoi ils ont ouvert la boutique à Cambrai et choisi de fabriquer leurs propres montures.</p>
+            <p>Texte d’exemple : un mot sur la fresque et les artistes locaux qui ont décoré le lieu.</p>
+          </div>
+        </Provisoire>
+      </div>
+      <ul class="portraits">
+        <li>
+          <Image class="photo" src={cecile} alt="Portrait de Cécile" widths={[200, 368]} sizes="12rem" />
+          <h3>Cécile</h3>
+          <p>Opticienne diplômée</p>
+        </li>
+        <li>
+          <Image class="photo" src={marc} alt="Portrait de Marc" widths={[200, 400]} sizes="12rem" />
+          <h3>Marc</h3>
+          <p>Opticien</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-presse">
+    <div class="conteneur">
+      <Presse idTitre="titre-presse" />
+    </div>
+  </section>
+
+  <section class="section section--douce" aria-labelledby="titre-infos">
+    <div class="conteneur">
+      <InfosPratiques idTitre="titre-infos" titre="Horaires et accès" />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .fresque {
+    aspect-ratio: 4 / 5;
+  }
+
+  .portraits {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .portraits :global(img) {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    max-width: 12rem;
+    margin: 0 auto 0.75rem;
+  }
+
+  .portraits p {
+    font-family: var(--police-cote);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--lien);
+  }
+</style>

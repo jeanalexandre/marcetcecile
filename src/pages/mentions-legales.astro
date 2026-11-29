@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Provisoire from '../components/Provisoire.astro';
+import { site } from '../config/site';
+---
+<Layout
+  title="Mentions légales | Marc & Cécile, opticien à Cambrai"
+  description="Mentions légales du site marcetcecile.fr : éditeur, hébergeur et propriété intellectuelle."
+  noindex
+>
+  <section class="bandeau">
+    <div class="conteneur bandeau__texte">
+      <h1>Mentions légales</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur conteneur--etroit prose">
+      <h2>Éditeur du site</h2>
+      <Provisoire aFournir="raison sociale, forme juridique, capital, SIRET, RCS, TVA, directeur de la publication, numéro ADELI ou RPPS">
+        <ul>
+          <li>Raison sociale et forme juridique : à compléter</li>
+          <li>Capital social : à compléter</li>
+          <li>SIRET et RCS : à compléter</li>
+          <li>Numéro de TVA intracommunautaire : à compléter</li>
+          <li>Directeur de la publication : à compléter</li>
+        </ul>
+      </Provisoire>
+      <p>
+        {site.nom}<br />
+        {site.adresse.rue}, {site.adresse.codePostal} {site.adresse.ville}<br />
+        Téléphone : <a href={`tel:${site.telephone.lien}`}>{site.telephone.affichage}</a><br />
+        Courriel : <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+
+      <h2>Hébergeur</h2>
+      <p>
+        GitHub, Inc. (GitHub Pages)<br />
+        88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br />
+        <a href="https://pages.github.com/" rel="noopener noreferrer">pages.github.com</a>
+      </p>
+
+      <h2>Propriété intellectuelle</h2>
+      <p>
+        Les textes, photographies, logos et éléments graphiques de ce site sont la propriété de {site.nom}
+        ou de leurs auteurs respectifs. Toute reproduction sans autorisation est interdite.
+      </p>
+
+      <h2>Données personnelles</h2>
+      <p>Voir la page <a href="/confidentialite/">Confidentialité</a>.</p>
+    </div>
+  </section>
+</Layout>
