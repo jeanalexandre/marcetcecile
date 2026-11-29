@@ -1,0 +1,121 @@
+---
+// Mise en avant des réseaux sociaux de la boutique.
+// - variante « complete » : texte, boutons et quelques photos choisies (accueil)
+// - variante « compacte » : texte et boutons seulement
+//
+// Les photos sont des images fixes, choisies à la main et renouvelées de temps
+// en temps. Pas de flux Instagram en direct : il imposerait un script tiers,
+// des cookies et un bandeau de consentement.
+import { Image } from 'astro:assets';
+import Provisoire from './Provisoire.astro';
+import { site } from '../config/site';
+import { photo } from '../lib/photos';
+
+interface Props {
+  idTitre: string;
+  variante?: 'complete' | 'compacte';
+}
+const { idTitre, variante = 'complete' } = Astro.props;
+
+// Photos mises en avant : à remplacer par des publications récentes.
+const publications = [
+  { src: photo('c-cile-2'), alt: 'Monture transparente de la collection maison' },
+  { src: photo('boutique-interieur-1'), alt: 'Intérieur de la boutique' },
+  { src: photo('theo-2'), alt: 'Monture Theo orange et violette' },
+  { src: photo('very-french-gangsters-2'), alt: 'Enfant portant des lunettes Very French Gangsters' },
+];
+---
+<div class:list={['reseaux', `reseaux--${variante}`]}>
+  <div class="reseaux__texte">
+    <p class="cote">Réseaux sociaux</p>
+    <h2 id={idTitre}>La vie de la boutique, au quotidien</h2>
+    <p class="chapo">
+      Nouveautés en boutique, montures tout juste sorties de l’atelier, événements : ne manquez rien de
+      notre actualité.
+    </p>
+    <div class="reseaux__boutons">
+      <a class="bouton" href={site.liens.instagram} target="_blank" rel="noopener noreferrer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+        </svg>
+        Suivre sur Instagram
+      </a>
+      <a class="bouton bouton--contour" href={site.liens.facebook} target="_blank" rel="noopener noreferrer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M13.5 21v-7.5h2.6l.4-3.1h-3V8.5c0-.9.3-1.5 1.600-1.500h1.500V4.200c-.3 0-1.200-.100-2.200-.100-2.200 0-3.700 1.300-3.700 3.800v2.500H8v3.100h2.700V21z" />
+        </svg>
+        Suivre sur Facebook
+      </a>
+    </div>
+  </div>
+
+  {variante === 'complete' && (
+    <Provisoire aFournir="quatre photos de publications récentes">
+      <ul class="reseaux__photos">
+        {publications.map((publication) => (
+          <li>
+            <a href={site.liens.instagram} target="_blank" rel="noopener noreferrer">
+              <Image src={publication.src} alt={publication.alt} widths={[200, 320, 480]} sizes="(min-width: 52rem) 12rem, 45vw" />
+              <span class="masque-visuel"> : voir sur Instagram</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </Provisoire>
+  )}
+</div>
+
+<style>
+  .reseaux {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .reseaux__texte {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .reseaux__boutons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .reseaux__photos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+  }
+
+  .reseaux__photos a {
+    display: block;
+    border-radius: var(--rayon);
+    overflow: hidden;
+  }
+
+  .reseaux__photos :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+  }
+
+  .reseaux__photos a:hover :global(img) {
+    transform: scale(1.05);
+  }
+
+  @media (min-width: 52rem) {
+    .reseaux--complete {
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+    }
+  }
+</style>

@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import InfosPratiques from '../components/InfosPratiques.astro';
 import Presse from '../components/Presse.astro';
+import Reseaux from '../components/Reseaux.astro';
 import Provisoire from '../components/Provisoire.astro';
 import { site } from '../config/site';
 import { photo } from '../lib/photos';
@@ -81,6 +82,12 @@ import marc from '../assets/equipe/marc.jpg';
   <section class="section" aria-labelledby="titre-presse">
     <div class="conteneur">
       <Presse idTitre="titre-presse" />
+    </div>
+  </section>
+
+  <section class="section section--forte" aria-labelledby="titre-reseaux">
+    <div class="conteneur">
+      <Reseaux idTitre="titre-reseaux" variante="compacte" />
     </div>
   </section>
 

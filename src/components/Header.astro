@@ -21,6 +21,10 @@ const estActif = (href: string) => chemin === href || chemin.startsWith(href);
         <a href={`tel:${site.telephone.lien}`}>{site.telephone.affichage}</a>
         <span>{site.adresse.rue}, {site.adresse.ville}</span>
       </p>
+      <p class="entete__reseaux">
+        <a href={site.liens.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href={site.liens.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+      </p>
     </nav>
 
     <a href="/rendezvous/" class="bouton entete__rdv" aria-current={estActif('/rendezvous/') ? 'page' : undefined}>
@@ -145,8 +149,9 @@ const estActif = (href: string) => chemin === href || chemin.startsWith(href);
     position: fixed;
     inset: var(--haut-menu, var(--hauteur-entete)) 0 0 0;
     display: grid;
-    align-content: space-between;
-    gap: 2rem;
+    grid-template-rows: 1fr auto auto;
+    align-content: start;
+    gap: 1.25rem;
     padding: 1.5rem var(--gouttiere) 2rem;
     background: var(--fond-fort);
     overflow-y: auto;
@@ -191,6 +196,16 @@ const estActif = (href: string) => chemin === href || chemin.startsWith(href);
     color: var(--sur-fort-doux);
   }
 
+  .entete__reseaux {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .entete__reseaux a {
+    color: var(--sur-fort);
+    font-weight: 600;
+  }
+
   .entete__contact a {
     color: var(--sur-fort);
     font-weight: 700;
@@ -213,7 +228,8 @@ const estActif = (href: string) => chemin === href || chemin.startsWith(href);
 
     .entete__bascule,
     .entete__accueil,
-    .entete__contact {
+    .entete__contact,
+    .entete__reseaux {
       display: none;
     }
 

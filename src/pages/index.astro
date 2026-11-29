@@ -6,6 +6,7 @@ import Etapes from '../components/Etapes.astro';
 import Cotes from '../components/Cotes.astro';
 import Avis from '../components/Avis.astro';
 import Presse from '../components/Presse.astro';
+import Reseaux from '../components/Reseaux.astro';
 import InfosPratiques from '../components/InfosPratiques.astro';
 import { site } from '../config/site';
 import { photo } from '../lib/photos';
@@ -201,6 +202,12 @@ const services = [
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section class="section section--forte" aria-labelledby="titre-reseaux">
+    <div class="conteneur">
+      <Reseaux idTitre="titre-reseaux" />
     </div>
   </section>
 
