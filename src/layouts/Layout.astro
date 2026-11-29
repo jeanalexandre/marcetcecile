@@ -8,8 +8,20 @@ import { saisons } from '../config/saisons';
 import { photo } from '../lib/photos';
 import '../styles/global.css';
 
-// Charge tous les thèmes saisonniers présents (aucun pour l'instant).
-import.meta.glob('../styles/saisons/*.css', { eager: true });
+// Chaque thème saisonnier devient un fichier CSS séparé. Seul celui de la
+// saison active est téléchargé, par le script placé dans <head>.
+const feuilles = import.meta.glob<string>('../styles/saisons/*.css', {
+  query: '?url',
+  import: 'default',
+  eager: true,
+});
+const calendrier = saisons.map((saison) => {
+  const css = feuilles[`../styles/saisons/${saison.id}.css`];
+  if (!css) {
+    throw new Error(`Saison « ${saison.id} » : fichier src/styles/saisons/${saison.id}.css introuvable.`);
+  }
+  return { ...saison, css };
+});
 
 interface Props {
   title: string;
@@ -97,20 +109,28 @@ const donneesStructurees = {
 
   <script type="application/ld+json" is:inline set:html={JSON.stringify(donneesStructurees)} />
 
-  {/* Thème saisonnier : pose data-saison sur <html> avant le premier rendu. */}
-  <script is:inline define:vars={{ saisons }}>
+  {/* Thème saisonnier : avant le premier rendu, pose data-saison sur <html>
+      et charge la feuille de style de la saison active, et elle seule. */}
+  <script is:inline define:vars={{ calendrier }}>
     (function () {
-      if (!saisons.length) return;
+      if (!calendrier.length) return;
       var d = new Date();
       var jour = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
       var demande = new URLSearchParams(location.search).get('saison');
       var active = null;
-      for (var i = 0; i < saisons.length; i++) {
-        var s = saisons[i];
+      for (var i = 0; i < calendrier.length; i++) {
+        var s = calendrier[i];
         var dansPeriode = s.debut <= s.fin ? jour >= s.debut && jour <= s.fin : jour >= s.debut || jour <= s.fin;
-        if (demande ? s.id === demande : dansPeriode) { active = s.id; break; }
+        if (demande ? s.id === demande : dansPeriode) { active = s; break; }
       }
-      if (active) document.documentElement.setAttribute('data-saison', active);
+      if (!active) return;
+      document.documentElement.setAttribute('data-saison', active.id);
+      var lien = document.createElement('link');
+      lien.rel = 'stylesheet';
+      lien.href = active.css;
+      // Bloque le rendu le temps du chargement : pas de flash sans décor.
+      lien.setAttribute('blocking', 'render');
+      document.head.appendChild(lien);
     })();
   </script>
 </head>

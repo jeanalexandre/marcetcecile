@@ -1,0 +1,29 @@
+/* ==========================================================================
+   Octobre rose
+   Actif selon src/config/saisons.ts. Aperçu hors période : ?saison=octobre-rose
+   - l'accent turquoise devient rose (boutons, mots mis en avant, cotes)
+   - un ruban rose dans le haut de la page d'accueil
+   - un liseré rose au bas des bandeaux et sur le pied de page
+
+   Volontairement sobre : pas de décor animé pour une campagne de santé.
+   ========================================================================== */
+
+html[data-saison="octobre-rose"] {
+  --accent: #ffa3c8;
+  --sur-accent: #4a0d2a;
+}
+
+/* --- Haut de la page d'accueil : le ruban ---------------------------------- */
+
+html[data-saison="octobre-rose"] [data-decor="hero"] {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2c-2.200 0-4 1.600-4 3.800 0 1.500.9 3.300 2.300 5.500L5 20l3.200.3L9.500 23l2.500-5 2.500 5 1.300-2.700L19 20l-5.300-8.700C15.100 9.100 16 7.300 16 5.800 16 3.600 14.200 2 12 2zm0 2.200c1 0 1.800.7 1.800 1.600 0 .9-.6 2.200-1.800 4-1.200-1.800-1.800-3.100-1.800-4 0-.9.8-1.600 1.800-1.600z' fill='%23ff7eb0' stroke='%23fff' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E") 98% 4% / clamp(2.5rem, 7vw, 4rem) no-repeat;
+}
+
+/* --- Banderole : bas des bandeaux de titre et dessus du pied de page -------- */
+
+html[data-saison="octobre-rose"] {
+  --banderole: linear-gradient(var(--accent), var(--accent));
+  --banderole-hauteur: 0.4rem;
+  --banderole-decalage: 0.4rem;
+}
+

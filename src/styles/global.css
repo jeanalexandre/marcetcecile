@@ -82,7 +82,6 @@ h1 {
   font-weight: 800;
   font-size: clamp(1.75rem, 6.6vw, 3.75rem);
   text-transform: uppercase;
-  hyphens: auto;
   overflow-wrap: break-word;
 }
 
@@ -525,6 +524,9 @@ a.tuile h3::after {
    Décor saisonnier : structure vide, remplie par src/styles/saisons/*.css
    ========================================================================== */
 
+/* Calque plein écran. Chaque couche traverse l'écran une seule fois au
+   chargement de la page, puis reste hors champ : le décor ne gêne pas la
+   lecture. Une saison choisit le motif, le sens et la durée. */
 .decor {
   position: fixed;
   inset: 0;
@@ -541,12 +543,63 @@ html[data-saison] .decor {
 .decor__couche {
   position: absolute;
   inset: 0;
+  will-change: transform;
 }
 
+@keyframes decor-descend {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+@keyframes decor-monte {
+  from { transform: translateY(100%); }
+  to { transform: translateY(-100%); }
+}
+
+@keyframes decor-traverse {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes decor-balance {
+  from { translate: -14px 0; }
+  to { translate: 14px 0; }
+}
+
+/* Emplacements nommés : haut de l'accueil, dessus du pied de page */
 [data-decor] {
   position: absolute;
   inset: 0;
   pointer-events: none;
+}
+
+/* Banderole : une saison définit --banderole (un fond CSS répété) et
+   --banderole-hauteur. Elle s'affiche au bas de chaque bandeau de titre et
+   sur le bord supérieur du pied de page. */
+.hero::after,
+.bandeau::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--banderole-hauteur, 0);
+  background: var(--banderole, none);
+  pointer-events: none;
+}
+
+[data-decor="pied"] {
+  inset: calc(var(--banderole-hauteur, 0px) * -1 + var(--banderole-decalage, 0px)) 0 auto 0;
+  height: var(--banderole-hauteur, 0);
+  background: var(--banderole, none);
+}
+
+/* La banderole prend sa place : le bandeau et la dernière section de la page
+   s'allongent de sa hauteur, pour qu'elle ne recouvre aucun contenu. */
+html[data-saison] :is(.hero, .bandeau) {
+  padding-bottom: max(clamp(2.5rem, 7vw, 4.5rem), calc(var(--banderole-hauteur, 0px) + 1.75rem));
+}
+
+html[data-saison] main > section:last-child {
+  padding-bottom: calc(var(--rythme) + var(--banderole-hauteur, 0px));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -560,7 +613,10 @@ html[data-saison] .decor {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .decor__couche,
+  /* Pas de décor en mouvement : les couches flottantes sont retirées. */
+  .decor {
+    display: none !important;
+  }
   [data-decor] {
     animation: none !important;
   }

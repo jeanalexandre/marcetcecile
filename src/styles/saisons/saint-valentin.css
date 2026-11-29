@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Saint-Valentin
+   Actif selon src/config/saisons.ts. Aperçu hors période : ?saison=saint-valentin
+   - l'accent turquoise devient rose (boutons, mots mis en avant, cotes)
+   - des cœurs qui montent et traversent l'écran une fois, sur trois plans (calque .decor)
+   - des cœurs qui battent dans le haut de la page d'accueil
+   - une scène au bas des bandeaux (Cupidon à lunettes visant des amoureux) et sur le pied de page
+   ========================================================================== */
+
+html[data-saison="saint-valentin"] {
+  --accent: #ff9dbb;
+  --sur-accent: #4a0d2a;
+}
+
+/* --- Cœurs qui montent ---------------------------------------------------- */
+
+/* Premier plan */
+html[data-saison="saint-valentin"] .decor__couche--1 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg transform='translate%2840 60%29 rotate%28-12 13.0 13.0%29 scale%281.083%29' opacity='1'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.500c0 3.780-3.400 6.860-8.550 11.540L12 21.350z' fill='%23ff4f8b' stroke='%23fff' stroke-width='1.400' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate%28230 220%29 rotate%2810 10.0 10.0%29 scale%280.833%29' opacity='1'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.500c0 3.780-3.400 6.860-8.550 11.540L12 21.350z' fill='%23ff8fb1' stroke='%23fff' stroke-width='1.400' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E");
+  animation: decor-monte 15s linear both, decor-balance 5s ease-in-out infinite alternate;
+}
+
+/* Plan intermédiaire */
+html[data-saison="saint-valentin"] .decor__couche--2 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380' viewBox='0 0 380 380'%3E%3Cg transform='translate%2830 150%29 rotate%288 7.5 7.5%29 scale%280.625%29' opacity='1'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.500c0 3.780-3.400 6.860-8.550 11.540L12 21.350z' fill='%23ff8fb1' stroke='%23fff' stroke-width='1.400' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate%28170 40%29 rotate%28-10 6.0 6.0%29 scale%280.500%29' opacity='1'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.500c0 3.780-3.400 6.860-8.550 11.540L12 21.350z' fill='%23ff4f8b' stroke='%23fff' stroke-width='1.400' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.8;
+  animation: decor-monte 21s linear both, decor-balance 7s ease-in-out infinite alternate;
+}
+
+/* Arrière-plan */
+html[data-saison="saint-valentin"] .decor__couche--3 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250' viewBox='0 0 250 250'%3E%3Cg transform='translate%2820 30%29 rotate%280 4.0 4.0%29 scale%280.333%29' opacity='1'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.500c0 3.780-3.400 6.860-8.550 11.540L12 21.350z' fill='%23ff8fb1' stroke='%23fff' stroke-width='1.400' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate%28110 110%29 rotate%2812 3.5 3.5%29 scale%280.292%29' opacity='1'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.500c0 3.780-3.400 6.860-8.550 11.540L12 21.350z' fill='%23ff8fb1' stroke='%23fff' stroke-width='1.400' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.55;
+  animation: decor-monte 27s linear both;
+}
+
+/* --- Haut de la page d'accueil : cœurs qui battent ------------------------ */
+
+html[data-saison="saint-valentin"] [data-decor="hero"] {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.500c0 3.780-3.400 6.860-8.550 11.540L12 21.350z' fill='%23ff4f8b' stroke='%23fff' stroke-width='1.400' stroke-linejoin='round'/%3E%3C/svg%3E") 57% 6% / 1.5rem no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.500c0 3.780-3.400 6.860-8.550 11.540L12 21.350z' fill='%23ff8fb1' stroke='%23fff' stroke-width='1.400' stroke-linejoin='round'/%3E%3C/svg%3E") 97% 5% / 3rem no-repeat;
+  animation: saint-valentin-bat 1.6s ease-in-out infinite;
+}
+
+@keyframes saint-valentin-bat {
+  0%,
+  40%,
+  100% {
+    opacity: 0.55;
+  }
+  12%,
+  28% {
+    opacity: 0.95;
+  }
+  20% {
+    opacity: 0.7;
+  }
+}
+
+/* --- Banderole : bas des bandeaux de titre et dessus du pied de page -------- */
+
+html[data-saison="saint-valentin"] {
+  --banderole: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='60' viewBox='0 0 300 60'%3E%3Cpath transform='translate%286 47%29 scale%280.292%29' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.540L12 21.350z' fill='%23ff9dbb' stroke='%23fff' stroke-width='4.8' stroke-linejoin='round'/%3E%3Cg fill='%23fff' transform='translate%2856 50%29 scale%281.1%29'%3E%3Ccircle cx='-8' cy='2' r='5'/%3E%3Ccircle cx='0' cy='-1' r='7'/%3E%3Ccircle cx='9' cy='2' r='5'/%3E%3Crect x='-13' y='2' width='27' height='5' rx='2.500'/%3E%3C/g%3E%3Cg fill='%23fff' stroke='%231d2b52' stroke-width='0.7'%3E%3Cellipse cx='50' cy='31' rx='6.500' ry='3.600' transform='rotate%28-28 50 31%29'/%3E%3Cellipse cx='51' cy='36' rx='5' ry='2.800' transform='rotate%288 51 36%29'/%3E%3C/g%3E%3Cellipse cx='53' cy='44' rx='3.800' ry='2.200' fill='%23f2c9a0' transform='rotate%2824 53 44%29'/%3E%3Cellipse cx='59' cy='45' rx='3.800' ry='2.200' fill='%23f2c9a0' transform='rotate%28-12 59 45%29'/%3E%3Cellipse cx='58' cy='38' rx='6' ry='6.600' fill='%23f2c9a0'/%3E%3Cpath d='M52.4 40q5.600 4.500 11.200 0v3.500q-5.600 3.500-11.200 0z' fill='%23fff' stroke='%231d2b52' stroke-width='0.6'/%3E%3Cpath d='M60 36l10-2.500' stroke='%23f2c9a0' stroke-width='2.600' stroke-linecap='round'/%3E%3Ccircle cx='59' cy='27' r='5.600' fill='%23f2c9a0'/%3E%3Cpath d='M53.4 25.5q1-6 5.600-6q4.600 0 5.600 6q-2.500-3-5.600-3q-3.100 0-5.600 3z' fill='%23ffd24d'/%3E%3Cg stroke='%231d2b52' stroke-width='1.1'%3E%3Ccircle cx='56.60' cy='27.4' r='2.3' fill='%23fff' fill-opacity='0.9'/%3E%3Ccircle cx='62.60' cy='27.4' r='2.3' fill='%23fff' fill-opacity='0.9'/%3E%3Cpath d='M58.90 27.4h1.4' fill='none'/%3E%3C/g%3E%3Cpath d='M58.0 30.6q1.6 1.4 3.2 0' fill='none' stroke='%231d2b52' stroke-width='0.9' stroke-linecap='round'/%3E%3Cpath d='M70 23q9 10.500 0 21' fill='none' stroke='%237a4a21' stroke-width='1.600' stroke-linecap='round'/%3E%3Cpath d='M70 23v21' stroke='%23fff' stroke-width='0.6'/%3E%3Cpath d='M65 33.5h17' stroke='%237a4a21' stroke-width='1.200'/%3E%3Cpath transform='translate%2880 30%29 scale%280.292%29' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.540L12 21.350z' fill='%23ff4f8b' stroke='%23fff' stroke-width='4.8' stroke-linejoin='round'/%3E%3Cpath d='M88 33q40-14 78-4' fill='none' stroke='%23fff' stroke-width='1' stroke-dasharray='2 4' stroke-linecap='round'/%3E%3Cg fill='%23fff' transform='translate%28128 12%29 scale%280.6%29'%3E%3Ccircle cx='-8' cy='2' r='5'/%3E%3Ccircle cx='0' cy='-1' r='7'/%3E%3Ccircle cx='9' cy='2' r='5'/%3E%3Crect x='-13' y='2' width='27' height='5' rx='2.500'/%3E%3C/g%3E%3Cpath d='M177 60l2.500-17h6l2.500 17z' fill='%23ff9dbb' stroke='%23fff' stroke-width='0.7' stroke-linejoin='round'/%3E%3Cpath d='M192 60l2-17h6l3 17z' fill='%23fff' stroke='%231d2b52' stroke-width='0.7' stroke-linejoin='round'/%3E%3Cpath d='M186 49q4 3 8.500 0' fill='none' stroke='%23f2c9a0' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='182' cy='37.500' r='5' fill='%23f2c9a0'/%3E%3Ccircle cx='197' cy='37.500' r='5' fill='%23f2c9a0'/%3E%3Cpath d='M177 37.500q0-6 5-6q5 0 5 5q-3-2.500-6-1.500q-2 .5-2 6z' fill='%237a4a21'/%3E%3Cpath d='M192 36q0-5 5-5q5 0 5 5q-5-3-10 0z' fill='%230b1030'/%3E%3Cg stroke='%231d2b52' stroke-width='0.9'%3E%3Ccircle cx='179.40' cy='38' r='1.9' fill='%23fff' fill-opacity='0.9'/%3E%3Ccircle cx='184.60' cy='38' r='1.9' fill='%23fff' fill-opacity='0.9'/%3E%3Cpath d='M181.30 38h1.4' fill='none'/%3E%3C/g%3E%3Cg stroke='%23ff4f6d' stroke-width='0.9'%3E%3Ccircle cx='194.40' cy='38' r='1.9' fill='%23fff' fill-opacity='0.9'/%3E%3Ccircle cx='199.60' cy='38' r='1.9' fill='%23fff' fill-opacity='0.9'/%3E%3Cpath d='M196.30 38h1.4' fill='none'/%3E%3C/g%3E%3Cpath transform='translate%28184.5 17%29 scale%280.417%29' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.540L12 21.350z' fill='%23ff4f8b' stroke='%23fff' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath transform='translate%28195 12%29 scale%280.250%29' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.540L12 21.350z' fill='%23ff9dbb' stroke='%23fff' stroke-width='5.6' stroke-linejoin='round'/%3E%3Cpath transform='translate%28222 44%29 scale%280.375%29' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.540L12 21.350z' fill='%23ff9dbb' stroke='%23fff' stroke-width='3.7' stroke-linejoin='round'/%3E%3Cpath transform='translate%28244 50%29 scale%280.250%29' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.540L12 21.350z' fill='%23ff4f8b' stroke='%23fff' stroke-width='5.6' stroke-linejoin='round'/%3E%3Cg fill='%23fff' transform='translate%28262 20%29 scale%280.8%29'%3E%3Ccircle cx='-8' cy='2' r='5'/%3E%3Ccircle cx='0' cy='-1' r='7'/%3E%3Ccircle cx='9' cy='2' r='5'/%3E%3Crect x='-13' y='2' width='27' height='5' rx='2.500'/%3E%3C/g%3E%3Cpath transform='translate%28282 45%29 scale%280.333%29' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.540L12 21.350z' fill='%23ff9dbb' stroke='%23fff' stroke-width='4.2' stroke-linejoin='round'/%3E%3C/svg%3E") center bottom / min(calc(100% - 1.5rem), 21.25rem) auto no-repeat;
+  --banderole-hauteur: 4.25rem;
+  --banderole-decalage: 0px;
+}
+
+html[data-saison="saint-valentin"] .pied {
+  border-top: 2px solid var(--accent);
+}
+
