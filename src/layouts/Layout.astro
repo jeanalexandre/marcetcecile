@@ -116,7 +116,15 @@ const donneesStructurees = {
       if (!calendrier.length) return;
       var d = new Date();
       var jour = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      // ?saison=<id> force une saison, ?saison=aucune les coupe toutes,
+      // ?saison=auto revient au calendrier. Le choix tient pendant toute la
+      // visite (onglet), pour pouvoir naviguer sans le répéter.
       var demande = new URLSearchParams(location.search).get('saison');
+      try {
+        if (demande === 'auto') { sessionStorage.removeItem('saison'); demande = null; }
+        else if (demande) sessionStorage.setItem('saison', demande);
+        else demande = sessionStorage.getItem('saison');
+      } catch (e) {}
       var active = null;
       for (var i = 0; i < calendrier.length; i++) {
         var s = calendrier[i];

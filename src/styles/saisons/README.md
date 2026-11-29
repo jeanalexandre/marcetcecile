@@ -24,7 +24,14 @@ ligne entière.
 2. Ajouter une ligne dans `src/config/saisons.ts` :
    `{ id: 'noel', debut: '12-01', fin: '01-06' }`.
 
-Pour prévisualiser une saison hors période : ajouter `?saison=noel` à l'URL.
+Piloter la saison à la main, par l'adresse de la page :
+
+- `?saison=noel` force une saison, même hors période ;
+- `?saison=aucune` coupe toutes les saisons ;
+- `?saison=auto` revient au calendrier.
+
+Le choix est mémorisé pour la visite en cours (l'onglet) : on peut naviguer de
+page en page sans le répéter.
 
 ## Ce qu'un fichier de saison peut faire
 
