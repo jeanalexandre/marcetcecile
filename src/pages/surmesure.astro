@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import IconeWhatsApp from '../components/IconeWhatsApp.astro';
 import Etapes from '../components/Etapes.astro';
 import Cotes from '../components/Cotes.astro';
 import Avis from '../components/Avis.astro';
@@ -83,6 +84,10 @@ import { photo } from '../lib/photos';
       <div class="appel__actions">
         <a class="bouton" href="/rendezvous/">Prendre rendez-vous</a>
         <a class="bouton bouton--contour" href={`tel:${site.telephone.lien}`}>{site.telephone.affichage}</a>
+        <a class="bouton bouton--contour" href={site.liens.whatsapp} target="_blank" rel="noopener noreferrer">
+          <IconeWhatsApp />
+          WhatsApp
+        </a>
       </div>
     </div>
   </section>

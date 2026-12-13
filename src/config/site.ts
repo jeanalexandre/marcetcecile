@@ -38,6 +38,9 @@ export const site = {
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2555.3088747085694!2d3.2312529765528955!3d50.17406100722598!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c2bb25846bdc77%3A0x2160eb5f42a18130!2sMARC%26CECILE%20-%20OPTICIENS!5e0!3m2!1sfr!2sfr!4v1762286124829!5m2!1sfr!2sfr',
     facebook: 'https://www.facebook.com/p/Marc-et-C%C3%A9cile-61575878759493/',
     instagram: 'https://www.instagram.com/marc_et_cecile/',
+    // Ouvre une conversation WhatsApp : l'application sur mobile, WhatsApp Web sur ordinateur.
+    // Le numéro est celui de la boutique, au format international sans « + » ni espaces.
+    whatsapp: 'https://wa.me/33961002910',
   },
 
   // Note et nombre d'avis relevés sur la fiche d'établissement Google.

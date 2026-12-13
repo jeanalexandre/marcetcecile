@@ -70,6 +70,15 @@ const { type, url, titre, bouton, lien, libelleLien, fournisseur } = Astro.props
     const zone = document.createElement('div');
     zone.className = 'tiers__agenda';
     bloc.append(zone);
+    // Calendly annonce la hauteur de son contenu à chaque écran : on ajuste la
+    // zone pour éviter une barre de défilement à l'intérieur du cadre.
+    window.addEventListener('message', (message) => {
+      if (message.origin !== 'https://calendly.com') return;
+      if (message.data?.event !== 'calendly.page_height') return;
+      const hauteur = Number.parseInt(message.data.payload?.height, 10);
+      // Les premières valeurs, quasi nulles, précèdent l'affichage : on les ignore.
+      if (hauteur > 300) zone.style.height = `${hauteur}px`;
+    });
     const script = document.createElement('script');
     script.src = 'https://assets.calendly.com/assets/external/widget.js';
     script.async = true;
@@ -146,7 +155,8 @@ const { type, url, titre, bouton, lien, libelleLien, fournisseur } = Astro.props
     border: 0;
   }
 
-  /* L'agenda Calendly empile ses colonnes sur mobile : il lui faut de la hauteur. */
+  /* Hauteurs de départ, avant que Calendly annonce celle de son contenu.
+     L'agenda empile ses colonnes sur mobile : il lui faut de la hauteur. */
   .tiers :global(.tiers__agenda) {
     height: 68rem;
     background: var(--blanc);

@@ -33,6 +33,7 @@ const { idTitre, titre = 'Nous trouver' } = Astro.props;
         <dt>Contact</dt>
         <dd>
           <a href={`tel:${site.telephone.lien}`}>{site.telephone.affichage}</a><br />
+          <a href={site.liens.whatsapp} target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a><br />
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </dd>
       </div>

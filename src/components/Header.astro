@@ -19,6 +19,7 @@ const estActif = (href: string) => chemin === href || chemin.startsWith(href);
       </ul>
       <p class="entete__contact">
         <a href={`tel:${site.telephone.lien}`}>{site.telephone.affichage}</a>
+        <a class="entete__whatsapp" href={site.liens.whatsapp} target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a>
         <span>{site.adresse.rue}, {site.adresse.ville}</span>
       </p>
       <p class="entete__reseaux">
@@ -210,6 +211,11 @@ const estActif = (href: string) => chemin === href || chemin.startsWith(href);
     color: var(--sur-fort);
     font-weight: 700;
     font-size: 1.25rem;
+  }
+
+  .entete__contact .entete__whatsapp {
+    font-size: 1rem;
+    font-weight: 600;
   }
 
   @media (min-width: 26rem) {
