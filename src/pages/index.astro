@@ -9,6 +9,7 @@ import Avis from '../components/Avis.astro';
 import Presse from '../components/Presse.astro';
 import Reseaux from '../components/Reseaux.astro';
 import InfosPratiques from '../components/InfosPratiques.astro';
+import Reparation from '../components/Reparation.astro';
 import { site } from '../config/site';
 import { photo } from '../lib/photos';
 import cecile from '../assets/equipe/cecile.jpg';
@@ -221,6 +222,8 @@ const services = [
       <Presse idTitre="titre-presse" />
     </div>
   </section>
+
+  <Reparation />
 
   <section class="section" aria-labelledby="titre-infos">
     <div class="conteneur">

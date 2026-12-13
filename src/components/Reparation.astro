@@ -1,0 +1,73 @@
+---
+// Mise en avant du service de réparation toutes marques.
+// Section complète, à poser telle quelle entre deux sections d'une page.
+import IconeWhatsApp from './IconeWhatsApp.astro';
+import { site } from '../config/site';
+
+interface Props {
+  idTitre?: string;
+}
+const { idTitre = 'titre-reparation' } = Astro.props;
+---
+<section class="section" id="reparation" aria-labelledby={idTitre}>
+  <div class="conteneur">
+    <div class="reparation">
+      <div class="reparation__texte">
+        <p class="cote">Réparation toutes marques</p>
+        <h2 id={idTitre}>Votre paire adorée est cassée ? Apportez-la.</h2>
+        <p>
+          Monture cassée ou abîmée : nos artisans lunetiers réparent les lunettes de toutes les marques,
+          pas seulement les nôtres. C’est un service rare.
+        </p>
+        <p>
+          N’hésitez pas à passer en boutique avec votre paire : nous étudions avec vous si elle est
+          réparable.
+        </p>
+      </div>
+      <div class="reparation__actions">
+        <a class="bouton bouton--plein" href="/la-boutique/#titre-infos">Venir en boutique</a>
+        <a class="bouton bouton--contour" href={site.liens.whatsapp} target="_blank" rel="noopener noreferrer">
+          <IconeWhatsApp />
+          Écrire sur WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .reparation {
+    display: grid;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    background: var(--fond-doux);
+    border-radius: var(--rayon);
+    border-left: 6px solid var(--accent);
+  }
+
+  .reparation__texte {
+    display: grid;
+    gap: 0.9rem;
+    max-width: 40rem;
+  }
+
+  .reparation__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  @media (min-width: 52rem) {
+    .reparation {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .reparation__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+</style>

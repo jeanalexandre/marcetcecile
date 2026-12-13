@@ -459,6 +459,13 @@ img {
   box-shadow: 0 1px 0 var(--filet);
 }
 
+/* Sur deux colonnes, une dernière tuile seule prend toute la largeur */
+@media (max-width: 34.99rem) {
+  .tuiles > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 .tuile p {
   color: var(--texte-doux);
   font-size: 0.97rem;

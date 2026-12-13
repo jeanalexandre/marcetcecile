@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import Reparation from '../components/Reparation.astro';
 import Avis from '../components/Avis.astro';
 import Provisoire from '../components/Provisoire.astro';
 import { site } from '../config/site';
@@ -89,13 +90,15 @@ import { photo } from '../lib/photos';
             <p>Texte d’exemple : tiers payant, offre 100 % Santé, devis.</p>
           </div>
           <div class="tuile" style="--tuile:var(--menthe)">
-            <h3>Entretien et réparations</h3>
-            <p>Texte d’exemple : réglages, nettoyage, changement de plaquettes, réparations en atelier.</p>
+            <h3>Entretien</h3>
+            <p>Texte d’exemple : réglages, nettoyage, changement de plaquettes.</p>
           </div>
         </div>
       </Provisoire>
     </div>
   </section>
+
+  <Reparation />
 
   <section class="section section--douce" aria-labelledby="titre-avis">
     <div class="conteneur">
