@@ -25,10 +25,10 @@ import marc from '../assets/equipe/marc.jpg';
         </p>
       </div>
       <Image
-        class="photo photo--arche bandeau__visuel fresque"
-        src={photo('boutique-interieur-2')}
-        alt="La fresque colorée de la boutique, au-dessus d’un canapé en cuir"
-        widths={[320, 480, 766]}
+        class="photo photo--arche bandeau__visuel accueil"
+        src={photo('marc-et-cecile')}
+        alt="Marc et Cécile, souriants, dans la boutique"
+        widths={[320, 480, 800]}
         sizes="(min-width: 52rem) 22rem, 80vw"
         loading="eager"
       />
@@ -45,9 +45,12 @@ import marc from '../assets/equipe/marc.jpg';
           fabriquons dans l’atelier.
         </p>
       </div>
-      <div class="galerie galerie--trois">
-        <Image class="photo" src={photo('facade')} alt="Façade bleue de la boutique Marc & Cécile" widths={[320, 480, 800]} sizes="(min-width: 40rem) 22rem, 100vw" />
-        <Image class="photo" src={photo('boutique-interieur-3')} alt="Bureaux d’essayage et présentoirs de montures" widths={[320, 480, 766]} sizes="(min-width: 40rem) 22rem, 50vw" />
+      <div class="galerie galerie--trois galerie--egale">
+        <Image class="photo" src={photo('facade')} alt="Façade bleue de la boutique Marc & Cécile" widths={[320, 480, 800]} sizes="(min-width: 40rem) 22rem, 50vw" />
+        <Image class="photo" src={photo('boutique-interieur-2')} alt="La fresque colorée de la boutique, au-dessus d’un canapé en cuir" widths={[320, 480, 800]} sizes="(min-width: 40rem) 22rem, 50vw" />
+        <Image class="photo" src={photo('boutique-interieur-3')} alt="Présentoirs de montures et bureaux d’essayage" widths={[320, 480, 800]} sizes="(min-width: 40rem) 22rem, 50vw" />
+        <Image class="photo" src={photo('boutique-interieur-4')} alt="Vue d’ensemble de la boutique, sous les lustres" widths={[320, 480, 800]} sizes="(min-width: 40rem) 22rem, 50vw" />
+        <Image class="photo" src={photo('boutique-conseil')} alt="Marc et Cécile conseillent une cliente sur le canapé, devant la fresque" widths={[320, 480, 800]} sizes="(min-width: 40rem) 22rem, 50vw" />
         <Image class="photo" src={photo('atelier')} alt="L’atelier de fabrication des montures" widths={[320, 480, 766]} sizes="(min-width: 40rem) 22rem, 50vw" />
       </div>
     </div>
@@ -69,12 +72,12 @@ import marc from '../assets/equipe/marc.jpg';
         <li>
           <Image class="photo" src={cecile} alt="Portrait de Cécile" widths={[200, 368]} sizes="12rem" />
           <h3>Cécile</h3>
-          <p>Opticienne diplômée</p>
+          <p>Opticienne <span>et artisan lunetière</span></p>
         </li>
         <li>
           <Image class="photo" src={marc} alt="Portrait de Marc" widths={[200, 400]} sizes="12rem" />
           <h3>Marc</h3>
-          <p>Opticien</p>
+          <p>Opticien <span>et artisan lunetier</span></p>
         </li>
       </ul>
     </div>
@@ -106,8 +109,9 @@ import marc from '../assets/equipe/marc.jpg';
 </Layout>
 
 <style>
-  .fresque {
+  .accueil {
     aspect-ratio: 4 / 5;
+    object-position: center 20%;
   }
 
   .portraits {
@@ -129,9 +133,17 @@ import marc from '../assets/equipe/marc.jpg';
 
   .portraits p {
     font-family: var(--police-cote);
-    font-size: 0.78rem;
-    letter-spacing: 0.06em;
+    /* Rétrécit sur petit écran pour que la seconde ligne tienne dans la colonne */
+    font-size: clamp(0.62rem, 3.1vw, 0.78rem);
+    letter-spacing: 0.03em;
     text-transform: uppercase;
     color: var(--lien);
+  }
+
+  /* Coupure forcée au même endroit pour les deux, sinon seul le libellé
+     le plus long passe à la ligne */
+  .portraits p span {
+    display: block;
+    white-space: nowrap;
   }
 </style>
