@@ -1,19 +1,30 @@
 ---
-nom: Kuboraum
+nom: "Kuboraum"
 ordre: 2
-accroche: Des « masques » imaginés à Berlin et fabriqués à la main en Italie.
-logo: ../../assets/marques/kuboraum.webp
+origine: "Berlin, Allemagne · Fabrication italienne"
+accroche: "Des lunettes sculpturales, à la frontière entre l'art et le design."
+logo: ../../assets/marques/kuboraum.png
 photos:
   - src: ../../assets/photos/kuboraum-1.jpg
-    alt: Portrait d'une femme portant une monture rouge Kuboraum
+    alt: "Femme aux cheveux tirés portant une monture carrée noire Kuboraum"
   - src: ../../assets/photos/kuboraum-2.jpg
-    alt: Monture Kuboraum
+    alt: "Portrait de face, monture rectangulaire noire Kuboraum à liseré turquoise"
+  - src: ../../assets/photos/kuboraum-3.jpg
+    alt: "Homme de trois quarts portant une monture carrée bleu nuit Kuboraum"
+  - src: ../../assets/photos/kuboraum-4.jpg
+    alt: "Homme aux cheveux roux portant une monture anguleuse noire Kuboraum"
+  - src: ../../assets/photos/kuboraum-5.jpg
+    alt: "Femme de trois quarts portant une monture noire aux contours ondulés Kuboraum"
+  - src: ../../assets/photos/kuboraum-6.jpg
+    alt: "Portrait de face, monture noire aux contours ondulés Kuboraum"
 site: https://www.kuboraum.com/
-provisoire: true
+avis: 9
 ---
 
-Kuboraum ne parle pas de lunettes mais de « masques ». L'idée : une monture dessinée sur le visage de celui qui la porte, pour en souligner le caractère plutôt que le cacher. La marque les décrit comme de petites pièces cubiques, où l'on s'abrite pour regarder le monde à travers deux verres.
+Née à Berlin en 2012, Kuboraum envisage la lunette comme un véritable objet d'expression personnelle. La marque préfère d'ailleurs parler de « masques », non pas pour dissimuler le visage, mais pour révéler la personnalité de celui qui les porte.
 
-Les montures sont imaginées à Berlin et fabriquées à la main en Italie. On les trouve en acétate, en métal, en version mixte ou sans cercle, en optique comme en solaire. Kuboraum cultive aussi un univers à part, entre musique et art contemporain, jusqu'à une collaboration avec le musée Hamburger Bahnhof de Berlin.
+Imaginées à Berlin et fabriquées à la main en Italie, ses montures se distinguent par leurs volumes sculpturaux, leurs textures singulières et leur approche expérimentale du design. L'univers de Kuboraum dépasse largement celui de la lunetterie, puisant également son inspiration dans l'art contemporain, l'architecture et la musique.
 
-À compléter par la boutique : pourquoi vous avez choisi Kuboraum, à qui vous la conseillez et les modèles que vous avez en ce moment.
+## Pourquoi nous avons choisi Kuboraum
+
+Kuboraum nous plaît pour sa liberté artistique et son refus des conventions. C'est une collection qui ne laisse pas indifférent, que nous conseillons à celles et ceux qui considèrent leurs lunettes comme une véritable expression de leur identité.

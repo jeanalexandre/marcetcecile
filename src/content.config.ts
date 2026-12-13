@@ -10,9 +10,14 @@ const marques = defineCollection({
     z.object({
       nom: z.string(),
       ordre: z.number(),
+      /** Ville, pays et fabrication, affichés au-dessus du nom. */
+      origine: z.string(),
       accroche: z.string(),
-      logo: image(),
-      photos: z.array(z.object({ src: image(), alt: z.string() })).min(1),
+      /** Logo et photos sont facultatifs : la fiche s'affiche sans eux. */
+      logo: image().optional(),
+      photos: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+      /** Numéro d'un avis de src/config/avis.ts à citer sur la fiche. */
+      avis: z.number().optional(),
       /** Site officiel de la marque, affiché en lien sur la fiche. */
       site: z.url().optional(),
       /** Vrai tant que le texte de la fiche attend la validation de la boutique. */

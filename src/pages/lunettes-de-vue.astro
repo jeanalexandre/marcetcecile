@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import Avis from '../components/Avis.astro';
 import Provisoire from '../components/Provisoire.astro';
 import { site } from '../config/site';
 import { photo } from '../lib/photos';
@@ -58,7 +59,7 @@ import { photo } from '../lib/photos';
       <div class="galerie galerie--trois">
         <Image class="photo" src={photo('c-cile-2')} alt="Monture transparente de la collection maison" widths={[320, 480, 640]} sizes="(min-width: 40rem) 22rem, 100vw" />
         <Image class="photo" src={photo('theo-1')} alt="Trois montures Theo colorées" widths={[320, 480, 640]} sizes="(min-width: 40rem) 22rem, 50vw" />
-        <Image class="photo" src={photo('xit-2')} alt="Monture ronde turquoise XIT" widths={[320, 480, 640]} sizes="(min-width: 40rem) 22rem, 50vw" />
+        <Image class="photo" src={photo('xit-2')} alt="Monture turquoise et bleue XIT" widths={[320, 480, 640]} sizes="(min-width: 40rem) 22rem, 50vw" />
       </div>
       <p class="suite">
         <a class="lien-fleche" href="/marques/">Voir les marques</a>
@@ -93,6 +94,12 @@ import { photo } from '../lib/photos';
           </div>
         </div>
       </Provisoire>
+    </div>
+  </section>
+
+  <section class="section section--douce" aria-labelledby="titre-avis">
+    <div class="conteneur">
+      <Avis idTitre="titre-avis" selection={[6, 10]} titre="L’examen de vue et les verres, vus par nos clients" />
     </div>
   </section>
 

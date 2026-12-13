@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Etapes from '../components/Etapes.astro';
 import Cotes from '../components/Cotes.astro';
+import Avis from '../components/Avis.astro';
 import Presse from '../components/Presse.astro';
 import { site } from '../config/site';
 import { photo } from '../lib/photos';
@@ -64,6 +65,12 @@ import { photo } from '../lib/photos';
   <section class="section" aria-labelledby="titre-presse">
     <div class="conteneur">
       <Presse idTitre="titre-presse" />
+    </div>
+  </section>
+
+  <section class="section section--douce" aria-labelledby="titre-avis">
+    <div class="conteneur">
+      <Avis idTitre="titre-avis" selection={[1, 7]} titre="Le sur-mesure, vu par nos clients" />
     </div>
   </section>
 

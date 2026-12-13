@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import Avis from '../../components/Avis.astro';
 import Provisoire from '../../components/Provisoire.astro';
 import { site } from '../../config/site';
 
@@ -12,7 +13,7 @@ export async function getStaticPaths() {
 
 const { marque } = Astro.props;
 const { Content } = await render(marque);
-const { nom, accroche, logo, photos, provisoire, site: siteMarque } = marque.data;
+const { nom, origine, accroche, logo, photos, avis, provisoire, site: siteMarque } = marque.data;
 const nomCourt = nom.split(',')[0];
 ---
 <Layout
@@ -21,16 +22,16 @@ const nomCourt = nom.split(',')[0];
 >
   <section class="bandeau">
     <div class="conteneur bandeau__texte">
-      <p class="cote"><a href="/marques/">Marques</a></p>
+      <p class="cote"><a href="/marques/">Marques</a> · {origine}</p>
       <h1>{nom}</h1>
       <p class="chapo">{accroche}</p>
     </div>
   </section>
 
   <section class="section">
-    <div class="conteneur duo fiche">
+    <div class:list={['conteneur', 'fiche', { duo: photos.length > 0 }]}>
       <div class="duo__texte">
-        <Image class="fiche__logo" src={logo} alt={`Logo ${nomCourt}`} width={180} />
+        {logo && <Image class="fiche__logo" src={logo} alt={`Logo ${nomCourt}`} width={480} />}
         {provisoire ? (
           <Provisoire aFournir="validation du texte et mot de la boutique sur la marque">
             <div class="prose"><Content /></div>
@@ -45,15 +46,25 @@ const nomCourt = nom.split(',')[0];
           )}
         </div>
       </div>
-      <div class="galerie galerie--egale">
-        {photos.map((image, i) => (
-          <Image class="photo" src={image.src} alt={image.alt} widths={[320, 480, 800]} sizes={photos.length % 2 === 1 && i === photos.length - 1 ? '(min-width: 52rem) 34rem, 100vw' : '(min-width: 52rem) 17rem, 50vw'} />
-        ))}
-      </div>
+      {photos.length > 0 && (
+        <div class="galerie galerie--egale">
+          {photos.map((image, i) => (
+            <Image class="photo" src={image.src} alt={image.alt} widths={[320, 480, 800]} sizes={photos.length % 2 === 1 && i === photos.length - 1 ? '(min-width: 52rem) 34rem, 100vw' : '(min-width: 52rem) 17rem, 50vw'} />
+          ))}
+        </div>
+      )}
     </div>
   </section>
 
-  <section class="section section--douce">
+  {avis && (
+    <section class="section section--douce" aria-labelledby="titre-avis">
+      <div class="conteneur">
+        <Avis idTitre="titre-avis" selection={[avis]} titre={`${nomCourt}, vu par un client`} />
+      </div>
+    </section>
+  )}
+
+  <section class:list={['section', { 'section--douce': !avis }]}>
     <div class="conteneur appel">
       <p class="chapo">En boutique au {site.adresse.rue}, {site.horaires.jours.toLowerCase()}.</p>
       <a class="lien-fleche" href="/marques/">Toutes les marques</a>
@@ -70,6 +81,13 @@ const nomCourt = nom.split(',')[0];
     align-items: start;
   }
 
+  /* Fiche sans photo : le texte seul, calé à gauche */
+  .fiche:not(.duo) .duo__texte {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 44rem;
+  }
+
   .fiche__actions {
     display: flex;
     flex-wrap: wrap;
@@ -77,9 +95,11 @@ const nomCourt = nom.split(',')[0];
     align-items: center;
   }
 
+  /* Les logos vont du carré au mot très allongé : on borne hauteur et largeur */
   .fiche__logo {
-    width: 9rem;
+    width: auto;
     height: auto;
+    max-width: min(100%, 15rem);
     max-height: 5rem;
     object-fit: contain;
     object-position: left center;

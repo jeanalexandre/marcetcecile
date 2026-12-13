@@ -13,7 +13,11 @@ import { photo } from '../lib/photos';
 import cecile from '../assets/equipe/cecile.jpg';
 import marc from '../assets/equipe/marc.jpg';
 
-const marques = (await getCollection('marques')).sort((a, b) => a.data.ordre - b.data.ordre);
+// L'accueil montre les six premières marques illustrées ; la liste complète est sur /marques/.
+const marques = (await getCollection('marques'))
+  .filter((marque) => marque.data.photos.length > 0)
+  .sort((a, b) => a.data.ordre - b.data.ordre)
+  .slice(0, 6);
 
 const equipe = [
   {
@@ -161,7 +165,7 @@ const services = [
         <p class="cote">Les collections</p>
         <h2 id="titre-marques">Des marques de créateurs, choisies une à une</h2>
         <p class="chapo">
-          Notre collection maison, fabriquée dans la boutique, et des lunetiers à l’identité forte.
+          C.CILE, notre collection maison fabriquée dans la boutique, et des lunetiers à l’identité forte.
         </p>
       </div>
       <ul class="marques">
@@ -180,7 +184,7 @@ const services = [
 
   <section class="section section--douce" aria-labelledby="titre-avis">
     <div class="conteneur">
-      <Avis idTitre="titre-avis" />
+      <Avis idTitre="titre-avis" variante="note" selection={[3, 2, 8]} />
     </div>
   </section>
 

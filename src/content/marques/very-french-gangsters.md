@@ -1,25 +1,29 @@
 ---
-nom: Very French Gangsters
+nom: "Very French Gangsters"
 ordre: 6
-accroche: Des lunettes pour enfants et ados, entièrement fabriquées en France.
+origine: "France · Lunetterie pour enfants et adolescents"
+accroche: "Parce que les enfants aussi ont droit à de véritables lunettes de créateurs."
 logo: ../../assets/marques/very-french-gangsters.png
 photos:
   - src: ../../assets/photos/very-french-gangsters-1.jpg
-    alt: Enfant portant des lunettes Very French Gangsters
+    alt: "Garçon en pull bleu portant des lunettes rondes bleues Very French Gangsters"
   - src: ../../assets/photos/very-french-gangsters-2.jpg
-    alt: Lunettes pour enfant Very French Gangsters
+    alt: "Jeune fille coiffée d'une bombe d'équitation, lunettes rondes écaille"
   - src: ../../assets/photos/very-french-gangsters-3.jpg
-    alt: Lunettes pour enfant Very French Gangsters
+    alt: "Petite fille jouant du ukulélé, lunettes rondes claires"
+  - src: ../../assets/photos/very-french-gangsters-4.jpg
+    alt: "Enfant arrosant un jardin, lunettes rondes"
+  - src: ../../assets/photos/very-french-gangsters-5.jpg
+    alt: "Adolescente portant des lunettes rondes écaille rouge"
+  - src: ../../assets/photos/very-french-gangsters-6.jpg
+    alt: "Enfant entre deux ballons argentés, lunettes noires"
 site: https://www.veryfrenchgangsters.com/
-provisoire: true
 ---
 
-Nous proposons une sélection conçue pour les enfants, avec Very French Gangsters : des lunettes de vue et des solaires, avec de nombreuses formes et couleurs pour plaire à chacun.
+Créée en 2011, Very French Gangsters est née d'un constat simple : les lunettes pour enfants manquaient trop souvent de personnalité. La marque a choisi de leur donner une véritable place dans l'univers du design et de la mode.
 
-Depuis 2012, la marque défend une idée simple : pour un enfant, les lunettes ne sont pas qu'un appareil de correction, c'est un accessoire qui affirme sa personnalité. Elle se décrit comme haut de gamme, tendance et « anti-gnangnan », pour les enfants et les adolescents.
+Ses collections proposent des formes affirmées, des couleurs soigneusement choisies et un esprit résolument décalé. Fabriquées en France, les montures sont pensées pour accompagner les enfants et les adolescents dans leur quotidien.
 
-Les montures sont entièrement fabriquées en France, à Oyonnax dans le Jura, par deux ateliers labellisés Entreprise du Patrimoine Vivant. Chacune est réalisée à la main, en 80 étapes. Elles sont pensées pour la vie d'un enfant : charnières flexibles qui supportent les torsions, embouts en silicone réglables, sans phtalate ni bisphénol, et tests de résistance selon la norme ISO 12870.
+## Pourquoi nous avons choisi Very French Gangsters
 
-Elles sont aussi faites pour durer. Charnières et embouts se remplacent séparément, sans changer toute la monture. Les solaires sont équipées de verres de catégorie 3.
-
-À compléter par la boutique : les âges que vous équipez, vos conseils aux parents et les modèles que vous avez en ce moment.
+Nous pensons que le choix des lunettes doit être un plaisir, quel que soit l'âge. Cette collection permet aux plus jeunes d'affirmer leur personnalité avec des montures de caractère, tout en accordant l'importance nécessaire au confort et à l'adaptation à leur morphologie.

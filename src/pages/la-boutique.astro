@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import InfosPratiques from '../components/InfosPratiques.astro';
+import Avis from '../components/Avis.astro';
 import Presse from '../components/Presse.astro';
 import Reseaux from '../components/Reseaux.astro';
 import Provisoire from '../components/Provisoire.astro';
@@ -82,6 +83,12 @@ import marc from '../assets/equipe/marc.jpg';
   <section class="section" aria-labelledby="titre-presse">
     <div class="conteneur">
       <Presse idTitre="titre-presse" />
+    </div>
+  </section>
+
+  <section class="section section--douce" aria-labelledby="titre-avis">
+    <div class="conteneur">
+      <Avis idTitre="titre-avis" selection={[4]} titre="La boutique, vue par un client" />
     </div>
   </section>
 

@@ -1,16 +1,20 @@
 ---
-nom: Marc & Cécile, la collection maison
+nom: "C.CILE, la collection maison"
 ordre: 1
-accroche: Imaginée, dessinée et fabriquée dans notre atelier de Cambrai, en toute petite série.
+origine: "Cambrai, France · Fabrication artisanale"
+accroche: "Des lunettes imaginées, dessinées et fabriquées dans notre atelier à Cambrai."
 logo: ../../assets/marques/marc-et-cecile.svg
 photos:
   - src: ../../assets/photos/c-cile-1.jpg
     alt: Monture ronde de la collection maison présentée sur un buste
   - src: ../../assets/photos/c-cile-2.jpg
     alt: Monture transparente de la collection maison
-provisoire: true
 ---
 
-Notre collection maison est fabriquée en toute petite série, directement dans la boutique. Chaque modèle est dessiné, découpé et poli à quelques mètres des présentoirs.
+C.CILE est née de notre envie de créer des lunettes autrement. Au sein même de notre boutique, Cécile imagine et façonne des montures en petites séries, en laissant libre cours à sa créativité.
 
-Texte d'exemple : raconter ici l'origine de la collection, les matières utilisées, le nombre de modèles et ce qui les distingue. Deux ou trois paragraphes suffisent.
+Chaque collection possède sa propre histoire. Les formes, les couleurs, les matières et les détails de fabrication sont autant de moyens d'expression. Notre atelier nous permet également d'explorer des matériaux inattendus, comme la drêche issue du brassage de la bière.
+
+## Notre regard sur la collection
+
+C.CILE représente l'expression la plus personnelle de notre métier. C'est la liberté de créer sans suivre les tendances, de donner vie à nos idées et de proposer des lunettes que vous ne retrouverez pas partout ailleurs. Nous réalisons également des montures entièrement sur mesure, pensées autour de votre visage, de vos envies et de votre personnalité.

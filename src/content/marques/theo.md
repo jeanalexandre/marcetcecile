@@ -1,19 +1,28 @@
 ---
-nom: Theo
+nom: "Theo"
 ordre: 3
-accroche: Du plus épuré au plus extravagant, des montures venues d'Anvers.
+origine: "Anvers, Belgique · Design indépendant"
+accroche: "La couleur, l'audace et le plaisir de ne pas ressembler aux autres."
 logo: ../../assets/marques/theo.png
 photos:
   - src: ../../assets/photos/theo-1.jpg
-    alt: Trois montures Theo colorées et translucides
+    alt: "Trois montures Theo en métal, jaune, rose et verte, sur fond rose"
   - src: ../../assets/photos/theo-2.jpg
-    alt: Monture Theo
+    alt: "Affiche Theo, monture ronde rose et orange sur une silhouette noire"
+  - src: ../../assets/photos/theo-3.jpg
+    alt: "Monture hexagonale verte Theo, vue de face et de profil"
+  - src: ../../assets/photos/theo-4.jpg
+    alt: "Monture ronde écaille Theo sur fond bleu"
+  - src: ../../assets/photos/theo-5.jpg
+    alt: "Monture ronde Theo en métal, du brun au rose, sur fond vert"
 site: https://www.theo.be/
-provisoire: true
+avis: 5
 ---
 
-Theo vient d'Anvers et se reconnaît de loin. La marque range elle-même ses créations entre deux pôles, le minimaliste et l'extravagant, et tout l'intérêt est dans l'écart entre les deux.
+Née à la fin des années 1980 de la rencontre entre deux opticiens belges, Wim Somers et Patrick Hoet, Theo s'est imposée comme une référence incontournable de la lunetterie créative.
 
-Ses collections sont organisées en familles aux noms imagés : tubes, friskos, isolines, flow, waves, glues, locks, upside brows, pleins et vides. Chacune explore une idée de forme ou de construction. S'y ajoutent des séries plus graphiques, inspirées du néon, du pop art ou du vitrail, et des solaires.
+La marque cultive une approche libre et souvent humoristique du design. Jeux de couleurs, géométries inattendues, asymétries et détails ingénieux composent un univers immédiatement reconnaissable. Des montures les plus épurées aux créations les plus extravagantes, Theo explore toutes les façons de mettre un visage en valeur.
 
-À compléter par la boutique : l'histoire de la marque et sa fabrication (non détaillées sur son site), pourquoi vous l'avez choisie et les familles que vous présentez.
+## Pourquoi nous avons choisi Theo
+
+Nous aimons la capacité de Theo à surprendre, à provoquer des émotions et à révéler une personnalité. C'est une collection que l'on prend plaisir à faire découvrir en boutique, notamment à ceux qui pensent que les lunettes originales ne sont pas faites pour eux. L'essayage réserve souvent de belles surprises.

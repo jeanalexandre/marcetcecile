@@ -8,15 +8,15 @@ const marques = (await getCollection('marques')).sort((a, b) => a.data.ordre - b
 ---
 <Layout
   title="Marques de lunettes de créateurs à Cambrai | Marc & Cécile"
-  description="Les marques de lunettes chez Marc & Cécile à Cambrai : notre collection maison, Kuboraum, Theo, XIT, La Brique et la Violette et Very French Gangsters pour les enfants."
+  description="Les marques de lunettes chez Marc & Cécile à Cambrai : C.CILE, notre collection maison, Kuboraum, Theo, XIT, La Brique et la Violette, Folc, Lazare Studio et Very French Gangsters pour les enfants."
 >
   <section class="bandeau">
     <div class="conteneur bandeau__texte">
       <p class="cote">Les collections · {site.ville}</p>
       <h1>Nos <em>marques</em></h1>
       <p class="chapo">
-        Notre fierté : la collection maison, imaginée et fabriquée dans la boutique. Et des lunetiers
-        reconnus, chacun avec une identité forte.
+        Notre fierté : C.CILE, la collection maison, imaginée et fabriquée dans la boutique. Et des
+        lunetiers indépendants, chacun avec une identité forte.
       </p>
     </div>
   </section>
@@ -27,7 +27,12 @@ const marques = (await getCollection('marques')).sort((a, b) => a.data.ordre - b
         {marques.map((marque) => (
           <li>
             <a href={`/marques/${marque.id}/`}>
-              <Image class="photo" src={marque.data.photos[0].src} alt="" widths={[320, 480, 640]} sizes="(min-width: 52rem) 22rem, (min-width: 36rem) 50vw, 100vw" />
+              {marque.data.photos[0] ? (
+                <Image class="photo" src={marque.data.photos[0].src} alt="" widths={[320, 480, 640]} sizes="(min-width: 52rem) 22rem, (min-width: 36rem) 50vw, 100vw" />
+              ) : (
+                <span class="vignette" aria-hidden="true"><span>{marque.data.nom}</span></span>
+              )}
+              <p class="cote">{marque.data.origine}</p>
               <h2>{marque.data.nom}</h2>
               <p>{marque.data.accroche}</p>
             </a>
@@ -73,8 +78,36 @@ const marques = (await getCollection('marques')).sort((a, b) => a.data.ordre - b
     transition: transform 0.2s ease;
   }
 
-  .liste a:hover :global(img) {
+  .liste a:hover :global(img),
+  .liste a:hover .vignette {
     transform: scale(0.98);
+  }
+
+  /* Marque sans photo : une vignette typographique à la place */
+  .vignette {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    margin-bottom: 0.4rem;
+    padding: 1.5rem;
+    border-radius: var(--rayon);
+    background: var(--fond-fort);
+    color: var(--sur-fort);
+    font-family: var(--police-titre);
+    font-weight: 800;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    line-height: 1.1;
+    text-align: center;
+    text-transform: uppercase;
+    transition: transform 0.2s ease;
+  }
+
+  .liste li:nth-child(even) .vignette {
+    background: var(--fond-profond);
+  }
+
+  .liste .cote {
+    font-size: 0.72rem;
   }
 
   .liste h2 {
