@@ -6,9 +6,23 @@ accroche: "Des lunettes imaginées, dessinées et fabriquées dans notre atelier
 logo: ../../assets/marques/marc-et-cecile.svg
 photos:
   - src: ../../assets/photos/c-cile-1.jpg
-    alt: Monture ronde de la collection maison présentée sur un buste
+    alt: "Femme blonde portant une monture carrée écaille de la collection maison"
   - src: ../../assets/photos/c-cile-2.jpg
-    alt: Monture transparente de la collection maison
+    alt: "Solaires noires ovales de la collection maison, portées sur fond rose"
+  - src: ../../assets/photos/c-cile-3.jpg
+    alt: "Homme souriant portant une monture ronde bleu marine"
+  - src: ../../assets/photos/c-cile-4.jpg
+    alt: "Femme brune portant une monture carrée violette"
+  - src: ../../assets/photos/c-cile-5.jpg
+    alt: "Homme roux ajustant une monture ronde écaille claire"
+  - src: ../../assets/photos/c-cile-6.jpg
+    alt: "Jeune femme portant une monture ronde bleue tachetée, dans la rue"
+  - src: ../../assets/photos/c-cile-7.jpg
+    alt: "Homme aux cheveux blancs en veste bleue, portant une monture rectangulaire bleu vif"
+  - src: ../../assets/photos/c-cile-8.jpg
+    alt: "Homme en pull blanc portant une monture ronde bleue translucide"
+  - src: ../../assets/photos/c-cile-9.jpg
+    alt: "Solaires rouges « Last Hikari » posées sur du papier d’aluminium et des photos de concert"
 ---
 
 C.CILE est née de notre envie de créer des lunettes autrement. Au sein même de notre boutique, Cécile imagine et façonne des montures en petites séries, en laissant libre cours à sa créativité.
