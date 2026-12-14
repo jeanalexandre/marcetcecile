@@ -6,6 +6,7 @@ import Etapes from '../components/Etapes.astro';
 import Cotes from '../components/Cotes.astro';
 import Avis from '../components/Avis.astro';
 import Presse from '../components/Presse.astro';
+import { videos } from '../config/medias';
 import { site } from '../config/site';
 import { photo } from '../lib/photos';
 ---
@@ -60,6 +61,26 @@ import { photo } from '../lib/photos';
         <h2 id="titre-etapes">De la première idée à votre paire de lunettes</h2>
       </div>
       <Etapes variante="detail" />
+    </div>
+  </section>
+
+  <!-- Facebook refuse l'intégration de cette vidéo (droits sur son contenu) :
+       on renvoie donc vers elle par un lien. -->
+  <section class="section section--forte" aria-labelledby="titre-video">
+    <div class="conteneur appel">
+      <div class="entete-section" style="margin:0">
+        <p class="cote">En vidéo</p>
+        <h2 id="titre-video">Le sur-mesure, raconté en images</h2>
+        <p class="chapo">
+          Dans cet épisode de la mini-série du Petit Reportage, nous parlons du sur-mesure et du processus de
+          fabrication.
+        </p>
+      </div>
+      <div class="appel__actions">
+        <a class="bouton" href={videos.surMesure.lien} target="_blank" rel="noopener noreferrer">
+          Voir la vidéo sur Facebook
+        </a>
+      </div>
     </div>
   </section>
 

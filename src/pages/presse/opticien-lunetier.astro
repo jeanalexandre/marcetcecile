@@ -1,0 +1,155 @@
+---
+// Consultation de l'article paru dans Opticien-Lunetier (double page numérisée).
+// L'article reste la propriété du magazine : page non indexée, source citée.
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import article from '../../assets/presse/opticien-lunetier-797.jpg';
+---
+<Layout
+  title="« L’optique à quatre mains », Opticien-Lunetier n° 797 | Marc & Cécile"
+  description="Le portrait de Marc et Cécile paru dans le magazine Opticien-Lunetier, n° 797, octobre 2026."
+  noindex
+>
+  <section class="bandeau">
+    <div class="conteneur bandeau__texte">
+      <p class="cote">Opticien-Lunetier · n° 797 · octobre 2026</p>
+      <h1>L’optique à <em>quatre mains</em></h1>
+      <p class="chapo">Le portrait que le magazine Opticien-Lunetier nous a consacré, pages 18 et 19.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="article__actions">
+        <a class="bouton bouton--plein" href={article.src} target="_blank" rel="noopener noreferrer">
+          Ouvrir en grand
+        </a>
+        <a class="lien-fleche" href="/la-boutique/#titre-presse">Toutes les parutions</a>
+      </div>
+
+      <!-- Sur petit écran, la double page défile horizontalement pour rester lisible -->
+      <div
+        class="article__cadre"
+        tabindex="0"
+        role="group"
+        aria-label="Double page de l’article, défilement horizontal"
+        data-loupe={article.src}
+      >
+        <Image
+          src={article}
+          alt="Double page du magazine Opticien-Lunetier : l’article « L’optique à quatre mains » et une photo de Marc et Cécile dans leur boutique"
+          widths={[1200, 2000]}
+          sizes="(min-width: 75rem) 70rem, 60rem"
+          quality={85}
+          loading="eager"
+        />
+      </div>
+
+      <p class="article__source">
+        <span class="article__astuce">Survolez l’article à la souris pour l’agrandir.</span>
+        Article paru dans Opticien-Lunetier, n° 797, octobre 2026. Reproduit ici à titre de revue de presse ;
+        il reste la propriété du magazine.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // Loupe : à la souris, un disque suit le curseur et montre l'article agrandi.
+  // Rien sur écran tactile, où l'on zoome avec les doigts.
+  const AGRANDISSEMENT = 2;
+  const cadre = document.querySelector<HTMLElement>('[data-loupe]');
+  const image = cadre?.querySelector('img');
+
+  if (cadre && image && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const loupe = document.createElement('div');
+    loupe.className = 'article__loupe';
+    loupe.setAttribute('aria-hidden', 'true');
+    loupe.style.backgroundImage = `url("${cadre.dataset.loupe}")`;
+    document.body.append(loupe);
+    cadre.classList.add('article__cadre--loupe');
+
+    const masquer = () => loupe.classList.remove('article__loupe--visible');
+
+    cadre.addEventListener('pointermove', (evenement) => {
+      const zone = image.getBoundingClientRect();
+      const x = evenement.clientX - zone.left;
+      const y = evenement.clientY - zone.top;
+      if (x < 0 || y < 0 || x > zone.width || y > zone.height) return masquer();
+
+      const rayon = loupe.offsetWidth / 2;
+      loupe.style.left = `${evenement.clientX - rayon}px`;
+      loupe.style.top = `${evenement.clientY - rayon}px`;
+      loupe.style.backgroundSize = `${zone.width * AGRANDISSEMENT}px ${zone.height * AGRANDISSEMENT}px`;
+      loupe.style.backgroundPosition = `${rayon - x * AGRANDISSEMENT}px ${rayon - y * AGRANDISSEMENT}px`;
+      loupe.classList.add('article__loupe--visible');
+    });
+    cadre.addEventListener('pointerleave', masquer);
+    window.addEventListener('scroll', masquer, { passive: true });
+  }
+</script>
+
+<style>
+  .article__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .article__cadre {
+    overflow-x: auto;
+    border-radius: var(--rayon);
+    box-shadow: 0 0 0 1px var(--filet);
+    background: var(--blanc);
+  }
+
+  .article__cadre :global(img) {
+    display: block;
+    width: 100%;
+    min-width: 60rem;
+    height: auto;
+  }
+
+  .article__cadre--loupe {
+    cursor: none;
+  }
+
+  :global(.article__loupe) {
+    position: fixed;
+    z-index: 50;
+    /* Assez large pour couvrir une colonne de l'article, une fois agrandie */
+    width: 20rem;
+    height: 20rem;
+    border-radius: 50%;
+    border: 4px solid var(--accent);
+    background-color: var(--blanc);
+    background-repeat: no-repeat;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.3);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+  }
+
+  :global(.article__loupe--visible) {
+    opacity: 1;
+  }
+
+  /* Le conseil ne vaut qu'à la souris */
+  .article__astuce {
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .article__astuce {
+      display: inline;
+    }
+  }
+
+  .article__source {
+    margin-top: 1rem;
+    font-size: 0.92rem;
+    color: var(--texte-doux);
+  }
+</style>

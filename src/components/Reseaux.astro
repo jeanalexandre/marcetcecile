@@ -1,29 +1,19 @@
 ---
 // Mise en avant des réseaux sociaux de la boutique.
-// - variante « complete » : texte, boutons et quelques photos choisies (accueil)
+// - variante « complete » : texte, boutons et une vidéo de la série Facebook (accueil)
 // - variante « compacte » : texte et boutons seulement
 //
-// Les photos sont des images fixes, choisies à la main et renouvelées de temps
-// en temps. Pas de flux Instagram en direct : il imposerait un script tiers,
-// des cookies et un bandeau de consentement.
-import { Image } from 'astro:assets';
-import Provisoire from './Provisoire.astro';
+// La vidéo n'est chargée qu'au clic. Pas de flux en direct : il imposerait un
+// script tiers et des cookies dès l'arrivée sur la page.
+import ChargeAuClic from './ChargeAuClic.astro';
+import { videos } from '../config/medias';
 import { site } from '../config/site';
-import { photo } from '../lib/photos';
 
 interface Props {
   idTitre: string;
   variante?: 'complete' | 'compacte';
 }
 const { idTitre, variante = 'complete' } = Astro.props;
-
-// Photos mises en avant : à remplacer par des publications récentes.
-const publications = [
-  { src: photo('c-cile-2'), alt: 'Monture transparente de la collection maison' },
-  { src: photo('boutique-interieur-1'), alt: 'Comptoir d’accueil de la boutique' },
-  { src: photo('theo-2'), alt: 'Affiche Theo, monture ronde rose et orange' },
-  { src: photo('very-french-gangsters-2'), alt: 'Enfant portant des lunettes Very French Gangsters' },
-];
 ---
 <div class:list={['reseaux', `reseaux--${variante}`]}>
   <div class="reseaux__texte">
@@ -32,6 +22,10 @@ const publications = [
     <p class="chapo">
       Nouveautés en boutique, montures tout juste sorties de l’atelier, événements : ne manquez rien de
       notre actualité.
+    </p>
+    <p>
+      Sur Facebook, suivez aussi la mini-série du Petit Reportage sur la boutique et les marques, et ses
+      mini-jeux : nos artisans doivent reconnaître une paire à l’aveugle, rien qu’au toucher.
     </p>
     <div class="reseaux__boutons">
       <a class="bouton" href={site.liens.instagram} target="_blank" rel="noopener noreferrer">
@@ -50,18 +44,17 @@ const publications = [
   </div>
 
   {variante === 'complete' && (
-    <Provisoire aFournir="quatre photos de publications récentes">
-      <ul class="reseaux__photos">
-        {publications.map((publication) => (
-          <li>
-            <a href={site.liens.instagram} target="_blank" rel="noopener noreferrer">
-              <Image src={publication.src} alt={publication.alt} widths={[200, 320, 480]} sizes="(min-width: 52rem) 12rem, 45vw" />
-              <span class="masque-visuel"> : voir sur Instagram</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </Provisoire>
+    <div class="reseaux__video">
+      <ChargeAuClic
+        type="video"
+        url={videos.jeu.integration}
+        titre="Un épisode de la série du Petit Reportage"
+        bouton="Lire la vidéo"
+        lien={videos.jeu.lien}
+        libelleLien="Voir sur Facebook"
+        fournisseur="Facebook"
+      />
+    </div>
   )}
 </div>
 
@@ -85,31 +78,9 @@ const publications = [
     margin-top: 0.5rem;
   }
 
-  .reseaux__photos {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .reseaux__video {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.6rem;
-  }
-
-  .reseaux__photos a {
-    display: block;
-    border-radius: var(--rayon);
-    overflow: hidden;
-  }
-
-  .reseaux__photos :global(img) {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    transition: transform 0.25s ease;
-  }
-
-  .reseaux__photos a:hover :global(img) {
-    transform: scale(1.05);
+    justify-items: center;
   }
 
   @media (min-width: 52rem) {

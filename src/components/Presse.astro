@@ -1,49 +1,78 @@
 ---
-// « On parle de nous » : reportages consacrés à la boutique.
-// Les deux reportages existent (ils figurent sur la fiche Google), mais leurs
-// liens et leurs dates restent à fournir : le bloc est donc provisoire.
-import Provisoire from './Provisoire.astro';
+// « On parle de nous » : articles, chronique radio et reportages consacrés à
+// la boutique. Les parutions sont listées dans src/config/medias.ts.
+import { parutions } from '../config/medias';
 
 interface Props {
   idTitre: string;
 }
 const { idTitre } = Astro.props;
 
-const reportages = [
-  { media: 'Made in Nord', sujet: 'Reportage sur nos lunettes fabriquées à Cambrai.' },
-  { media: 'Le Petit Reportage', sujet: 'Reportage dans l’atelier de la boutique.' },
-];
 ---
 <div class="entete-section">
   <p class="cote">On parle de nous</p>
   <h2 id={idTitre}>L’atelier vu par les médias</h2>
 </div>
 
-<Provisoire aFournir="lien, date et description exacte de chaque reportage">
-  <ul class="presse">
-    {reportages.map((reportage) => (
-      <li class="tuile">
-        <h3>{reportage.media}</h3>
-        <p>{reportage.sujet}</p>
-        <p class="presse__lien">Lien vers la vidéo à ajouter</p>
-      </li>
-    ))}
-  </ul>
-</Provisoire>
+<ul class="presse">
+  {parutions.map((parution) => (
+    <li class="tuile">
+      <p class="presse__source">
+        <strong>{parution.media}</strong>{parution.precision && <>, {parution.precision}</>}
+      </p>
+      {parution.titre ? <h3>« {parution.titre} »</h3> : <p>{parution.sujet}</p>}
+      <p class="presse__detail">
+        {parution.genre}{parution.date && <> · <time datetime={parution.dateIso}>{parution.date}</time></>}{parution.note && <> · {parution.note}</>}
+      </p>
+      {parution.lien && (
+        <a
+          class="lien-fleche"
+          href={parution.lien}
+          {...(parution.lien.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+        >
+          {parution.libelleLien}<span class="masque-visuel"> : {parution.titre ?? parution.media}</span>
+        </a>
+      )}
+    </li>
+  ))}
+</ul>
+
 
 <style>
   .presse {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    /* Les tuiles de la dernière ligne s'étirent : pas de tuile seule dans un coin */
+    display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
   }
 
-  .presse__lien {
+  .presse .tuile {
+    flex: 1 1 17rem;
+    gap: 0.6rem;
+  }
+
+  .presse__source {
+    color: var(--texte) !important;
+    font-size: 1rem !important;
+  }
+
+  .presse h3 {
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+
+  .presse__detail {
     font-family: var(--police-cote);
     font-size: 0.78rem !important;
-    margin-top: 0.4rem;
   }
+
+  .presse .lien-fleche {
+    margin-top: auto;
+    padding-top: 0.4rem;
+    justify-self: start;
+  }
+
 </style>

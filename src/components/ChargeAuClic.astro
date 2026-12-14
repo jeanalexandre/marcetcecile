@@ -1,10 +1,10 @@
 ---
-// Contenu tiers (carte Google Maps, agenda Calendly) chargé seulement quand
+// Contenu tiers (carte Google Maps, agenda Calendly, vidéo Facebook) chargé seulement quand
 // le visiteur le demande : aucun cookie ni script tiers avant le clic.
 // Le choix est mémorisé sur l'appareil du visiteur pour ses prochaines visites.
 interface Props {
-  type: 'carte' | 'agenda';
-  /** URL de l'iframe (carte) ou de la page Calendly (agenda). */
+  type: 'carte' | 'agenda' | 'video';
+  /** URL de l'iframe (carte, vidéo) ou de la page Calendly (agenda). */
   url: string;
   titre: string;
   bouton: string;
@@ -56,13 +56,14 @@ const { type, url, titre, bouton, lien, libelleLien, fournisseur } = Astro.props
     bloc.querySelector('.tiers__invite')?.remove();
     bloc.setAttribute('data-charge', '');
 
-    if (type === 'carte') {
+    if (type === 'carte' || type === 'video') {
       const cadre = document.createElement('iframe');
       cadre.src = url;
       cadre.title = titre ?? '';
       cadre.loading = 'lazy';
       cadre.referrerPolicy = 'no-referrer-when-downgrade';
       cadre.allowFullscreen = true;
+      if (type === 'video') cadre.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
       bloc.append(cadre);
       return;
     }
@@ -114,6 +115,18 @@ const { type, url, titre, bouton, lien, libelleLien, fournisseur } = Astro.props
   .tiers--carte {
     min-height: 22rem;
     height: 100%;
+  }
+
+  /* Vidéo verticale (format des reels) */
+  .tiers--video {
+    width: 100%;
+    max-width: 19rem;
+    aspect-ratio: 267 / 476;
+  }
+
+  .tiers--video :global(iframe) {
+    min-height: 0;
+    background: var(--noir, #000);
   }
 
   .tiers__invite {
