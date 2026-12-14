@@ -42,7 +42,10 @@ const nomCourt = nom.split(',')[0];
         <div class="fiche__actions">
           <a class="bouton bouton--plein" href="/rendezvous/">Venir l’essayer</a>
           {siteMarque && (
-            <a href={siteMarque} target="_blank" rel="noopener noreferrer">Site officiel de {nomCourt}</a>
+            <a href={siteMarque} target="_blank" rel="noopener noreferrer">
+              {/* Certaines marques n'ont pas de site : le lien mène alors à leur compte Instagram */}
+              {siteMarque.includes('instagram.com') ? `${nomCourt} sur Instagram` : `Site officiel de ${nomCourt}`}
+            </a>
           )}
         </div>
       </div>

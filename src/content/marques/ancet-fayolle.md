@@ -13,6 +13,7 @@ photos:
     alt: "Machine de l'atelier et solaire violette à branches écaille"
   - src: ../../assets/photos/ancet-fayolle-4.jpg
     alt: "Solaire écaille à verres orangés et fraisage d'une monture"
+site: https://www.instagram.com/ancet.fayolle/
 ---
 
 L'histoire d'Ancet + Fayolle trouve ses racines dans l'industrie textile lyonnaise. Au milieu du XXe siècle, Marcel Fayolle et Louis Ancet développent des innovations destinées aux métiers à tisser.

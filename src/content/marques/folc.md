@@ -17,6 +17,7 @@ photos:
     alt: "Femme portant des solaires vert foncé Folc"
   - src: ../../assets/photos/folc-6.jpg
     alt: "Solaire Folc dégradé orange posée sur un bloc de pierre"
+site: https://www.folc-eyewear.com/
 ---
 
 Fondée à Barcelone en 2016 par la designer Marta Llinarès, Folc place le design au cœur de chacune de ses créations.

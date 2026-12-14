@@ -17,6 +17,7 @@ photos:
     alt: "Monture hexagonale noire et prune Clément Lunetier"
   - src: ../../assets/photos/clement-lunetier-6.jpg
     alt: "Monture carrée gris vert translucide Clément Lunetier"
+site: https://www.clementlunetier.com/
 ---
 
 Fondée en 2016 par deux opticiens strasbourgeois, Clément Lunetier propose une approche singulière de la fabrication de lunettes.

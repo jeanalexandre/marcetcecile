@@ -17,6 +17,7 @@ photos:
     alt: "Deux hommes portant des solaires à verres orangés devant la mer"
   - src: ../../assets/photos/lazare-studio-6.jpg
     alt: "Monture Lazare Studio fine en métal"
+site: https://www.lazare.studio/fr/
 ---
 
 Fondée à Lyon en 2020 par Alexandre Caton, opticien passionné de lunetterie, Lazare Studio revisite les grands classiques du design optique à travers une approche contemporaine et minimaliste.
