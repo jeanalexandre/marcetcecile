@@ -4,6 +4,19 @@ ordre: 11
 origine: "Reggio Emilia, Italie · Fabrication artisanale italienne"
 accroche: "Une élégance intemporelle, entre héritage italien et design contemporain."
 logo: ../../assets/marques/giorgio-nannini.png
+photos:
+  - src: ../../assets/photos/giorgio-nannini-1.jpg
+    alt: "Homme en blouson de cuir portant une monture Giorgio Nannini grise translucide"
+  - src: ../../assets/photos/giorgio-nannini-2.jpg
+    alt: "Homme en pull à motifs portant une monture ronde Giorgio Nannini miel translucide"
+  - src: ../../assets/photos/giorgio-nannini-3.jpg
+    alt: "Femme rousse portant une monture carrée Giorgio Nannini violette translucide"
+  - src: ../../assets/photos/giorgio-nannini-4.jpg
+    alt: "Gros plan sur une monture papillon Giorgio Nannini framboise"
+  - src: ../../assets/photos/giorgio-nannini-5.jpg
+    alt: "Homme en blouson de cuir portant des solaires Giorgio Nannini bordeaux à pont droit"
+  - src: ../../assets/photos/giorgio-nannini-6.jpg
+    alt: "Femme de profil portant des solaires Giorgio Nannini écaille, devant un paysage côtier"
 ---
 
 L'histoire de Nannini débute en 1954, lorsque Giorgio Nannini fabrique ses premières lunettes de protection destinées aux motocyclistes. En 2016, la marque Giorgio Nannini voit le jour, rendant hommage à son fondateur et à plusieurs décennies de savoir-faire lunetier.
