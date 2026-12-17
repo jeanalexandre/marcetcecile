@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import Provisoire from '../components/Provisoire.astro';
 import { site } from '../config/site';
 import { photo } from '../lib/photos';
 ---
@@ -36,22 +35,32 @@ import { photo } from '../lib/photos';
         <p class="cote">La sélection</p>
         <h2 id="titre-selection">Nos solaires</h2>
       </div>
-      <Provisoire aFournir="les marques solaires réellement en boutique et des photos de modèles">
-        <div class="tuiles">
-          <div class="tuile" style="--tuile:var(--turquoise)">
-            <h3>Solaires de créateurs</h3>
-            <p>Texte d’exemple : les marques proposées en solaire et ce qui les distingue.</p>
-          </div>
-          <div class="tuile" style="--tuile:var(--bleu)">
-            <h3>Solaires à votre vue</h3>
-            <p>Texte d’exemple : verres correcteurs teintés, polarisés ou photochromiques.</p>
-          </div>
-          <div class="tuile" style="--tuile:var(--marine)">
-            <h3>Solaires sur mesure</h3>
-            <p>Texte d’exemple : une monture solaire fabriquée dans l’atelier, à vos mesures.</p>
-          </div>
+      <div class="tuiles">
+        <div class="tuile" style="--tuile:var(--turquoise)">
+          <h3>Solaires de créateurs</h3>
+          <p>
+            Découvrez notre sélection de lunettes de soleil signées Theo, Clément Lunetier, Lazare Studio,
+            Giorgio Nannini, Common Ground et Komono. Des collections aux univers variés, des lignes
+            intemporelles aux créations les plus audacieuses, pour tous les styles et tous les budgets.
+          </p>
         </div>
-      </Provisoire>
+        <div class="tuile" style="--tuile:var(--bleu)">
+          <h3>Solaires à votre vue</h3>
+          <p>
+            Profitez du soleil sans compromis sur votre confort visuel. Nous adaptons vos lunettes de soleil
+            à votre correction avec des verres Essilor ou Novacel : teintés, dégradés, polarisés ou
+            photochromiques. Nous vous conseillons selon vos activités et votre sensibilité à la lumière.
+          </p>
+        </div>
+        <div class="tuile" style="--tuile:var(--marine)">
+          <h3>Solaires sur mesure</h3>
+          <p>
+            Imaginez une paire de lunettes de soleil qui ne ressemble qu’à vous. Dans notre atelier à
+            {site.ville}, Cécile dessine et fabrique votre monture sur mesure. Forme, couleur, matière et
+            teinte des verres : chaque détail est personnalisable selon vos envies et votre morphologie.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

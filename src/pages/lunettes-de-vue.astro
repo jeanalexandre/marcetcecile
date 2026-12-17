@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Reparation from '../components/Reparation.astro';
 import Avis from '../components/Avis.astro';
-import Provisoire from '../components/Provisoire.astro';
 import { site } from '../config/site';
 import { photo } from '../lib/photos';
 import essilor from '../assets/partenaires/essilor.png';
@@ -161,18 +160,24 @@ const laboratoires = [
         <p class="cote">Services</p>
         <h2 id="titre-services">Ce que nous faisons pour vous</h2>
       </div>
-      <Provisoire aFournir="la liste réelle des services, tiers payant et garanties">
-        <div class="tuiles">
-          <div class="tuile" style="--tuile:var(--marine)">
-            <h3>Mutuelles</h3>
-            <p>Texte d’exemple : tiers payant, offre 100 % Santé, devis.</p>
-          </div>
-          <div class="tuile" style="--tuile:var(--menthe)">
-            <h3>Entretien</h3>
-            <p>Texte d’exemple : réglages, nettoyage, changement de plaquettes.</p>
-          </div>
+      <div class="tuiles">
+        <div class="tuile" style="--tuile:var(--marine)">
+          <h3>Mutuelles</h3>
+          <p>
+            Nous pratiquons le tiers payant avec la plupart des complémentaires santé et vous accompagnons
+            dans vos démarches de remboursement. Devis détaillé, offre 100 % Santé et facilités de paiement :
+            nous vous aidons à trouver un équipement adapté à votre budget.
+          </p>
         </div>
-      </Provisoire>
+        <div class="tuile" style="--tuile:var(--menthe)">
+          <h3>Entretien</h3>
+          <p>
+            Nous assurons l’entretien de vos lunettes directement dans notre atelier à {site.ville} :
+            nettoyage, ajustage des montures, resserrage des vis, remplacement des plaquettes et réparations.
+            Notre savoir-faire artisanal nous permet également d’intervenir sur des réparations plus complexes.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 

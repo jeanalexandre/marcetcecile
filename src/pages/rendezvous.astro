@@ -2,7 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import ChargeAuClic from '../components/ChargeAuClic.astro';
 import IconeWhatsApp from '../components/IconeWhatsApp.astro';
-import Provisoire from '../components/Provisoire.astro';
 import { site } from '../config/site';
 ---
 <Layout
@@ -45,23 +44,29 @@ import { site } from '../config/site';
         </div>
 
         <h2 id="titre-aide">Avant de venir</h2>
-        <Provisoire aFournir="durée des rendez-vous et documents à apporter">
-          <dl class="infos">
-            <div>
-              <dt>Durée</dt>
-              <dd>Texte d’exemple : compter environ 30 minutes pour un examen de vue, 1 heure pour un projet sur mesure.</dd>
-            </div>
-            <div>
-              <dt>À apporter</dt>
-              <dd>Texte d’exemple : votre ordonnance, votre carte Vitale, votre carte de mutuelle et vos lunettes actuelles.</dd>
-            </div>
-          </dl>
-        </Provisoire>
         <dl class="infos">
+          <div>
+            <dt>Durée</dt>
+            <dd>
+              La durée de votre rendez-vous varie selon vos besoins : choix d’un nouvel équipement, examen de
+              vue, création de lunettes sur mesure ou adaptation aux lentilles de contact. Nous prenons le
+              temps nécessaire pour vous conseiller et vous accompagner.
+            </dd>
+          </div>
+          <div>
+            <dt>À apporter</dt>
+            <dd>
+              Pour faciliter votre prise en charge, pensez à vous munir de votre ordonnance, de votre carte
+              Vitale, de votre carte de mutuelle et de vos lunettes actuelles. Si vous portez déjà des
+              lentilles de contact, pensez également à apporter leurs références.
+            </dd>
+          </div>
           <div>
             <dt>Sans rendez-vous</dt>
             <dd>
-              La boutique est ouverte {site.horaires.jours.toLowerCase()},
+              La prise de rendez-vous n’est pas obligatoire. Nous vous accueillons également spontanément en
+              boutique pour découvrir nos collections, essayer des montures, faire ajuster ou réparer vos
+              lunettes. La boutique est ouverte {site.horaires.jours.toLowerCase()},
               {site.horaires.plages.join(' et ')}.
             </dd>
           </div>
