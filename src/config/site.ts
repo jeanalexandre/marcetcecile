@@ -40,7 +40,7 @@ export const site = {
     instagram: 'https://www.instagram.com/marc_et_cecile/',
     // Ouvre une conversation WhatsApp : l'application sur mobile, WhatsApp Web sur ordinateur.
     // Le numéro est celui de la boutique, au format international sans « + » ni espaces.
-    whatsapp: 'https://wa.me/33961002910',
+    whatsapp: 'https://wa.me/33688294177',
   },
 
   // Note et nombre d'avis relevés sur la fiche d'établissement Google.
