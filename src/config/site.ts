@@ -46,6 +46,12 @@ export const site = {
   // Note et nombre d'avis relevés sur la fiche d'établissement Google.
   // À mettre à jour à la main : la date est affichée à côté de la note.
   avisGoogle: { note: '5,0', nombre: 137, releve: 'novembre 2026' },
+
+  // Niveau de prix annoncé aux moteurs de recherche (données structurées), de
+  // « € » à « €€€€ ». Choix de la boutique : créateurs et sur-mesure, mais aussi
+  // des montures 100 % Santé et à tarif accessible. Doit concorder avec la
+  // fiche d'établissement Google.
+  gammeDePrix: '€€',
 } as const;
 
 export const navigation = [
