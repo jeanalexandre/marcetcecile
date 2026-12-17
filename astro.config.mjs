@@ -48,6 +48,9 @@ export default defineConfig({
   site,
   base: '/',
   trailingSlash: 'always',
+  // Astro 7 retire par défaut les espaces entre balises, à la manière de JSX.
+  // Les gabarits comptent sur l'espace conservé entre deux éléments en ligne.
+  compressHTML: true,
   integrations: [
     sitemap({
       filter: (page) => !horsSitemap.some((chemin) => new URL(page).pathname.startsWith(chemin)),
@@ -59,5 +62,10 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // Sans cible, la minification (Lightning CSS) vise les tout derniers
+      // navigateurs et retire des préfixes encore utiles (-webkit-mask…).
+      cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
+    },
   },
 });
