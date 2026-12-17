@@ -52,6 +52,11 @@ const { idTitre } = Astro.props;
   .presse .tuile {
     flex: 1 1 17rem;
     gap: 0.6rem;
+    /* En colonne flex, et non en grille : le détail et le lien peuvent ainsi
+       se caler en bas de la tuile, quelle que soit la longueur du titre */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .presse__source {
@@ -67,10 +72,11 @@ const { idTitre } = Astro.props;
   .presse__detail {
     font-family: var(--police-cote);
     font-size: 0.78rem !important;
+    /* Pousse le détail, et le lien qui le suit, en bas de la tuile */
+    margin-top: auto;
   }
 
   .presse .lien-fleche {
-    margin-top: auto;
     padding-top: 0.4rem;
     justify-self: start;
   }
