@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Provisoire from '../components/Provisoire.astro';
 import { site } from '../config/site';
 ---
 <Layout
@@ -17,15 +16,14 @@ import { site } from '../config/site';
   <section class="section">
     <div class="conteneur conteneur--etroit prose">
       <h2>Éditeur du site</h2>
-      <Provisoire aFournir="raison sociale, forme juridique, capital, SIRET, RCS, TVA, directeur de la publication, numéro ADELI ou RPPS">
-        <ul>
-          <li>Raison sociale et forme juridique : à compléter</li>
-          <li>Capital social : à compléter</li>
-          <li>SIRET et RCS : à compléter</li>
-          <li>Numéro de TVA intracommunautaire : à compléter</li>
-          <li>Directeur de la publication : à compléter</li>
-        </ul>
-      </Provisoire>
+      <ul>
+        <li>Raison sociale : MARC&amp;CECILE</li>
+        <li>Forme juridique : société à responsabilité limitée (SARL) au capital de 8 000 €</li>
+        <li>SIRET du siège social : 941 273 146 00014</li>
+        <li>RCS : Douai 941 273 146</li>
+        <li>Numéro de TVA intracommunautaire : FR70941273146</li>
+        <li>Directeur de la publication : Marc Richard, gérant</li>
+      </ul>
       <p>
         {site.nom}<br />
         {site.adresse.rue}, {site.adresse.codePostal} {site.adresse.ville}<br />
