@@ -15,7 +15,7 @@ export interface AvisClient {
 }
 
 export const avisClients: Record<number, AvisClient> = {
-  // Page sur mesure
+  // Accueil
   1: {
     auteur: 'Thierry F.',
     texte: [
@@ -82,7 +82,7 @@ export const avisClients: Record<number, AvisClient> = {
       '🙏',
     ],
   },
-  // Accueil
+  // Lunettes de vue
   8: {
     auteur: 'Pascale T.',
     texte: [
