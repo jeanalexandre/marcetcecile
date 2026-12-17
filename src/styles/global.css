@@ -596,7 +596,9 @@ html[data-saison] .decor {
 [data-decor="pied"] {
   inset: calc(var(--banderole-hauteur, 0px) * -1 + var(--banderole-decalage, 0px)) 0 auto 0;
   height: var(--banderole-hauteur, 0);
-  background: var(--banderole, none);
+  /* --banderole-pied : variante facultative pour le pied de page, quand le
+     sol de la banderole doit rester lisible sur une section claire. */
+  background: var(--banderole-pied, var(--banderole, none));
 }
 
 /* La banderole prend sa place : le bandeau et la dernière section de la page
