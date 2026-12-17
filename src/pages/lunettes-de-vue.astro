@@ -6,6 +6,26 @@ import Avis from '../components/Avis.astro';
 import Provisoire from '../components/Provisoire.astro';
 import { site } from '../config/site';
 import { photo } from '../lib/photos';
+import essilor from '../assets/partenaires/essilor.png';
+import novacel from '../assets/partenaires/novacel.png';
+import alcon from '../assets/partenaires/alcon.png';
+import coopervision from '../assets/partenaires/coopervision.png';
+import johnsonJohnson from '../assets/partenaires/johnson-johnson.png';
+import bauschLomb from '../assets/partenaires/bausch-lomb.png';
+import menicon from '../assets/partenaires/menicon.png';
+
+const verriers = [
+  { nom: 'Essilor', logo: essilor },
+  { nom: 'Novacel', logo: novacel },
+];
+
+const laboratoires = [
+  { nom: 'Alcon', logo: alcon },
+  { nom: 'CooperVision', logo: coopervision },
+  { nom: 'Johnson & Johnson (ACUVUE)', logo: johnsonJohnson },
+  { nom: 'Bausch + Lomb', logo: bauschLomb },
+  { nom: 'Menicon', logo: menicon },
+];
 ---
 <Layout
   title="Lunettes de vue et examen de vue à Cambrai | Marc & Cécile"
@@ -69,22 +89,80 @@ import { photo } from '../lib/photos';
     </div>
   </section>
 
+  <section class="section" aria-labelledby="titre-verres">
+    <div class="conteneur duo">
+      <div class="duo__texte">
+        <p class="cote">Les verres</p>
+        <h2 id="titre-verres">Des verres adaptés à votre quotidien</h2>
+        <p>
+          Parce que chaque regard est unique, nous sélectionnons vos verres correcteurs en fonction de votre
+          correction, de vos habitudes de vie, de vos besoins visuels et de votre budget.
+        </p>
+        <p>
+          Nous avons choisi de travailler avec deux verriers français reconnus pour leur expertise et leur
+          capacité d’innovation : Essilor et Novacel.
+        </p>
+        <p>
+          Des verres unifocaux aux verres progressifs, en passant par les solutions adaptées au travail sur
+          écran, nous vous accompagnons dans le choix de l’équipement le plus adapté à votre quotidien.
+        </p>
+        <p>
+          Nous accordons une attention particulière à la prise de mesures, au centrage et au montage de vos
+          verres, réalisés directement dans notre atelier à {site.ville}.
+        </p>
+      </div>
+      <ul class="partenaires" aria-label="Nos verriers partenaires">
+        {verriers.map((p) => (
+          <li><Image src={p.logo} alt={p.nom} width={240} /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--douce" aria-labelledby="titre-lentilles">
+    <div class="conteneur duo">
+      <div class="duo__texte">
+        <p class="cote">Lentilles de contact</p>
+        <h2 id="titre-lentilles">Des lentilles de contact adaptées à votre mode de vie</h2>
+        <p>
+          Que vous portiez des lentilles quotidiennement, occasionnellement ou pour la pratique d’une activité
+          sportive, nous vous accompagnons dans le choix de la solution la plus adaptée à vos besoins visuels.
+        </p>
+        <p>
+          Nous travaillons avec les principaux laboratoires spécialisés en lentilles de contact : Alcon,
+          CooperVision, Johnson &amp; Johnson (ACUVUE), Bausch + Lomb et Menicon.
+        </p>
+        <p>
+          Lentilles journalières, mensuelles, toriques ou multifocales, nous vous conseillons en fonction de
+          votre correction, de votre confort et de vos habitudes de vie.
+        </p>
+        <p>
+          Nous réalisons également des séances d’adaptation aux lentilles de contact dans notre boutique à
+          {site.ville}. Lors de ces rendez-vous, nous prenons le temps de vous apprendre à mettre, retirer,
+          nettoyer et entretenir vos lentilles, tout en vous sensibilisant aux bonnes pratiques d’hygiène.
+        </p>
+        <p>
+          Notre objectif est de vous permettre de porter vos lentilles en toute autonomie, avec confort,
+          confiance et sécurité.
+        </p>
+        <a class="lien-fleche" href="/rendezvous/">Réserver une séance d’adaptation</a>
+      </div>
+      <ul class="partenaires" aria-label="Nos laboratoires partenaires">
+        {laboratoires.map((p) => (
+          <li><Image src={p.logo} alt={p.nom} width={240} /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="titre-services">
     <div class="conteneur">
       <div class="entete-section">
-        <p class="cote">Verres et services</p>
+        <p class="cote">Services</p>
         <h2 id="titre-services">Ce que nous faisons pour vous</h2>
       </div>
-      <Provisoire aFournir="la liste réelle des services, verriers partenaires, tiers payant et garanties">
+      <Provisoire aFournir="la liste réelle des services, tiers payant et garanties">
         <div class="tuiles">
-          <div class="tuile" style="--tuile:var(--turquoise)">
-            <h3>Verres</h3>
-            <p>Texte d’exemple : types de verres proposés (unifocaux, progressifs, anti-lumière bleue) et verriers partenaires.</p>
-          </div>
-          <div class="tuile" style="--tuile:var(--bleu)">
-            <h3>Lentilles de contact</h3>
-            <p>Texte d’exemple : adaptation, essai et suivi des lentilles, renouvellement.</p>
-          </div>
           <div class="tuile" style="--tuile:var(--marine)">
             <h3>Mutuelles</h3>
             <p>Texte d’exemple : tiers payant, offre 100 % Santé, devis.</p>
@@ -124,6 +202,34 @@ import { photo } from '../lib/photos';
     aspect-ratio: 1;
     max-width: 23rem;
     justify-self: center;
+  }
+
+  /* Logos des partenaires : cartes blanches, le logo borné en hauteur et en largeur */
+  .partenaires {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .partenaires li {
+    display: grid;
+    place-items: center;
+    min-height: 7rem;
+    padding: 1.25rem;
+    background: var(--blanc);
+    border: 1px solid var(--filet);
+    border-radius: var(--rayon);
+  }
+
+  .partenaires :global(img) {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 4rem;
+    object-fit: contain;
   }
 
   .suite {
