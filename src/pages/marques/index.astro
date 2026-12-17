@@ -8,7 +8,8 @@ const marques = (await getCollection('marques')).sort((a, b) => a.data.ordre - b
 ---
 <Layout
   title="Marques de lunettes de créateurs à Cambrai | Marc & Cécile"
-  description="Les marques de lunettes chez Marc & Cécile à Cambrai : C.CILE, notre collection maison, Kuboraum, Theo, XIT, La Brique et la Violette, Folc, Lazare Studio et Very French Gangsters pour les enfants."
+  description={`Lunettes de créateurs à Cambrai : C.CILE, notre collection maison, et ${marques.length - 1} lunetiers indépendants, dont Kuboraum, Theo et XIT, chez Marc & Cécile.`}
+  ariane={[{ nom: 'Marques' }]}
 >
   <section class="bandeau">
     <div class="conteneur bandeau__texte">

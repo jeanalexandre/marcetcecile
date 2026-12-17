@@ -11,8 +11,9 @@ import cecile from '../assets/equipe/cecile.jpg';
 import marc from '../assets/equipe/marc.jpg';
 ---
 <Layout
-  title="La boutique : opticien avenue de la Victoire à Cambrai | Marc & Cécile"
-  description="La boutique Marc & Cécile, 23 avenue de la Victoire à Cambrai : un showroom décoré par des artistes locaux, une salle d’examen de vue et un atelier de fabrication. Horaires et accès."
+  title="Boutique d’opticien avenue de la Victoire, Cambrai | Marc & Cécile"
+  description="La boutique Marc & Cécile, 23 avenue de la Victoire à Cambrai : showroom, salle d’examen de vue et atelier de fabrication. Horaires et accès."
+  ariane={[{ nom: 'La boutique' }]}
 >
   <section class="bandeau">
     <div class="conteneur bandeau__grille">
@@ -30,6 +31,7 @@ import marc from '../assets/equipe/marc.jpg';
         widths={[320, 480, 800]}
         sizes="(min-width: 52rem) 22rem, 80vw"
         loading="eager"
+        fetchpriority="high"
       />
     </div>
   </section>

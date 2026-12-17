@@ -28,8 +28,13 @@ interface Props {
   description: string;
   /** Empêche l'indexation de la page (404, pages légales…). */
   noindex?: boolean;
+  /**
+   * Fil d'Ariane après « Accueil », pour les données structurées.
+   * Le dernier élément est la page courante : son `href` est inutile.
+   */
+  ariane?: { nom: string; href?: string }[];
 }
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, ariane = [] } = Astro.props;
 
 const canonique = new URL(Astro.url.pathname, Astro.site).href;
 const imagePartage = await getImage({
@@ -41,14 +46,15 @@ const imagePartage = await getImage({
 });
 const urlImagePartage = new URL(imagePartage.src, Astro.site).href;
 
-const donneesStructurees = {
-  '@context': 'https://schema.org',
+const idBoutique = new URL('/#boutique', Astro.site).href;
+const boutique = {
   '@type': 'Optician',
-  '@id': new URL('/#boutique', Astro.site).href,
+  '@id': idBoutique,
   name: site.nom,
   description: site.description,
   url: new URL('/', Astro.site).href,
   image: urlImagePartage,
+  logo: new URL('/brand/logo-2.svg', Astro.site).href,
   telephone: site.telephone.lien,
   email: site.email,
   address: {
@@ -76,6 +82,31 @@ const donneesStructurees = {
     target: new URL('/rendezvous/', Astro.site).href,
     name: 'Prendre rendez-vous',
   },
+};
+
+// Sur l'accueil : le site lui-même, pour le nom affiché dans les résultats.
+const siteWeb = Astro.url.pathname === '/' && {
+  '@type': 'WebSite',
+  '@id': new URL('/#site', Astro.site).href,
+  url: new URL('/', Astro.site).href,
+  name: site.nom,
+  inLanguage: 'fr-FR',
+  publisher: { '@id': idBoutique },
+};
+
+const filAriane = ariane.length > 0 && {
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ nom: 'Accueil', href: '/' }, ...ariane].map((etape, i, etapes) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: etape.nom,
+    item: i === etapes.length - 1 || !etape.href ? canonique : new URL(etape.href, Astro.site).href,
+  })),
+};
+
+const donneesStructurees = {
+  '@context': 'https://schema.org',
+  '@graph': [boutique, siteWeb, filAriane].filter(Boolean),
 };
 ---
 <!doctype html>

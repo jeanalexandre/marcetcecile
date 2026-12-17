@@ -112,6 +112,12 @@ a {
   text-underline-offset: 0.18em;
 }
 
+/* Lien placé dans une phrase : souligné, pour ne pas dépendre de la seule
+   couleur. Les liens stylés (boutons, tuiles, flèches) portent une classe. */
+main :is(p, dd) a:not([class]) {
+  text-decoration: underline;
+}
+
 img {
   max-width: 100%;
   height: auto;

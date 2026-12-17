@@ -6,7 +6,8 @@ import { photo } from '../lib/photos';
 ---
 <Layout
   title="Lunettes de soleil de créateurs à Cambrai | Marc & Cécile"
-  description="Lunettes de soleil à Cambrai : solaires de créateurs pour adultes et enfants, à votre vue si besoin, chez Marc & Cécile, opticien indépendant et artisan lunetier."
+  description="Lunettes de soleil à Cambrai : solaires de créateurs pour adultes et enfants, à votre vue si besoin, chez Marc & Cécile, opticien indépendant."
+  ariane={[{ nom: 'Solaires' }]}
 >
   <section class="bandeau">
     <div class="conteneur bandeau__grille">
@@ -25,6 +26,7 @@ import { photo } from '../lib/photos';
         widths={[320, 480, 704]}
         sizes="(min-width: 52rem) 22rem, 80vw"
         loading="eager"
+        fetchpriority="high"
       />
     </div>
   </section>

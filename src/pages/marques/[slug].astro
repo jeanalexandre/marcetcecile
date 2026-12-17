@@ -7,11 +7,16 @@ import Provisoire from '../../components/Provisoire.astro';
 import { site } from '../../config/site';
 
 export async function getStaticPaths() {
-  const marques = await getCollection('marques');
-  return marques.map((marque) => ({ params: { slug: marque.id }, props: { marque } }));
+  const marques = (await getCollection('marques')).sort((a, b) => a.data.ordre - b.data.ordre);
+  // Trois marques suivantes dans l'ordre de la liste, en boucle : chaque fiche
+  // reçoit ainsi des liens d'autres fiches, pas seulement de /marques/.
+  return marques.map((marque, i) => ({
+    params: { slug: marque.id },
+    props: { marque, voisines: [1, 2, 3].map((pas) => marques[(i + pas) % marques.length]) },
+  }));
 }
 
-const { marque } = Astro.props;
+const { marque, voisines } = Astro.props;
 const { Content } = await render(marque);
 const { nom, origine, accroche, logo, photos, avis, provisoire, site: siteMarque } = marque.data;
 const nomCourt = nom.split(',')[0];
@@ -19,6 +24,7 @@ const nomCourt = nom.split(',')[0];
 <Layout
   title={`${nomCourt} à Cambrai | Marc & Cécile, opticien`}
   description={`Lunettes ${nomCourt} à Cambrai chez Marc & Cécile, opticien indépendant. ${accroche}`}
+  ariane={[{ nom: 'Marques', href: '/marques/' }, { nom: nomCourt }]}
 >
   <section class="bandeau">
     <div class="conteneur bandeau__texte">
@@ -72,6 +78,16 @@ const nomCourt = nom.split(',')[0];
       <p class="chapo">En boutique au {site.adresse.rue}, {site.horaires.jours.toLowerCase()}.</p>
       <a class="lien-fleche" href="/marques/">Toutes les marques</a>
     </div>
+    <nav class="conteneur voisines" aria-labelledby="titre-voisines">
+      <h2 id="titre-voisines">À découvrir aussi</h2>
+      <ul>
+        {voisines.map((voisine) => (
+          <li><a href={`/marques/${voisine.id}/`}>{voisine.data.nom.split(',')[0]}</a></li>
+        ))}
+        <li><a href="/lunettes-de-vue/">Nos lunettes de vue</a></li>
+        <li><a href="/solaires/">Nos lunettes de soleil</a></li>
+      </ul>
+    </nav>
   </section>
 </Layout>
 
@@ -82,6 +98,24 @@ const nomCourt = nom.split(',')[0];
 
   .fiche {
     align-items: start;
+  }
+
+  .voisines {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: clamp(2rem, 5vw, 3rem);
+  }
+
+  .voisines h2 {
+    font-size: 1.1875rem;
+  }
+
+  .voisines ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.75rem;
   }
 
   /* Fiche sans photo : le texte seul, calé à gauche */
