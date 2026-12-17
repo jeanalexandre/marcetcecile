@@ -21,6 +21,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+        with:
+          # Historique complet : les dates <lastmod> du sitemap en dépendent.
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v6
