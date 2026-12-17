@@ -17,6 +17,7 @@ photos:
     alt: "Homme en blouson de cuir portant des solaires Giorgio Nannini bordeaux à pont droit"
   - src: ../../assets/photos/giorgio-nannini-6.jpg
     alt: "Femme de profil portant des solaires Giorgio Nannini écaille, devant un paysage côtier"
+site: https://www.giorgionannini.com/en/
 ---
 
 L'histoire de Nannini débute en 1954, lorsque Giorgio Nannini fabrique ses premières lunettes de protection destinées aux motocyclistes. En 2016, la marque Giorgio Nannini voit le jour, rendant hommage à son fondateur et à plusieurs décennies de savoir-faire lunetier.
