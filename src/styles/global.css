@@ -1,80 +1,652 @@
 @import "tailwindcss";
+@import "@fontsource-variable/unbounded";
+@import "@fontsource-variable/figtree";
+@import "@fontsource/dm-mono/latin-400.css";
+@import "@fontsource/dm-mono/latin-500.css";
 
-@theme {
-  --color-primary: #0E28A3;
-  --color-secondary: #0AE6D2;
-  --color-accent: #36C9C6;
-  --color-bgShowroom: #F6FFFE;
-
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-display: "Poppins", sans-serif;
-
-  --shadow-md-strong: 0 10px 30px rgba(16, 24, 40, 0.12);
-}
-
+/* ==========================================================================
+   Jetons
+   Toutes les couleurs du site passent par ces variables : un thème saisonnier
+   (src/styles/saisons/) les surcharge sans toucher aux pages.
+   ========================================================================== */
 
 :root {
-  --color-primary: #0E28A3;
-  --color-secondary: #0AE6D2;
+  /* Palette de la marque */
+  --bleu: #0e28a3;
+  --turquoise: #0ae6d2;
+  --marine: #1d2b52;
+  --menthe: #88d8d4;
+  --blanc: #ffffff;
+  --papier: #f3f5fc;
+  --encre: #0a1a6b;
+
+  /* Rôles */
+  --fond: var(--blanc);
+  --fond-doux: var(--papier);
+  --fond-fort: var(--bleu);
+  --fond-profond: var(--marine);
+  --texte: var(--marine);
+  --texte-doux: #4a558a;
+  --sur-fort: var(--blanc);
+  --sur-fort-doux: #dfe5ff;
+  --accent: var(--turquoise);
+  --sur-accent: var(--encre);
+  --lien: var(--bleu);
+  --filet: #d5dbf0;
+  --filet-sur-fort: rgb(255 255 255 / 0.28);
+
+  /* Typographie */
+  --police-titre: "Unbounded Variable", "Arial Black", system-ui, sans-serif;
+  --police-texte: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --police-cote: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Mesures */
+  --largeur: 72rem;
+  --gouttiere: clamp(1rem, 4vw, 2rem);
+  --rythme: clamp(3.5rem, 8vw, 6rem);
+  --rayon: 1.25rem;
+  --hauteur-entete: 4.5rem;
 }
 
-.text-primary {
-  color: var(--color-primary);
-}
-.bg-primary {
-  background-color: var(--color-primary);
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--hauteur-entete) + 1rem);
+  -webkit-text-size-adjust: 100%;
 }
 
-.btn-glass-white {
-  background: rgba(255,255,255,0.7);
-  backdrop-filter: blur(8px);
-  color: var(--color-primary);
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--police-titre);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+h1 {
+  font-weight: 800;
+  font-size: clamp(1.75rem, 6.6vw, 3.75rem);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+h2 {
+  font-weight: 700;
+  font-size: clamp(1.4rem, 3.6vw, 2.25rem);
+}
+
+h3 {
   font-weight: 600;
-  border: none;
-  padding: 0.75em 2em;
-  border-radius: 1.5em;
-  box-shadow: 0 4px 28px 0 rgba(40,52,77,0.08), 0 0.5px 1.5px 0 rgba(0,0,0,0.08);
-  text-align: center;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--lien);
+  text-underline-offset: 0.18em;
+}
+
+/* Lien placé dans une phrase : souligné, pour ne pas dépendre de la seule
+   couleur. Les liens stylés (boutons, tuiles, flèches) portent une classe. */
+main :is(p, dd) a:not([class]) {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   Structure
+   ========================================================================== */
+
+.conteneur {
+  width: 100%;
+  max-width: var(--largeur);
+  margin-inline: auto;
+  padding-inline: var(--gouttiere);
+}
+
+.conteneur--etroit {
+  max-width: 46rem;
+}
+
+.section {
+  padding-block: var(--rythme);
+}
+
+.section--douce {
+  background: var(--fond-doux);
+}
+
+.section--forte {
+  background: var(--fond-fort);
+  color: var(--sur-fort);
+}
+
+.section--profonde {
+  background: var(--fond-profond);
+  color: var(--sur-fort);
+}
+
+.section--forte a:not(.bouton),
+.section--profonde a:not(.bouton) {
+  color: inherit;
+}
+
+.entete-section {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 44rem;
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.chapo {
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  color: var(--texte-doux);
+  max-width: 40rem;
+}
+
+.section--forte .chapo,
+.section--profonde .chapo {
+  color: var(--sur-fort-doux);
+}
+
+.prose {
+  display: grid;
+  gap: 1rem;
+  max-width: 40rem;
+}
+
+.prose h2 {
+  margin-top: 1.5rem;
+  font-size: 1.375rem;
+}
+
+.prose ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.4rem;
+  list-style: disc;
+}
+
+.evitement {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--blanc);
+  color: var(--bleu);
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+}
+
+.evitement:focus {
+  top: 1rem;
+}
+
+.masque-visuel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Cote : l'étiquette façon plan d'atelier (trait de mesure + chiffres mono)
+   ========================================================================== */
+
+.cote {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--police-cote);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lien);
+}
+
+.cote::before {
+  content: "";
+  flex: none;
+  width: 2.5rem;
+  height: 0.7rem;
+  border-inline: 1.5px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat;
+}
+
+.bandeau .cote,
+.section--forte .cote,
+.section--profonde .cote {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Boutons
+   ========================================================================== */
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: 99px;
+  background: var(--accent);
+  color: var(--sur-accent);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
   cursor: pointer;
-  transition: background 0.2s, box-shadow 0.2s, color 0.2s;
-}
-.btn-glass-white:hover,
-.btn-glass-white:focus {
-  background: rgba(255,255,255,0.92);
-  color: var(--color-secondary); /* ou la couleur que tu veux pour hover */
-  box-shadow: 0 8px 36px 0 rgba(40,52,77,0.14), 0 1px 3px 0 rgba(0,0,0,0.12);
-  outline: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.container-max {
-  max-width: var(--max-w);
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
+.bouton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgb(10 26 107 / 0.25);
 }
 
-/* Animations visibles et naturelles */
-@keyframes float1 {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(60px, -40px) scale(1.1); }
-  100% { transform: translate(-60px, 50px) scale(0.9); }
+.bouton:active {
+  transform: none;
+  box-shadow: none;
 }
 
-@keyframes float2 {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-80px, 50px) scale(1.05); }
-  100% { transform: translate(80px, -60px) scale(1.1); }
+.bouton--plein {
+  background: var(--fond-fort);
+  color: var(--sur-fort);
 }
 
-@keyframes float3 {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(40px, 60px) scale(1.15); }
-  100% { transform: translate(-50px, -40px) scale(0.95); }
+.bouton--contour {
+  background: transparent;
+  border-color: currentColor;
+  color: var(--lien);
 }
 
+.section--forte .bouton--contour,
+.section--profonde .bouton--contour {
+  color: var(--sur-fort);
+}
 
+.lien-fleche {
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 1px;
+}
 
+.lien-fleche::after {
+  content: " →";
+}
 
+.lien-fleche:hover {
+  border-bottom-color: currentColor;
+}
 
+/* ==========================================================================
+   Formes de la fresque (SVG de /brand utilisés comme masques, donc recolorables)
+   ========================================================================== */
 
+.forme {
+  display: block;
+  aspect-ratio: 1;
+  background: currentColor;
+  -webkit-mask: var(--masque) center / contain no-repeat;
+  mask: var(--masque) center / contain no-repeat;
+}
+
+/* ==========================================================================
+   Composants partagés
+   ========================================================================== */
+
+/* Bandeau de titre des pages intérieures */
+.bandeau {
+  position: relative;
+  background: var(--fond-fort);
+  color: var(--sur-fort);
+  padding-block: clamp(2.5rem, 7vw, 4.5rem);
+  overflow: hidden;
+}
+
+.bandeau__grille {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.bandeau__texte {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+}
+
+.bandeau .chapo {
+  color: var(--sur-fort-doux);
+}
+
+.bandeau__visuel {
+  max-width: 22rem;
+  width: 100%;
+  justify-self: center;
+}
+
+@media (min-width: 52rem) {
+  .bandeau__grille {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}
+
+/* Texte + image côte à côte */
+.duo {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.duo__texte {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+@media (min-width: 52rem) {
+  .duo {
+    grid-template-columns: 1fr 1fr;
+  }
+  .duo--inverse > :first-child {
+    order: 2;
+  }
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  border-radius: var(--rayon);
+  object-fit: cover;
+  background: var(--fond-doux);
+}
+
+.photo--arche {
+  border-radius: 999px 999px var(--rayon) var(--rayon);
+}
+
+/* Galerie de photos (remplace les carrousels automatiques) */
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+
+.galerie .photo {
+  aspect-ratio: 4 / 5;
+  height: 100%;
+}
+
+.galerie > :first-child {
+  grid-column: span 2;
+}
+
+.galerie > :first-child .photo,
+.galerie > img:first-child {
+  aspect-ratio: 16 / 10;
+}
+
+@media (min-width: 40rem) {
+  .galerie--trois {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .galerie--trois > :first-child {
+    grid-column: auto;
+  }
+  .galerie--trois > img:first-child {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* Tuiles */
+.tuiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.75rem, 1fr));
+  gap: 0.75rem;
+}
+
+.tuile {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  padding: 1.1rem 1.1rem 1.3rem;
+  background: var(--fond);
+  border-radius: 0 0 var(--rayon) var(--rayon);
+  border-top: 6px solid var(--tuile, var(--fond-fort));
+  color: var(--texte);
+  text-decoration: none;
+  box-shadow: 0 1px 0 var(--filet);
+}
+
+/* Sur deux colonnes, une dernière tuile seule prend toute la largeur */
+@media (max-width: 34.99rem) {
+  .tuiles > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+.tuile p {
+  color: var(--texte-doux);
+  font-size: 0.97rem;
+}
+
+a.tuile {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+a.tuile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 var(--filet);
+}
+
+a.tuile h3::after {
+  content: " →";
+  color: var(--lien);
+}
+
+/* Appel à l'action de fin de page */
+.appel {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+@media (min-width: 52rem) {
+  .appel {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+  }
+}
+
+.appel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* Liste d'informations (adresse, horaires…) */
+.infos {
+  display: grid;
+  gap: 1.25rem;
+  font-style: normal;
+}
+
+.infos dt {
+  font-family: var(--police-cote);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-bottom: 0.2rem;
+}
+
+.infos dd {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Décor saisonnier : structure vide, remplie par src/styles/saisons/*.css
+   ========================================================================== */
+
+/* Calque plein écran. Chaque couche traverse l'écran une seule fois au
+   chargement de la page, puis reste hors champ : le décor ne gêne pas la
+   lecture. Une saison choisit le motif, le sens et la durée. */
+.decor {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+  display: none;
+}
+
+html[data-saison] .decor {
+  display: block;
+}
+
+.decor__couche {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+@keyframes decor-descend {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+@keyframes decor-monte {
+  from { transform: translateY(100%); }
+  to { transform: translateY(-100%); }
+}
+
+@keyframes decor-traverse {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes decor-balance {
+  from { translate: -14px 0; }
+  to { translate: 14px 0; }
+}
+
+/* Emplacements nommés : haut de l'accueil, dessus du pied de page */
+[data-decor] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Banderole : une saison définit --banderole (un fond CSS répété) et
+   --banderole-hauteur. Elle s'affiche au bas de chaque bandeau de titre et
+   sur le bord supérieur du pied de page. */
+.hero::after,
+.bandeau::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--banderole-hauteur, 0);
+  background: var(--banderole, none);
+  pointer-events: none;
+}
+
+[data-decor="pied"] {
+  inset: calc(var(--banderole-hauteur, 0px) * -1 + var(--banderole-decalage, 0px)) 0 auto 0;
+  height: var(--banderole-hauteur, 0);
+  /* --banderole-pied : variante facultative pour le pied de page, quand le
+     sol de la banderole doit rester lisible sur une section claire. */
+  background: var(--banderole-pied, var(--banderole, none));
+}
+
+/* La banderole prend sa place : le bandeau et la dernière section de la page
+   s'allongent de sa hauteur, pour qu'elle ne recouvre aucun contenu. */
+html[data-saison] :is(.hero, .bandeau) {
+  padding-bottom: max(clamp(2.5rem, 7vw, 4.5rem), calc(var(--banderole-hauteur, 0px) + 1.75rem));
+}
+
+html[data-saison] main > section:last-child {
+  padding-bottom: calc(var(--rythme) + var(--banderole-hauteur, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* Pas de décor en mouvement : les couches flottantes sont retirées. */
+  .decor {
+    display: none !important;
+  }
+  [data-decor] {
+    animation: none !important;
+  }
+}
+
+/* Galerie à vignettes égales (fiches marques) */
+.galerie--egale > :first-child {
+  grid-column: auto;
+}
+
+.galerie--egale > img:first-child {
+  aspect-ratio: 4 / 5;
+}
+
+.galerie--egale > img:last-child:nth-child(odd) {
+  grid-column: span 2;
+  aspect-ratio: 16 / 10;
+}

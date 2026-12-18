@@ -1,41 +1,186 @@
 ---
-// src/layouts/PageLayout.astro
+import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Decor from '../components/Decor.astro';
+import { site, estStaging } from '../config/site';
+import { saisons } from '../config/saisons';
+import { photo } from '../lib/photos';
 import '../styles/global.css';
-import ScrollToTop from '../components/ScrollToTop.astro';
-import Background from "../components/Background.astro";
-const { title, description } = Astro.props;
+
+// Chaque thème saisonnier devient un fichier CSS séparé. Seul celui de la
+// saison active est téléchargé, par le script placé dans <head>.
+const feuilles = import.meta.glob<string>('../styles/saisons/*.css', {
+  query: '?url',
+  import: 'default',
+  eager: true,
+});
+const calendrier = saisons.map((saison) => {
+  const css = feuilles[`../styles/saisons/${saison.id}.css`];
+  if (!css) {
+    throw new Error(`Saison « ${saison.id} » : fichier src/styles/saisons/${saison.id}.css introuvable.`);
+  }
+  return { ...saison, css };
+});
+
+interface Props {
+  title: string;
+  description: string;
+  /** Empêche l'indexation de la page (404, pages légales…). */
+  noindex?: boolean;
+  /**
+   * Fil d'Ariane après « Accueil », pour les données structurées.
+   * Le dernier élément est la page courante : son `href` est inutile.
+   */
+  ariane?: { nom: string; href?: string }[];
+}
+const { title, description, noindex = false, ariane = [] } = Astro.props;
+
+const canonique = new URL(Astro.url.pathname, Astro.site).href;
+const imagePartage = await getImage({
+  src: photo('facade'),
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  format: 'jpg',
+});
+const urlImagePartage = new URL(imagePartage.src, Astro.site).href;
+
+const idBoutique = new URL('/#boutique', Astro.site).href;
+const boutique = {
+  '@type': 'Optician',
+  '@id': idBoutique,
+  name: site.nom,
+  description: site.description,
+  url: new URL('/', Astro.site).href,
+  image: urlImagePartage,
+  logo: new URL('/brand/logo-2.svg', Astro.site).href,
+  telephone: site.telephone.lien,
+  priceRange: site.gammeDePrix,
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.adresse.rue,
+    postalCode: site.adresse.codePostal,
+    addressLocality: site.adresse.ville,
+    addressCountry: site.adresse.pays,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: site.adresse.latitude,
+    longitude: site.adresse.longitude,
+  },
+  openingHoursSpecification: site.horaires.structure.map((plage) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: plage.jours,
+    opens: plage.ouverture,
+    closes: plage.fermeture,
+  })),
+  hasMap: site.liens.googleMaps,
+  sameAs: [site.liens.facebook, site.liens.instagram],
+  potentialAction: {
+    '@type': 'ReserveAction',
+    target: new URL('/rendezvous/', Astro.site).href,
+    name: 'Prendre rendez-vous',
+  },
+};
+
+// Sur l'accueil : le site lui-même, pour le nom affiché dans les résultats.
+const siteWeb = Astro.url.pathname === '/' && {
+  '@type': 'WebSite',
+  '@id': new URL('/#site', Astro.site).href,
+  url: new URL('/', Astro.site).href,
+  name: site.nom,
+  inLanguage: 'fr-FR',
+  publisher: { '@id': idBoutique },
+};
+
+const filAriane = ariane.length > 0 && {
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ nom: 'Accueil', href: '/' }, ...ariane].map((etape, i, etapes) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: etape.nom,
+    item: i === etapes.length - 1 || !etape.href ? canonique : new URL(etape.href, Astro.site).href,
+  })),
+};
+
+const donneesStructurees = {
+  '@context': 'https://schema.org',
+  '@graph': [boutique, siteWeb, filAriane].filter(Boolean),
+};
 ---
 <!doctype html>
 <html lang="fr">
 <head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width,initial-scale=1" />
-	<title>{title}</title>
-	<meta name="description" content={description} />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonique} />
+  {(noindex || estStaging) && <meta name="robots" content="noindex, nofollow" />}
 
-	<!-- Favicon principale (Google) -->
-	<link rel="icon" href="/favicon.ico">
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content={site.nom} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonique} />
+  <meta property="og:image" content={urlImagePartage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Façade de la boutique Marc & Cécile à Cambrai" />
+  <meta name="twitter:card" content="summary_large_image" />
 
-	<!-- Favicon PNG (fallback Google SERP) -->
-	<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <meta name="theme-color" content="#0e28a3" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
 
-	<!-- Apple -->
-	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(donneesStructurees)} />
 
-	<!-- PWA / Android -->
-	<link rel="manifest" href="/site.webmanifest">
-
+  {/* Thème saisonnier : avant le premier rendu, pose data-saison sur <html>
+      et charge la feuille de style de la saison active, et elle seule. */}
+  <script is:inline define:vars={{ calendrier }}>
+    (function () {
+      if (!calendrier.length) return;
+      var d = new Date();
+      var jour = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      // ?saison=<id> force une saison, ?saison=aucune les coupe toutes,
+      // ?saison=auto revient au calendrier. Le choix tient pendant toute la
+      // visite (onglet), pour pouvoir naviguer sans le répéter.
+      var demande = new URLSearchParams(location.search).get('saison');
+      try {
+        if (demande === 'auto') { sessionStorage.removeItem('saison'); demande = null; }
+        else if (demande) sessionStorage.setItem('saison', demande);
+        else demande = sessionStorage.getItem('saison');
+      } catch (e) {}
+      var active = null;
+      for (var i = 0; i < calendrier.length; i++) {
+        var s = calendrier[i];
+        var dansPeriode = s.debut <= s.fin ? jour >= s.debut && jour <= s.fin : jour >= s.debut || jour <= s.fin;
+        if (demande ? s.id === demande : dansPeriode) { active = s; break; }
+      }
+      if (!active) return;
+      document.documentElement.setAttribute('data-saison', active.id);
+      var lien = document.createElement('link');
+      lien.rel = 'stylesheet';
+      lien.href = active.css;
+      // Bloque le rendu le temps du chargement : pas de flash sans décor.
+      lien.setAttribute('blocking', 'render');
+      document.head.appendChild(lien);
+    })();
+  </script>
 </head>
-<body class="antialiased">
-<Header />
-<main id="main-content" style="position:relative;">
-	<!--<BackgroundGrid />-->
-	<Background src="/brand/multi-waves.svg" size="250px" opacity="0.08" />
-	<slot />
-</main>
-<Footer />
-<ScrollToTop />
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <Header />
+  <main id="contenu">
+    <slot />
+  </main>
+  <Footer />
+  <Decor />
 </body>
 </html>

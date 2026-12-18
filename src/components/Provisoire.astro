@@ -1,0 +1,51 @@
+---
+// Encadre un contenu factice, placé là pour montrer le résultat attendu.
+//
+// - Sur le staging : le bloc est entouré de pointillés et étiqueté.
+// - En production : le build échoue. Aucun texte provisoire ne peut partir
+//   en ligne par erreur.
+import { estStaging } from '../config/site';
+
+interface Props {
+  /** Ce que la boutique doit fournir pour remplacer ce bloc. */
+  aFournir?: string;
+}
+const { aFournir } = Astro.props;
+
+if (import.meta.env.PROD && !estStaging) {
+  throw new Error(
+    `Contenu provisoire sur ${Astro.url.pathname}` +
+      (aFournir ? ` (à fournir : ${aFournir})` : '') +
+      `. Remplacez-le par le contenu définitif avant de publier en production, ` +
+      `ou construisez le site de démonstration avec PUBLIC_STAGING=true.`,
+  );
+}
+---
+<div class="provisoire">
+  <p class="provisoire__etiquette">
+    <strong>Contenu provisoire</strong>{aFournir && <span> · à fournir : {aFournir}</span>}
+  </p>
+  <slot />
+</div>
+
+<style>
+  .provisoire {
+    position: relative;
+    outline: 2px dashed #c2410c;
+    outline-offset: 0.6rem;
+    border-radius: 0.5rem;
+    margin-block: 0.6rem;
+  }
+  .provisoire__etiquette {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.3rem;
+    background: #fff1e7;
+    color: #7c2d12;
+    font-family: var(--police-cote);
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+  }
+</style>

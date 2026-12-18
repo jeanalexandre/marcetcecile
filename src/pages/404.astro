@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { navigation } from '../config/site';
+---
+<Layout
+  title="Page introuvable | Marc & Cécile, opticien à Cambrai"
+  description="Cette page n’existe pas ou a été déplacée."
+  noindex
+>
+  <section class="bandeau">
+    <div class="conteneur bandeau__texte">
+      <p class="cote">Erreur 404</p>
+      <h1>On a cherché <em>partout</em></h1>
+      <p class="chapo">Même avec de bonnes lunettes, cette page reste introuvable.</p>
+      <a class="bouton" href="/">Retour à l’accueil</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <ul class="liens">
+        {navigation.map((lien) => <li><a class="lien-fleche" href={lien.href}>{lien.libelle}</a></li>)}
+        <li><a class="lien-fleche" href="/rendezvous/">Prendre rendez-vous</a></li>
+      </ul>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .liens {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+  }
+</style>

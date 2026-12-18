@@ -1,0 +1,247 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Reparation from '../components/Reparation.astro';
+import Avis from '../components/Avis.astro';
+import { site } from '../config/site';
+import { photo } from '../lib/photos';
+import essilor from '../assets/partenaires/essilor.png';
+import novacel from '../assets/partenaires/novacel.png';
+import alcon from '../assets/partenaires/alcon.png';
+import coopervision from '../assets/partenaires/coopervision.png';
+import johnsonJohnson from '../assets/partenaires/johnson-johnson.png';
+import bauschLomb from '../assets/partenaires/bausch-lomb.png';
+import menicon from '../assets/partenaires/menicon.png';
+
+const verriers = [
+  { nom: 'Essilor', logo: essilor },
+  { nom: 'Novacel', logo: novacel },
+];
+
+const laboratoires = [
+  { nom: 'Alcon', logo: alcon },
+  { nom: 'CooperVision', logo: coopervision },
+  { nom: 'Johnson & Johnson (ACUVUE)', logo: johnsonJohnson },
+  { nom: 'Bausch + Lomb', logo: bauschLomb },
+  { nom: 'Menicon', logo: menicon },
+];
+---
+<Layout
+  title="Lunettes de vue et examen de vue à Cambrai | Marc & Cécile"
+  description="Lunettes de vue à Cambrai : examen de vue en boutique, montures de créateurs et lentilles de contact chez Marc & Cécile, opticien indépendant."
+  ariane={[{ nom: 'Lunettes de vue' }]}
+>
+  <section class="bandeau">
+    <div class="conteneur bandeau__texte">
+      <p class="cote">Opticien indépendant · {site.ville}</p>
+      <h1>Lunettes <em>de vue</em></h1>
+      <p class="chapo">
+        Un examen de vue sur place, des montures pour tous les budgets et des verres choisis pour votre quotidien.
+      </p>
+      <a class="bouton" href="/rendezvous/">Prendre rendez-vous</a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-examen">
+    <div class="conteneur duo">
+      <div class="duo__texte">
+        <p class="cote">Examen de vue</p>
+        <h2 id="titre-examen">Faites contrôler votre vue en boutique</h2>
+        <p>
+          Bénéficiez d’un suivi précis de votre vue grâce à notre salle d’examen entièrement équipée.
+          Un contrôle régulier assure le confort de vos lunettes.
+        </p>
+        <p>
+          Nos opticiens réalisent votre examen de vue et le renouvellement de votre ordonnance, puis vous
+          accompagnent dans le choix de votre nouvelle monture si besoin.
+        </p>
+        <a class="lien-fleche" href="/rendezvous/">Réserver un examen de vue</a>
+      </div>
+      <Image
+        class="photo examen"
+        src={photo('salle-exam')}
+        alt="Salle d’examen de vue : réfracteur et écran de test"
+        widths={[320, 370]}
+        sizes="(min-width: 52rem) 23rem, 100vw"
+      />
+    </div>
+  </section>
+
+  <section class="section section--douce" aria-labelledby="titre-montures">
+    <div class="conteneur">
+      <div class="entete-section">
+        <p class="cote">Les montures</p>
+        <h2 id="titre-montures">Des montures accessibles aux pièces de créateurs</h2>
+        <p class="chapo">
+          Notre sélection s’adapte à tous les besoins : des montures accessibles, de grandes marques de
+          créateurs, et la possibilité de concevoir votre paire unique.
+        </p>
+      </div>
+      <div class="galerie galerie--trois">
+        <Image class="photo" src={photo('c-cile-1')} alt="Femme blonde portant une monture carrée écaille de la collection maison" widths={[320, 480, 640]} sizes="(min-width: 40rem) 22rem, 100vw" />
+        <Image class="photo" src={photo('theo-1')} alt="Trois montures Theo colorées" widths={[320, 480, 640]} sizes="(min-width: 40rem) 22rem, 50vw" />
+        <Image class="photo" src={photo('xit-2')} alt="Monture turquoise et bleue XIT" widths={[320, 480, 640]} sizes="(min-width: 40rem) 22rem, 50vw" />
+      </div>
+      <p class="suite">
+        <a class="lien-fleche" href="/marques/">Voir les marques</a>
+        <a class="lien-fleche" href="/surmesure/">Le sur-mesure</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-verres">
+    <div class="conteneur duo">
+      <div class="duo__texte">
+        <p class="cote">Les verres</p>
+        <h2 id="titre-verres">Des verres adaptés à votre quotidien</h2>
+        <p>
+          Parce que chaque regard est unique, nous sélectionnons vos verres correcteurs en fonction de votre
+          correction, de vos habitudes de vie, de vos besoins visuels et de votre budget.
+        </p>
+        <p>
+          Nous avons choisi de travailler avec deux verriers français reconnus pour leur expertise et leur
+          capacité d’innovation : Essilor et Novacel.
+        </p>
+        <p>
+          Des verres unifocaux aux verres progressifs, en passant par les solutions adaptées au travail sur
+          écran, nous vous accompagnons dans le choix de l’équipement le plus adapté à votre quotidien.
+        </p>
+        <p>
+          Nous accordons une attention particulière à la prise de mesures, au centrage et au montage de vos
+          verres, réalisés directement dans notre atelier à {site.ville}.
+        </p>
+      </div>
+      <ul class="partenaires" aria-label="Nos verriers partenaires">
+        {verriers.map((p) => (
+          <li><Image src={p.logo} alt={p.nom} width={240} /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--douce" aria-labelledby="titre-lentilles">
+    <div class="conteneur duo">
+      <div class="duo__texte">
+        <p class="cote">Lentilles de contact</p>
+        <h2 id="titre-lentilles">Des lentilles de contact adaptées à votre mode de vie</h2>
+        <p>
+          Que vous portiez des lentilles quotidiennement, occasionnellement ou pour la pratique d’une activité
+          sportive, nous vous accompagnons dans le choix de la solution la plus adaptée à vos besoins visuels.
+        </p>
+        <p>
+          Nous travaillons avec les principaux laboratoires spécialisés en lentilles de contact : Alcon,
+          CooperVision, Johnson &amp; Johnson (ACUVUE), Bausch + Lomb et Menicon.
+        </p>
+        <p>
+          Lentilles journalières, mensuelles, toriques ou multifocales, nous vous conseillons en fonction de
+          votre correction, de votre confort et de vos habitudes de vie.
+        </p>
+        <p>
+          Nous réalisons également des séances d’adaptation aux lentilles de contact dans notre boutique à
+          {site.ville}. Lors de ces rendez-vous, nous prenons le temps de vous apprendre à mettre, retirer,
+          nettoyer et entretenir vos lentilles, tout en vous sensibilisant aux bonnes pratiques d’hygiène.
+        </p>
+        <p>
+          Notre objectif est de vous permettre de porter vos lentilles en toute autonomie, avec confort,
+          confiance et sécurité.
+        </p>
+        <a class="lien-fleche" href="/rendezvous/">Réserver une séance d’adaptation</a>
+      </div>
+      <ul class="partenaires" aria-label="Nos laboratoires partenaires">
+        {laboratoires.map((p) => (
+          <li><Image src={p.logo} alt={p.nom} width={240} /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-services">
+    <div class="conteneur">
+      <div class="entete-section">
+        <p class="cote">Services</p>
+        <h2 id="titre-services">Ce que nous faisons pour vous</h2>
+      </div>
+      <div class="tuiles">
+        <div class="tuile" style="--tuile:var(--marine)">
+          <h3>Mutuelles</h3>
+          <p>
+            Nous pratiquons le tiers payant avec la plupart des complémentaires santé et vous accompagnons
+            dans vos démarches de remboursement. Devis détaillé, offre 100 % Santé et facilités de paiement :
+            nous vous aidons à trouver un équipement adapté à votre budget.
+          </p>
+        </div>
+        <div class="tuile" style="--tuile:var(--menthe)">
+          <h3>Entretien</h3>
+          <p>
+            Nous assurons l’entretien de vos lunettes directement dans notre atelier à {site.ville} :
+            nettoyage, ajustage des montures, resserrage des vis, remplacement des plaquettes et réparations.
+            Notre savoir-faire artisanal nous permet également d’intervenir sur des réparations plus complexes.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Reparation />
+
+  <section class="section section--douce" aria-labelledby="titre-avis">
+    <div class="conteneur">
+      <Avis idTitre="titre-avis" selection={[6, 10, 8]} titre="L’examen de vue et les verres, vus par nos clients" />
+    </div>
+  </section>
+
+  <section class="section section--forte" aria-labelledby="titre-rdv">
+    <div class="conteneur appel">
+      <div class="entete-section" style="margin:0">
+        <h2 id="titre-rdv">Besoin de nouvelles lunettes ?</h2>
+        <p class="chapo">Prenez rendez-vous pour un examen de vue ou un essayage.</p>
+      </div>
+      <div class="appel__actions">
+        <a class="bouton" href="/rendezvous/">Prendre rendez-vous</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .examen {
+    aspect-ratio: 1;
+    max-width: 23rem;
+    justify-self: center;
+  }
+
+  /* Logos des partenaires : cartes blanches, le logo borné en hauteur et en largeur */
+  .partenaires {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .partenaires li {
+    display: grid;
+    place-items: center;
+    min-height: 7rem;
+    padding: 1.25rem;
+    background: var(--blanc);
+    border: 1px solid var(--filet);
+    border-radius: var(--rayon);
+  }
+
+  .partenaires :global(img) {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 4rem;
+    object-fit: contain;
+  }
+
+  .suite {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin-top: 1.75rem;
+  }
+</style>

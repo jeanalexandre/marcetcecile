@@ -1,0 +1,220 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import InfosPratiques from '../components/InfosPratiques.astro';
+import Avis from '../components/Avis.astro';
+import Presse from '../components/Presse.astro';
+import Reseaux from '../components/Reseaux.astro';
+import { site } from '../config/site';
+import { photo } from '../lib/photos';
+import cecile from '../assets/equipe/cecile.jpg';
+import marc from '../assets/equipe/marc.jpg';
+---
+<Layout
+  title="Boutique d’opticien avenue de la Victoire, Cambrai | Marc & Cécile"
+  description="La boutique Marc & Cécile, 23 avenue de la Victoire à Cambrai : showroom, salle d’examen de vue et atelier de fabrication. Horaires et accès."
+  ariane={[{ nom: 'La boutique' }]}
+>
+  <section class="bandeau">
+    <div class="conteneur bandeau__grille">
+      <div class="bandeau__texte">
+        <p class="cote">{site.adresse.rue} · {site.ville}</p>
+        <h1>La <em>boutique</em></h1>
+        <p class="chapo">
+          Un espace lumineux et chaleureux en plein centre de Cambrai, décoré par des artistes locaux.
+        </p>
+      </div>
+      <Image
+        class="photo photo--arche bandeau__visuel accueil"
+        src={photo('marc-et-cecile')}
+        alt="Marc et Cécile, souriants, dans la boutique"
+        widths={[320, 480, 800]}
+        sizes="(min-width: 52rem) 22rem, 80vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-lieu">
+    <div class="conteneur">
+      <div class="entete-section">
+        <p class="cote">Le lieu</p>
+        <h2 id="titre-lieu">Showroom, salle d’examen et atelier</h2>
+        <p class="chapo">
+          Tout se passe au même endroit : vous essayez les montures, nous contrôlons votre vue, et nous
+          fabriquons dans l’atelier.
+        </p>
+      </div>
+      <div class="galerie galerie--trois galerie--egale">
+        <Image class="photo" src={photo('facade')} alt="Façade bleue de la boutique Marc & Cécile" widths={[320, 480, 800]} sizes="(min-width: 40rem) 22rem, 50vw" />
+        <Image class="photo" src={photo('boutique-interieur-2')} alt="La fresque colorée de la boutique, au-dessus d’un canapé en cuir" widths={[320, 480, 800]} sizes="(min-width: 40rem) 22rem, 50vw" />
+        <Image class="photo" src={photo('boutique-interieur-3')} alt="Présentoirs de montures et bureaux d’essayage" widths={[320, 480, 800]} sizes="(min-width: 40rem) 22rem, 50vw" />
+        <Image class="photo" src={photo('boutique-interieur-4')} alt="Vue d’ensemble de la boutique, sous les lustres" widths={[320, 480, 800]} sizes="(min-width: 40rem) 22rem, 50vw" />
+        <Image class="photo" src={photo('boutique-conseil')} alt="Marc et Cécile conseillent une cliente sur le canapé, devant la fresque" widths={[320, 480, 800]} sizes="(min-width: 40rem) 22rem, 50vw" />
+        <Image class="photo" src={photo('atelier')} alt="L’atelier de fabrication des montures" widths={[320, 480, 766]} sizes="(min-width: 40rem) 22rem, 50vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--douce" aria-labelledby="titre-histoire">
+    <div class="conteneur">
+      <div class="entete-section">
+        <p class="cote">Notre histoire</p>
+        <h2 id="titre-histoire">Deux opticiens, une passion commune</h2>
+      </div>
+      <div class="prose">
+        <p>
+          MARC&amp;CECILE est né de notre passion commune pour la lunetterie et de notre envie d’exercer le
+          métier d’opticien autrement.
+        </p>
+        <p>
+          Après plusieurs années d’expérience dans le monde de l’optique, nous avons décidé de réunir nos
+          savoir-faire autour d’un projet commun : créer une boutique indépendante où se rencontrent
+          l’optique, l’artisanat et le design.
+        </p>
+        <p>
+          C’est le 20 mai 2025 que nous avons ouvert les portes de MARC&amp;CECILE, avenue de la Victoire,
+          à Cambrai.
+        </p>
+        <p>
+          Nous avons imaginé un espace de 150 m² réunissant des collections de créateurs indépendants, une
+          salle d’examen de vue et un atelier de fabrication artisanale ouvert sur la boutique.
+        </p>
+        <p>
+          Notre volonté est de proposer une lunetterie différente, créative et accessible à tous les
+          budgets, tout en privilégiant la qualité du conseil, la proximité et le savoir-faire.
+        </p>
+        <p>
+          Nous avons également souhaité faire de notre boutique un lieu à notre image, où l’art et le
+          design occupent une place à part entière. La fresque murale réalisée par Grafakie, ainsi que les
+          créations de Van Mulukom, notamment les cubes et l’ancienne radio revisitée, participent à
+          l’identité singulière du lieu.
+        </p>
+        <p>
+          Plus qu’un magasin d’optique, MARC&amp;CECILE est l’aboutissement d’un projet commun et
+          l’expression de notre passion pour un métier que nous souhaitons exercer avec liberté, créativité
+          et authenticité.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-equipe">
+    <div class="conteneur">
+      <div class="entete-section">
+        <p class="cote">Les fondateurs</p>
+        <h2 id="titre-equipe">Marc et Cécile</h2>
+      </div>
+      <ul class="portraits">
+        <li>
+          <Image class="photo" src={marc} alt="Portrait de Marc" widths={[200, 400]} sizes="12rem" />
+          <div class="portraits__texte">
+            <h3>Marc</h3>
+            <p class="portraits__role">Opticien et cofondateur</p>
+            <p>
+              Au fil de ses expériences professionnelles chez Optique Olivier à Lille, Optique Robert à
+              Abbeville, ainsi que durant une année passée en Martinique, Marc a développé une sensibilité
+              particulière pour la lunetterie de créateurs et l’univers de l’optique haut de gamme.
+            </p>
+            <p>
+              Passionné par les belles montures et les histoires qui se cachent derrière chaque marque, il
+              sélectionne les collections présentes en boutique. Il vous accompagne également dans le choix
+              de votre équipement, en associant conseils esthétiques et expertise technique.
+            </p>
+          </div>
+        </li>
+        <li>
+          <Image class="photo" src={cecile} alt="Portrait de Cécile" widths={[200, 368]} sizes="12rem" />
+          <div class="portraits__texte">
+            <h3>Cécile</h3>
+            <p class="portraits__role">Opticienne, artisan lunetier et cofondatrice</p>
+            <p>
+              Passionnée par les formes, les couleurs et le travail des matières, Cécile a choisi d’associer
+              son métier d’opticienne à celui d’artisan lunetier.
+            </p>
+            <p>
+              Au sein de notre atelier à Cambrai, elle imagine, dessine et fabrique les montures de sa
+              propre marque, C.CILE. De la première esquisse au polissage final, elle réalise chaque étape
+              de fabrication et donne également vie à des lunettes entièrement sur mesure.
+            </p>
+            <p>
+              Sa créativité et son savoir-faire permettent de proposer une approche plus personnelle de la
+              lunetterie, où chaque monture peut devenir une pièce unique.
+            </p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-presse">
+    <div class="conteneur">
+      <Presse idTitre="titre-presse" />
+    </div>
+  </section>
+
+  <section class="section section--douce" aria-labelledby="titre-avis">
+    <div class="conteneur">
+      <Avis idTitre="titre-avis" selection={[4]} titre="La boutique, vue par un client" />
+    </div>
+  </section>
+
+  <section class="section section--forte" aria-labelledby="titre-reseaux">
+    <div class="conteneur">
+      <Reseaux idTitre="titre-reseaux" variante="compacte" />
+    </div>
+  </section>
+
+  <section class="section section--douce" aria-labelledby="titre-infos">
+    <div class="conteneur">
+      <InfosPratiques idTitre="titre-infos" titre="Horaires et accès" />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .accueil {
+    aspect-ratio: 4 / 5;
+    object-position: center 20%;
+  }
+
+  .portraits {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  @media (min-width: 52rem) {
+    .portraits {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .portraits li {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .portraits :global(img) {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    max-width: 12rem;
+  }
+
+  .portraits__texte {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .portraits__role {
+    font-family: var(--police-cote);
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--lien);
+  }
+</style>

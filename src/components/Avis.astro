@@ -1,0 +1,155 @@
+---
+// Avis Google choisis par la boutique.
+// - variante « note » : la note Google en grand, puis les avis (accueil)
+// - variante « simple » : un titre, puis les avis (autres pages)
+//
+// Les textes viennent de src/config/avis.ts, la note et le nombre d'avis de
+// src/config/site.ts. « selection » donne les numéros des avis à afficher.
+import { avisClients } from '../config/avis';
+import { site } from '../config/site';
+
+interface Props {
+  idTitre: string;
+  selection: number[];
+  variante?: 'note' | 'simple';
+  titre?: string;
+}
+const { idTitre, selection, variante = 'simple', titre = 'Ce que nos clients en disent' } = Astro.props;
+
+const avis = selection.map((numero) => {
+  const trouve = avisClients[numero];
+  if (!trouve) throw new Error(`Avis n° ${numero} introuvable dans src/config/avis.ts`);
+  return trouve;
+});
+---
+<div class:list={['avis', `avis--${variante}`]}>
+  <div class="avis__note">
+    <p class="cote">Avis clients</p>
+    {variante === 'note' ? (
+      <h2 id={idTitre}>
+        <span class="avis__chiffre">{site.avisGoogle.note}<small>/5</small></span>
+        <span class="masque-visuel"> : </span>
+        la note que vous nous donnez
+      </h2>
+      <p>
+        {site.avisGoogle.nombre} avis sur Google, relevés en {site.avisGoogle.releve}.
+      </p>
+    ) : (
+      <h2 id={idTitre}>{titre}</h2>
+    )}
+    <a class="lien-fleche" href={site.liens.googleMaps} target="_blank" rel="noopener noreferrer">Lire les avis sur Google</a>
+  </div>
+
+  <ul class="avis__liste" data-nombre={avis.length}>
+    {avis.map((unAvis) => (
+      <li>
+        <blockquote>
+          <div class="avis__texte">
+            {unAvis.texte.map((paragraphe) => <p>{paragraphe}</p>)}
+          </div>
+          <footer>
+            <span class="avis__etoiles" aria-hidden="true">★★★★★</span>
+            <span class="masque-visuel">5 étoiles sur 5, </span>
+            {unAvis.auteur} · avis Google
+          </footer>
+        </blockquote>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .avis {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .avis__note {
+    display: grid;
+    gap: 0.8rem;
+    justify-items: start;
+    align-content: start;
+  }
+
+  .avis__chiffre {
+    display: block;
+    font-size: clamp(3rem, 9vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--lien);
+    margin-bottom: 0.3rem;
+  }
+
+  .avis__chiffre small {
+    font-size: 0.4em;
+    font-weight: 600;
+    color: var(--texte-doux);
+  }
+
+  /* Cartes de même hauteur sur une rangée : la signature se cale en bas,
+     quelle que soit la longueur de l'avis */
+  .avis__liste {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .avis__liste li {
+    display: grid;
+  }
+
+  blockquote {
+    margin: 0;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 1rem;
+    padding: 1.25rem 1.4rem;
+    background: var(--fond);
+    border-radius: var(--rayon);
+    border-left: 6px solid var(--accent);
+  }
+
+  .avis__texte {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+  }
+
+  blockquote footer {
+    font-family: var(--police-cote);
+    font-size: 0.78rem;
+    color: var(--texte-doux);
+  }
+
+  .avis__etoiles {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: var(--lien);
+    font-size: 0.95rem;
+    letter-spacing: 0.15em;
+  }
+
+  @media (min-width: 40rem) {
+    .avis__liste:not([data-nombre='1']) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    /* Sur deux colonnes, un dernier avis seul prend toute la largeur */
+    .avis__liste li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .avis__liste[data-nombre='3'] {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .avis__liste[data-nombre='3'] li:last-child {
+      grid-column: auto;
+    }
+    .avis--simple .avis__liste[data-nombre='1'] {
+      max-width: 44rem;
+    }
+  }
+</style>

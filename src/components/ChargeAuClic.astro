@@ -1,0 +1,187 @@
+---
+// Contenu tiers (carte Google Maps, agenda Calendly, vidéo Facebook) chargé seulement quand
+// le visiteur le demande : aucun cookie ni script tiers avant le clic.
+// Le choix est mémorisé sur l'appareil du visiteur pour ses prochaines visites.
+interface Props {
+  type: 'carte' | 'agenda' | 'video';
+  /** URL de l'iframe (carte, vidéo) ou de la page Calendly (agenda). */
+  url: string;
+  titre: string;
+  bouton: string;
+  /** Lien de secours, ouvert dans un nouvel onglet. */
+  lien: string;
+  libelleLien: string;
+  fournisseur: string;
+}
+const { type, url, titre, bouton, lien, libelleLien, fournisseur } = Astro.props;
+---
+<div class={`tiers tiers--${type}`} data-tiers={type} data-url={url} data-titre={titre}>
+  <div class="tiers__invite">
+    <p class="tiers__titre">{titre}</p>
+    <p class="tiers__note">
+      Ce contenu est fourni par {fournisseur}, qui peut déposer des cookies.
+      <a href="/confidentialite/">En savoir plus</a>
+    </p>
+    <div class="tiers__actions">
+      <button type="button" class="bouton bouton--plein">{bouton}</button>
+      <a href={lien} target="_blank" rel="noopener noreferrer">{libelleLien}</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const CLE = 'contenus-tiers-acceptes';
+
+  function accepte(type: string) {
+    try {
+      return (localStorage.getItem(CLE) ?? '').split(',').includes(type);
+    } catch {
+      return false;
+    }
+  }
+
+  function memoriser(type: string) {
+    try {
+      const types = new Set((localStorage.getItem(CLE) ?? '').split(',').filter(Boolean));
+      types.add(type);
+      localStorage.setItem(CLE, [...types].join(','));
+    } catch {
+      /* stockage indisponible : le choix vaudra pour cette page seulement */
+    }
+  }
+
+  function charger(bloc: HTMLElement) {
+    const { tiers: type, url, titre } = bloc.dataset;
+    if (!type || !url) return;
+    bloc.querySelector('.tiers__invite')?.remove();
+    bloc.setAttribute('data-charge', '');
+
+    if (type === 'carte' || type === 'video') {
+      const cadre = document.createElement('iframe');
+      cadre.src = url;
+      cadre.title = titre ?? '';
+      cadre.loading = 'lazy';
+      cadre.referrerPolicy = 'no-referrer-when-downgrade';
+      cadre.allowFullscreen = true;
+      if (type === 'video') cadre.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
+      bloc.append(cadre);
+      return;
+    }
+
+    const zone = document.createElement('div');
+    zone.className = 'tiers__agenda';
+    bloc.append(zone);
+    // Calendly annonce la hauteur de son contenu à chaque écran : on ajuste la
+    // zone pour éviter une barre de défilement à l'intérieur du cadre.
+    window.addEventListener('message', (message) => {
+      if (message.origin !== 'https://calendly.com') return;
+      if (message.data?.event !== 'calendly.page_height') return;
+      const hauteur = Number.parseInt(message.data.payload?.height, 10);
+      // Les premières valeurs, quasi nulles, précèdent l'affichage : on les ignore.
+      if (hauteur > 300) zone.style.height = `${hauteur}px`;
+    });
+    const script = document.createElement('script');
+    script.src = 'https://assets.calendly.com/assets/external/widget.js';
+    script.async = true;
+    script.onload = () => {
+      // @ts-expect-error : objet global fourni par le script Calendly
+      window.Calendly?.initInlineWidget({ url, parentElement: zone });
+    };
+    document.head.append(script);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-tiers]').forEach((bloc) => {
+    const type = bloc.dataset.tiers ?? '';
+    if (accepte(type)) {
+      charger(bloc);
+      return;
+    }
+    bloc.querySelector('button')?.addEventListener('click', () => {
+      memoriser(type);
+      charger(bloc);
+    });
+  });
+</script>
+
+<style>
+  .tiers {
+    display: grid;
+    border-radius: var(--rayon);
+    overflow: hidden;
+    background: var(--fond-doux);
+    color: var(--texte);
+  }
+
+  .tiers--carte {
+    min-height: 22rem;
+    height: 100%;
+  }
+
+  /* Vidéo verticale (format des reels) */
+  .tiers--video {
+    width: 100%;
+    max-width: 19rem;
+    aspect-ratio: 267 / 476;
+  }
+
+  .tiers--video :global(iframe) {
+    min-height: 0;
+    background: var(--noir, #000);
+  }
+
+  .tiers__invite {
+    display: grid;
+    gap: 0.9rem;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    border: 2px dashed var(--filet);
+    border-radius: var(--rayon);
+  }
+
+  .tiers__titre {
+    font-family: var(--police-titre);
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+
+  .tiers__note {
+    max-width: 28rem;
+    font-size: 0.92rem;
+    color: var(--texte-doux);
+  }
+
+  .tiers__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tiers :global(iframe) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 22rem;
+    border: 0;
+  }
+
+  /* Hauteurs de départ, avant que Calendly annonce celle de son contenu.
+     L'agenda empile ses colonnes sur mobile : il lui faut de la hauteur. */
+  .tiers :global(.tiers__agenda) {
+    height: 68rem;
+    background: var(--blanc);
+  }
+
+  .tiers :global(.tiers__agenda iframe) {
+    min-height: 0;
+  }
+
+  @media (min-width: 64rem) {
+    .tiers :global(.tiers__agenda) {
+      height: 46rem;
+    }
+  }
+</style>

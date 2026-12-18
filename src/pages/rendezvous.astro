@@ -1,52 +1,138 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ChargeAuClic from '../components/ChargeAuClic.astro';
+import IconeWhatsApp from '../components/IconeWhatsApp.astro';
+import { site } from '../config/site';
 ---
-<style>
-  .calendly-inline-widget {
-    height: 1000px;
-  }
-
-  @media (max-width: 600px) {
-    .calendly-inline-widget {
-      height: 100vh;
-    }
-  }
-</style>
-
-<Layout title="Prendre rendez-vous chez votre opticien à Cambrai | Marc & Cecile"
-        description="Contactez votre opticien à Cambrai Marc & Cecile : prise de RDV, infos magasin, suivi personnalisé.">
-
-  <section class="relative h-[60vh] w-full overflow-hidden">
-    <!-- Image + mask -->
-    <img
-        src="/images-optimized/boutique-interieur-3.webp"
-        alt="Showroom Marc & Cécile"
-        width={1920}
-        height={1080}
-        class="absolute inset-0 w-full h-full object-cover"
-        loading="eager"
-     />
-    <div class="absolute inset-0 bg-[var(--color-primary)] opacity-70"></div>
-
-    <!-- Contenu -->
-    <div class="relative z-10 flex items-center justify-center h-full container-max">
-      <div class="max-w-2xl text-center text-white">
-        <h1 class="text-5xl font-display mb-4 drop-shadow-lg">Envie d'une nouvelle paire ?</h1>
-        <p class="text-lg text-white/90 mb-6">Prenez rendez-vous et venez nous rencontrer</p>
-      </div>
+<Layout
+  title="Prendre rendez-vous chez votre opticien à Cambrai | Marc & Cécile"
+  description="Prenez rendez-vous en ligne chez Marc & Cécile, opticien à Cambrai : examen de vue, choix de monture ou lunettes sur mesure. Ou appelez le 09 61 00 29 10."
+  ariane={[{ nom: 'Prendre rendez-vous' }]}
+>
+  <section class="bandeau">
+    <div class="conteneur bandeau__texte">
+      <p class="cote">Du mardi au samedi</p>
+      <h1>Prendre <em>rendez-vous</em></h1>
+      <p class="chapo">
+        Choisissez un créneau en ligne, ou appelez-nous au
+        <a href={`tel:${site.telephone.lien}`}>{site.telephone.affichage}</a>.
+      </p>
     </div>
   </section>
 
-  <!-- Calendly inline widget begin -->
-  <div class="calendly-inline-widget" data-url="https://calendly.com/marcetcecile"
-       style="min-width:320px;height:1000px;"></div>
-  <script>
-    if (typeof window !== 'undefined') {
-      const script = document.createElement('script');
-      script.src = 'https://assets.calendly.com/assets/external/widget.js';
-      script.async = true;
-      document.body.appendChild(script);
-    }
-  </script>
-  <!-- Calendly inline widget end -->
+  <section class="section">
+    <div class="conteneur rdv">
+      <div class="rdv__agenda">
+        <ChargeAuClic
+          type="agenda"
+          url={site.liens.calendly}
+          titre="Choisir un créneau en ligne"
+          bouton="Afficher l’agenda"
+          lien={site.liens.calendly}
+          libelleLien="Ouvrir l’agenda dans un nouvel onglet"
+          fournisseur="Calendly"
+        />
+      </div>
+
+      <aside class="rdv__aide" aria-labelledby="titre-aide">
+        <div class="rdv__question">
+          <p class="rdv__question-titre">Une question avant de réserver ?</p>
+          <p>Envoyez-nous un message, nous vous répondrons.</p>
+          <a class="bouton bouton--plein" href={site.liens.whatsapp} target="_blank" rel="noopener noreferrer">
+            <IconeWhatsApp />
+            Écrire sur WhatsApp
+          </a>
+        </div>
+
+        <h2 id="titre-aide">Avant de venir</h2>
+        <dl class="infos">
+          <div>
+            <dt>Durée</dt>
+            <dd>
+              La durée de votre rendez-vous varie selon vos besoins : choix d’un nouvel équipement, examen de
+              vue, création de lunettes sur mesure ou adaptation aux lentilles de contact. Nous prenons le
+              temps nécessaire pour vous conseiller et vous accompagner.
+            </dd>
+          </div>
+          <div>
+            <dt>À apporter</dt>
+            <dd>
+              Pour faciliter votre prise en charge, pensez à vous munir de votre ordonnance, de votre carte
+              Vitale, de votre carte de mutuelle et de vos lunettes actuelles. Si vous portez déjà des
+              lentilles de contact, pensez également à apporter leurs références.
+            </dd>
+          </div>
+          <div>
+            <dt>Sans rendez-vous</dt>
+            <dd>
+              La prise de rendez-vous n’est pas obligatoire. Nous vous accueillons également spontanément en
+              boutique pour découvrir nos collections, essayer des montures, faire ajuster ou réparer vos
+              lunettes. La boutique est ouverte {site.horaires.jours.toLowerCase()},
+              {site.horaires.plages.join(' et ')}.
+            </dd>
+          </div>
+          <div>
+            <dt>Adresse</dt>
+            <dd>
+              {site.adresse.rue}, {site.adresse.codePostal} {site.adresse.ville}<br />
+              <a href={site.liens.googleMaps} target="_blank" rel="noopener noreferrer">Itinéraire</a>
+            </dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .bandeau .chapo a {
+    color: var(--sur-fort);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .rdv {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .rdv__aide {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .rdv__aide h2 {
+    font-size: 1.375rem;
+  }
+
+  .rdv__question {
+    display: grid;
+    gap: 0.6rem;
+    justify-items: start;
+    padding: 1.25rem 1.4rem;
+    background: var(--fond-doux);
+    border-radius: var(--rayon);
+    border-left: 6px solid var(--accent);
+  }
+
+  .rdv__question-titre {
+    font-family: var(--police-titre);
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.25;
+    color: var(--texte);
+  }
+
+  .rdv__question .bouton {
+    margin-top: 0.4rem;
+  }
+
+  @media (min-width: 64rem) {
+    .rdv {
+      grid-template-columns: 2fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+  }
+</style>

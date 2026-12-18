@@ -1,403 +1,452 @@
 ---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import IconeWhatsApp from '../components/IconeWhatsApp.astro';
+import Etapes from '../components/Etapes.astro';
+import Cotes from '../components/Cotes.astro';
+import Avis from '../components/Avis.astro';
+import Presse from '../components/Presse.astro';
+import Reseaux from '../components/Reseaux.astro';
+import InfosPratiques from '../components/InfosPratiques.astro';
+import Reparation from '../components/Reparation.astro';
+import { site } from '../config/site';
+import { photo } from '../lib/photos';
+import cecile from '../assets/equipe/cecile.jpg';
+import marc from '../assets/equipe/marc.jpg';
 
-const brandLogos = [
-  {src: '/marques/marc-et-cecile.svg', alt: 'C.CILE'},
-  {src: '/marques/kuboraum.webp', alt: 'Kuboraum'},
-  {src: '/marques/la-brique-et-la-violette.png', alt: 'La brique et la violette'},
-  {src: '/marques/theo.png', alt: 'Theo'},
-  {src: '/marques/xit.png', alt: 'XIT'},
-  {src: '/marques/very-french-gangsters.png', alt: 'XIT'},
-];
+// L'accueil montre les six premières marques illustrées ; la liste complète est sur /marques/.
+const marques = (await getCollection('marques'))
+  .filter((marque) => marque.data.photos.length > 0)
+  .sort((a, b) => a.data.ordre - b.data.ordre)
+  .slice(0, 6);
 
-const separatorSvgs = [
-  // '/brand/multi-waves.svg',
-  '/brand/checkerboard-2.svg',
-  '/brand/half-o.svg',
-  '/brand/double-eyes.svg',
-  '/brand/circle.svg',
-  '/brand/dome.svg',
-  '/brand/dots-2.svg',
-  '/brand/dots.svg',
-  '/brand/eye.svg',
-  '/brand/logo-2.svg',
-  '/brand/logo-3.svg',
-  '/brand/multi-wave-2.svg',
-  '/brand/sparkle.svg',
-  '/brand/waves.svg',
-];
-
-// Exemple à mettre dans la page Astro ou le .astro component
-const collaborators = [
+const equipe = [
   {
-    name: "Cécile",
-    role: "Opticienne diplômée",
-    photo: "/team/cecile.png",
-    desc: "Spécialiste en création de montures sur-mesure et en conseils personnalisés."
+    nom: 'Cécile',
+    role: 'Opticienne et artisan lunetière',
+    photo: cecile,
+    texte: 'Spécialiste de la création de montures sur mesure et du conseil personnalisé.',
   },
   {
-    name: "Marc",
-    role: "Opticien",
-    photo: "/team/marc.png",
-    desc: "Il vous accompagne dans le choix de vos lunettes et réalise les ajustements nécessaires."
+    nom: 'Marc',
+    role: 'Opticien et artisan lunetier',
+    photo: marc,
+    texte: 'Il vous accompagne dans le choix de vos lunettes et réalise les ajustements nécessaires.',
+  },
+];
+
+const services = [
+  {
+    href: '/surmesure/',
+    titre: 'Sur mesure',
+    texte: 'Votre monture dessinée et fabriquée dans notre atelier.',
+    couleur: 'var(--turquoise)',
+  },
+  {
+    href: '/lunettes-de-vue/',
+    titre: 'Lunettes de vue',
+    texte: 'Examen de vue sur place et montures pour tous les budgets.',
+    couleur: 'var(--bleu)',
+  },
+  {
+    href: '/solaires/',
+    titre: 'Solaires',
+    texte: 'Des solaires de créateurs, à votre vue si besoin.',
+    couleur: 'var(--marine)',
+  },
+  {
+    href: '/marques/very-french-gangsters/',
+    titre: 'Enfants',
+    texte: 'Une sélection de vue et de soleil, avec Very French Gangsters.',
+    couleur: 'var(--menthe)',
   },
 ];
 ---
-
-<Layout title="Opticien indépendant à Cambrai | Lunettes sur mesure – Marc & Cecile"
-        description="Opticien indépendant à Cambrai, Marc & Cecile: lunettes sur mesure, lentilles de contact, montures tendance et conseils personnalisés.">
-
-  <!-- === HERO SECTION === -->
-  <section class="relative h-[60vh] w-full overflow-hidden">
-    <img
-      src="/images-optimized/boutique-interieur-2.webp"
-      alt="Showroom Marc & Cécile"
-      width={1920}
-      height={1080}
-      class="absolute inset-0 w-full h-full object-cover"
-      loading="eager"
-      fetchpriority="high"
-    />
-    <div class="absolute inset-0 bg-[var(--color-primary)] opacity-70"></div>
-
-    <div class="relative z-10 flex items-center justify-center h-full container-max">
-      <div class="max-w-2xl text-center text-white">
-        <h1 class="text-5xl font-display mb-4 drop-shadow-lg">Marc & Cécile</h1>
-        <p class="text-lg text-white/90 mb-6">
-          Opticien artisan lunetier — showroom stylisé et fabrication sur-mesure au cœur de Cambrai.
+<Layout
+  title="Opticien à Cambrai, lunettes sur mesure | Marc & Cécile"
+  description="Marc & Cécile, opticien indépendant et artisan lunetier à Cambrai : examen de vue, montures de créateurs et lunettes fabriquées sur mesure dans notre atelier."
+>
+  <section class="hero">
+    <span data-decor="hero" aria-hidden="true"></span>
+    <div class="conteneur hero__grille">
+      <div class="hero__texte">
+        <p class="cote">{site.adresse.rue} · {site.ville}</p>
+        <h1>Opticien &amp; <em>artisan lunetier</em> à Cambrai</h1>
+        <p class="chapo">
+          Montures de créateurs, examen de vue, et des lunettes fabriquées dans notre atelier, à votre mesure.
         </p>
-        <!--<a href="/contact" class="btn-primary">Prendre rendez-vous</a>-->
-        <!-- Début de widget de lien Calendly -->
-        <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-        <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-        <button
-            type="button"
-            onclick="Calendly.initPopupWidget({url: 'https://calendly.com/marcetcecile'});return false;"
-            class="btn-glass-white"
-        >
-          Prendre rendez-vous
-        </button>
-        <!-- Fin de widget de lien Calendly -->
+        <div class="hero__actions">
+          <a class="bouton" href="/rendezvous/">Prendre rendez-vous</a>
+          <a class="hero__avis" href={site.liens.googleMaps} target="_blank" rel="noopener noreferrer">
+            <span class="hero__note"><span aria-hidden="true">★</span> {site.avisGoogle.note}</span>
+            <span>{site.avisGoogle.nombre} avis sur Google</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mosaique" aria-hidden="true">
+        <i class="case case--menthe"><span class="forme" style="--masque:url('/brand/eye.svg')"></span></i>
+        <i class="case case--photo case--arche">
+          <Image src={photo('boutique-interieur-2')} alt="" widths={[200, 400]} sizes="(min-width: 52rem) 11rem, 30vw" loading="eager" />
+        </i>
+        <i class="case case--turquoise case--quart-hd"></i>
+        <i class="case case--blanc"><span class="forme" style="--masque:url('/brand/checkerboard.svg')"></span></i>
+        <i class="case case--photo case--rond">
+          <Image src={photo('theo-1')} alt="" widths={[200, 400]} sizes="(min-width: 52rem) 11rem, 30vw" loading="eager" />
+        </i>
+        <i class="case case--marine"><span class="forme" style="--masque:url('/brand/sparkle.svg')"></span></i>
+        <i class="case case--marine case--demi-bas"></i>
+        <i class="case case--turquoise"><span class="forme" style="--masque:url('/brand/waves.svg')"></span></i>
+        <i class="case case--photo case--quart-hg">
+          <Image src={photo('facade')} alt="" widths={[200, 400]} sizes="(min-width: 52rem) 11rem, 30vw" loading="eager" />
+        </i>
       </div>
     </div>
   </section>
 
-  <!-- === BANDEAU DE LOGOS === -->
-  <section
-      class="relative -mt-8 z-20 bg-white/100 backdrop-blur-sm shadow-lg rounded-xl px-8 py-4 mx-auto
-         flex flex-wrap justify-center items-center gap-10 max-w-5xl">
-    {brandLogos.map(logo => (
-        <img src={logo.src} alt={logo.alt}
-             class="h-16 w-auto opacity-70 hover:opacity-100 transition"
-             loading="lazy"
-             width="120"
-             height="64"/>
-    ))}
+  <section class="section section--douce" aria-labelledby="titre-services">
+    <div class="conteneur">
+      <h2 id="titre-services" class="masque-visuel">Nos services</h2>
+      <div class="tuiles">
+        {services.map((service) => (
+          <a class="tuile" href={service.href} style={`--tuile:${service.couleur}`}>
+            <h3>{service.titre}</h3>
+            <p>{service.texte}</p>
+          </a>
+        ))}
+      </div>
+    </div>
   </section>
 
-  <main class="relative flex flex-col items-center">
-    <div class="w-full max-w-7xl px-6 md:px-10 xl:px-16">
-
-
-      <!--BOUTIQUE SECTION-->
-      <div class="container-max">
-        <!-- SECTION 1: La boutique avec carrousel -->
-        <section class="py-16 flex flex-col md:flex-row items-center gap-10 relative" style="overflow:visible;">
-          <img src={separatorSvgs[3 % separatorSvgs.length]} alt="Décor graphique" class="floating-svg absolute top-0 left-0 w-16 h-16 md:w-24 md:h-24 opacity-40 pointer-events-none icon-contour-3" style="transform: translate(-40%,-40%);" width="710" height="210" />
-          <div class="flex-1 text-center flex flex-col items-center justify-center bg-white/80 rounded-xl p-8">
-            <h2 class="text-3xl font-bold text-[var(--color-primary)] mb-4">La boutique</h2>
-            <p class="text-gray-700 leading-relaxed max-w-prose">
-              Découvrez notre boutique en plein centre de Cambrai: un espace lumineux et chaleureux, décoré par des artistes locaux.
-              Notre sélection s’adapte à tous les besoins: des montures accessibles, de grandes marques créateurs, et la possibilité de concevoir votre paire unique, réalisée sur-mesure avec vous.
-            </p>
-          </div>
-          <div class="flex-1 w-full h-80 flex items-center justify-center relative rounded-lg shadow-md overflow-hidden">
-            <div id="carousel-1" class="relative w-full h-80">
-              <picture>
-                <source media="(max-width: 768px)" srcset="/images-optimized/facade-mobile.webp" />
-                <img src="/images-optimized/facade.webp" alt="La boutique" class="carrousel-img absolute inset-0 m-auto object-cover rounded-lg shadow-md transition-opacity duration-700 opacity-100 z-10" style="pointer-events:none;" data-idx="0" loading="lazy" width="800" height="600" />
-              </picture>
-              <picture>
-                <source media="(max-width: 768px)" srcset="/images-optimized/boutique-interieur-1-mobile.webp" />
-                <img src="/images-optimized/boutique-interieur-1.webp" alt="La boutique" class="carrousel-img absolute inset-0 m-auto object-cover rounded-lg shadow-md transition-opacity duration-700 opacity-0 z-0" style="pointer-events:none;" data-idx="1" loading="lazy" width="800" height="600" />
-              </picture>
-              <picture>
-                <source media="(max-width: 768px)" srcset="/images-optimized/boutique-interieur-2-mobile.webp" />
-                <img src="/images-optimized/boutique-interieur-2.webp" alt="La boutique" class="carrousel-img absolute inset-0 m-auto object-cover rounded-lg shadow-md transition-opacity duration-700 opacity-0 z-0" style="pointer-events:none;" data-idx="2" loading="lazy" width="800" height="600" />
-              </picture>
-              <picture>
-                <source media="(max-width: 768px)" srcset="/images-optimized/boutique-interieur-3-mobile.webp" />
-                <img src="/images-optimized/boutique-interieur-3.webp" alt="La boutique" class="carrousel-img absolute inset-0 m-auto object-cover rounded-lg shadow-md transition-opacity duration-700 opacity-0 z-0" style="pointer-events:none;" data-idx="3" loading="lazy" width="800" height="600" />
-              </picture>
-              <script type="module">
-                (() => {
-                  const images = document.querySelectorAll('#carousel-1 .carrousel-img');
-                  let current = 0;
-                  function show(idx) {
-                    images.forEach((img, i) => {
-                      img.classList.toggle('opacity-100', i === idx);
-                      img.classList.toggle('z-10', i === idx);
-                      img.classList.toggle('opacity-0', i !== idx);
-                      img.classList.toggle('z-0', i !== idx);
-                    });
-                  }
-                  function next() {
-                    current = (current + 1) % images.length;
-                    show(current);
-                  }
-                  setInterval(next, 3500);
-                  show(current);
-                })();
-              </script>
-            </div>
-          </div>
-        </section>
-        <div class="w-full flex justify-center my-4">
-          <img src={separatorSvgs[0 % separatorSvgs.length]} alt="Séparateur graphique" class="h-8 md:h-12 w-auto opacity-80" loading="lazy" width="710" height="210" />
-        </div>
-        <!-- SECTION 2: Salle d’examen -->
-        <section class="py-16 flex flex-col md:flex-row-reverse items-center gap-10 relative" style="overflow:visible;">
-          <img src={separatorSvgs[4 % separatorSvgs.length]} alt="Décor graphique" class="floating-svg absolute bottom-0 right-0 w-16 h-16 md:w-24 md:h-24 opacity-40 pointer-events-none icon-contour-0" style="transform: translate(40%,40%);" width="710" height="210" />
-          <div class="flex-1 text-center flex flex-col items-center justify-center bg-white/80 rounded-xl p-8">
-            <h2 class="text-3xl font-bold text-[var(--color-primary)] mb-4">Salle d’examen</h2>
-            <p class="text-gray-700 leading-relaxed max-w-prose">
-              Bénéficiez d’un suivi précis de votre vue grâce à notre salle d’examen entièrement équipée. Faites contrôler régulièrement votre vision pour assurer le confort optimal de vos lunettes. Nos opticiens formés réalisent votre examen de vue et le renouvellement de votre ordonnance, et vous accompagnent dans le choix de votre nouvelle monture si besoin.
-            </p>
-          </div>
-          <img src="/images-optimized/salle-exam.webp" alt="Salle d'examen" width={800} height={600} class="flex-1 w-full h-80 object-cover rounded-lg shadow-md" loading="lazy"  />
-        </section>
-        <div class="w-full flex justify-center my-4">
-          <img src={separatorSvgs[1 % separatorSvgs.length]} alt="Séparateur graphique" class="h-8 md:h-12 w-auto opacity-80" loading="lazy" width="710" height="210" />
-        </div>
-        <!-- SECTION 3: Nos collections -->
-        <section class="py-16 flex flex-col md:flex-row items-center gap-10 relative" style="overflow:visible;">
-          <img src={separatorSvgs[3 % separatorSvgs.length]} alt="Décor graphique" class="floating-svg absolute top-0 left-0 w-16 h-16 md:w-24 md:h-24 opacity-40 pointer-events-none icon-contour-3" style="transform: translate(-40%,-40%);" width="710" height="210" />
-          <div class="flex-1 text-center flex flex-col items-center justify-center bg-white/80 rounded-xl p-8">
-            <h2 class="text-3xl font-bold text-[var(--color-primary)] mb-4">Nos collections</h2>
-            <p class="text-gray-700 leading-relaxed max-w-prose">
-              Découvrez un large choix de marques de lunetiers, dont notre fierté: Marc & Cécile, notre collection maison, imaginée et fabriquée directement dans notre boutique à Cambrai. Nous proposons également des griffes reconnues, chacune avec une identité forte: Kuboraum, Théo, XIT, La Fabrique et La Violette.
-            </p>
-          </div>
-          <div class="flex-1 w-full h-80 flex items-center justify-center relative rounded-lg shadow-md overflow-hidden">
-            <div id="carousel-0" class="relative w-full h-80">
-              <img src="/images-optimized/c-cile-1.webp" alt="C.Cile" width={800} height={600} class="carrousel-img absolute inset-0 m-auto object-cover rounded-lg shadow-md transition-opacity duration-700 opacity-100 z-10" style="pointer-events:none;" data-idx="0" loading="lazy"  />
-              <img src="/images-optimized/kuboraum-1.webp" alt="Kubaurom" width={800} height={600} class="carrousel-img absolute inset-0 m-auto object-cover rounded-lg shadow-md transition-opacity duration-700 opacity-0 z-0" style="pointer-events:none;" data-idx="1" loading="lazy"  />
-              <img src="/images-optimized/theo-1.webp" alt="Theo" width={800} height={600} class="carrousel-img absolute inset-0 m-auto object-cover rounded-lg shadow-md transition-opacity duration-700 opacity-0 z-0" style="pointer-events:none;" data-idx="2" loading="lazy"  />
-              <img src="/images-optimized/xit-1.webp" alt="Xit" width={800} height={600} class="carrousel-img absolute inset-0 m-auto object-cover rounded-lg shadow-md transition-opacity duration-700 opacity-0 z-0" style="pointer-events:none;" data-idx="3" loading="lazy"  />
-              <img src="/images-optimized/la-brique-et-la-violette-1.webp" alt="La brique et la violette" width={800} height={600} class="carrousel-img absolute inset-0 m-auto object-cover rounded-lg shadow-md transition-opacity duration-700 opacity-0 z-0" style="pointer-events:none;" data-idx="4" loading="lazy"  />
-              <img src="/images-optimized/c-cile-2.webp" alt="C.Cile" width={800} height={600} class="carrousel-img absolute inset-0 m-auto object-cover rounded-lg shadow-md transition-opacity duration-700 opacity-0 z-0" style="pointer-events:none;" data-idx="5" loading="lazy"  />
-              <img src="/images-optimized/kuboraum-2.webp" alt="Kubaurom" width={800} height={600} class="carrousel-img absolute inset-0 m-auto object-cover rounded-lg shadow-md transition-opacity duration-700 opacity-0 z-0" style="pointer-events:none;" data-idx="6" loading="lazy"  />
-              <img src="/images-optimized/theo-2.webp" alt="Theo" width={800} height={600} class="carrousel-img absolute inset-0 m-auto object-cover rounded-lg shadow-md transition-opacity duration-700 opacity-0 z-0" style="pointer-events:none;" data-idx="7" loading="lazy"  />
-              <img src="/images-optimized/xit-2.webp" alt="Xit" width={800} height={600} class="carrousel-img absolute inset-0 m-auto object-cover rounded-lg shadow-md transition-opacity duration-700 opacity-0 z-0" style="pointer-events:none;" data-idx="8" loading="lazy"  />
-              <img src="/images-optimized/la-brique-et-la-violette-2.webp" alt="La brique et la violette" width={800} height={600} class="carrousel-img absolute inset-0 m-auto object-cover rounded-lg shadow-md transition-opacity duration-700 opacity-0 z-0" style="pointer-events:none;" data-idx="9" loading="lazy"  />
-              <img src="/images-optimized/la-brique-et-la-violette-3.webp" alt="La brique et la violette" width={800} height={600} class="carrousel-img absolute inset-0 m-auto object-cover rounded-lg shadow-md transition-opacity duration-700 opacity-0 z-0" style="pointer-events:none;" data-idx="10" loading="lazy"  />
-              <script type="module">
-                (() => {
-                  const images = document.querySelectorAll('#carousel-0 .carrousel-img');
-                  let current = 0;
-                  function show(idx) {
-                    images.forEach((img, i) => {
-                      img.classList.toggle('opacity-100', i === idx);
-                      img.classList.toggle('z-10', i === idx);
-                      img.classList.toggle('opacity-0', i !== idx);
-                      img.classList.toggle('z-0', i !== idx);
-                    });
-                  }
-                  function next() {
-                    current = (current + 1) % images.length;
-                    show(current);
-                  }
-                  setInterval(next, 3500);
-                  show(current);
-                })();
-              </script>
-            </div>
-          </div>
-        </section>
-        <div class="w-full flex justify-center my-4">
-          <img src={separatorSvgs[2 % separatorSvgs.length]} alt="Séparateur graphique" class="h-8 md:h-12 w-auto opacity-80" loading="lazy" width="710" height="210" />
-        </div>
-        <!-- SECTION 4: Pour les plus jeunes -->
-        <section class="py-16 flex flex-col md:flex-row items-center gap-10 relative" style="overflow:visible;">
-          <img src={separatorSvgs[3 % separatorSvgs.length]} alt="Décor graphique" class="floating-svg absolute top-0 left-0 w-16 h-16 md:w-24 md:h-24 opacity-40 pointer-events-none icon-contour-3" style="transform: translate(-40%,-40%);" width="710" height="210" />
-          <div class="flex-1 text-center flex flex-col items-center justify-center bg-white/80 rounded-xl p-8">
-            <h2 class="text-3xl font-bold text-[var(--color-primary)] mb-4">Et pour les plus jeunes</h2>
-            <p class="text-gray-700 leading-relaxed max-w-prose">
-              Nous proposons une sélection spécialement conçue pour les enfants, en partenariat avec Very French Gangsters. Vous trouverez un large choix de lunettes de vue et solaires, adaptées à tous les âges, avec de nombreuses formes et couleurs pour plaire à chaque enfant.
-            </p>
-          </div>
-          <div class="flex-1 w-full h-80 flex items-center justify-center relative rounded-lg shadow-md overflow-hidden">
-            <div id="carousel-2" class="relative w-full h-80">
-              <img src="/images-optimized/very-french-gangsters-1.webp" alt="Very french gangsters" width={800} height={600} class="carrousel-img absolute inset-0 m-auto object-cover rounded-lg shadow-md transition-opacity duration-700 opacity-100 z-10" style="pointer-events:none;" data-idx="0" loading="lazy"  />
-              <img src="/images-optimized/very-french-gangsters-2.webp" alt="Very french gangsters" width={800} height={600} class="carrousel-img absolute inset-0 m-auto object-cover rounded-lg shadow-md transition-opacity duration-700 opacity-0 z-0" style="pointer-events:none;" data-idx="1" loading="lazy"  />
-              <img src="/images-optimized/very-french-gangsters-3.webp" alt="Very french gangsters" width={800} height={600} class="carrousel-img absolute inset-0 m-auto object-cover rounded-lg shadow-md transition-opacity duration-700 opacity-0 z-0" style="pointer-events:none;" data-idx="2" loading="lazy"  />
-              <script type="module">
-                (() => {
-                  const images = document.querySelectorAll('#carousel-2 .carrousel-img');
-                  let current = 0;
-                  function show(idx) {
-                    images.forEach((img, i) => {
-                      img.classList.toggle('opacity-100', i === idx);
-                      img.classList.toggle('z-10', i === idx);
-                      img.classList.toggle('opacity-0', i !== idx);
-                      img.classList.toggle('z-0', i !== idx);
-                    });
-                  }
-                  function next() {
-                    current = (current + 1) % images.length;
-                    show(current);
-                  }
-                  setInterval(next, 3500);
-                  show(current);
-                })();
-              </script>
-            </div>
-          </div>
-        </section>
+  <section class="section" aria-labelledby="titre-boutique">
+    <div class="conteneur duo">
+      <div class="duo__texte">
+        <p class="cote">La boutique</p>
+        <h2 id="titre-boutique">Un lieu lumineux, en plein centre de Cambrai</h2>
+        <p>
+          Un espace chaleureux, décoré par des artistes locaux. Notre sélection s’adapte à tous les besoins :
+          des montures accessibles, de grandes marques de créateurs, et la possibilité de concevoir votre paire
+          unique, réalisée sur mesure avec vous.
+        </p>
+        <p>
+          Notre salle d’examen est entièrement équipée : nous contrôlons votre vue, renouvelons votre
+          ordonnance et vous accompagnons dans le choix de votre nouvelle monture.
+        </p>
+        <a class="lien-fleche" href="/la-boutique/">Découvrir la boutique</a>
       </div>
+      <div class="galerie">
+        <Image class="photo" src={photo('facade')} alt="Façade bleue de la boutique Marc & Cécile, avenue de la Victoire" widths={[480, 800, 1200]} sizes="(min-width: 52rem) 34rem, 100vw" />
+        <Image class="photo" src={photo('boutique-interieur-1')} alt="Comptoir d’accueil de la boutique, avec l’enseigne lumineuse Marc & Cécile" widths={[320, 480, 800]} sizes="(min-width: 52rem) 17rem, 50vw" />
+        <Image class="photo" src={photo('salle-exam')} alt="Salle d’examen de vue et son équipement" widths={[320, 370]} sizes="(min-width: 52rem) 17rem, 50vw" />
+      </div>
+    </div>
+  </section>
 
-
-      <!--EQUIPE SECTION -->
-      <section class="container mx-auto py-16 bg-white/80 rounded-xl p-8" id="equipe">
-        <h2 class="text-3xl md:text-4xl font-bold text-center text-[var(--color-primary)] mb-12">L’équipe</h2>
-        <div class="flex flex-wrap gap-10 justify-center max-w-10xl mx-auto">
-          {collaborators.map(person => (
-              <div class="flex flex-col items-center text-center relative group">
-                <div class="relative mb-4 flex items-center justify-center">
-                  {/* Cadres SVGs */}
-                  <svg viewBox="0 0 130 130" class="absolute -top-5 -left-5 w-36 h-36 pointer-events-none select-none z-0" style="color: var(--color-primary, #B5838D); transform: rotate(-2deg);" fill="none" stroke="currentColor" stroke-width="4">
-                    <path d="M12 22 Q8 12 22 12 L108 8 Q124 6 124 24 L120 112 Q124 124 108 124 L24 122 Q6 124 10 108 Z" stroke-linejoin="round" stroke-dasharray="7 8" />
-                  </svg>
-                  <svg viewBox="0 0 130 130" class="absolute -top-2 -left-2 w-36 h-36 pointer-events-none select-none z-0"
-                       style="color: var(--color-secondary, #6D6875); transform: rotate(1.5deg);"
-                       fill="none"
-                       stroke="currentColor"
-                       stroke-width="10">
-                    <path d="M16 18 Q12 8 28 14 L112 12 Q122 12 120 26 L124 114 Q122 122 112 124 L26 118 Q8 122 14 112 Z"/>
-                  </svg>
-                  <svg viewBox="0 0 130 130" class="absolute top-0 left-0 w-36 h-36 pointer-events-none select-none z-0" style="color: var(--color-primary, #B5838D); transform: rotate(3deg);" fill="none" stroke="currentColor" stroke-width="2.3">
-                    <path d="M18 19 Q15 11 25 18 L110 16 Q119 15 118 27 L121 115 Q123 125 110 123 L25 123 Q10 124 13 114 Z" stroke-dasharray="9 7" />
-                  </svg>
-                  {/* Image */}
-                  <img src={person.photo} alt={person.name} width={256} height={256} class="relative z-10 w-32 h-32 rounded-xl object-cover shadow-lg border-4 border-white" loading="lazy"  />
-                </div>
-                <div>
-                  <h3 class="text-[var(--color-primary)] font-semibold text-xl mb-1">{person.name}</h3>
-                  <p class="text-gray-600 text-sm max-w-xs break-words">{person.desc}</p>                </div>
-              </div>
-          ))}
+  <section class="section section--forte" aria-labelledby="titre-surmesure">
+    <div class="conteneur">
+      <div class="duo surmesure">
+        <div class="duo__texte">
+          <p class="cote">Fabriqué à Cambrai</p>
+          <h2 id="titre-surmesure">Votre paire de lunettes sur mesure</h2>
+          <p class="chapo">
+            Nous sommes aussi artisans lunetiers. Venez avec une idée : nous prenons vos mesures, imprimons un
+            prototype et fabriquons votre monture dans l’atelier.
+          </p>
+          <a class="bouton" href="/surmesure/">Découvrir le sur-mesure</a>
         </div>
-      </section>
+        <div class="surmesure__dessin"><Cotes /></div>
+      </div>
+      <Etapes variante="resume" />
+    </div>
+  </section>
 
-      <!-- Section Réseaux Sociaux -->
-      <section class="flex flex-col items-center justify-center py-14 bg-white/80 rounded-xl p-8">
-        <h2 class="text-3xl font-bold text-[var(--color-primary)] mb-6 text-center">
-          Suivez-nous sur les réseaux !
-        </h2>
-        <div class="text-center mb-6">
-          Ne loupez rien de notre actualité, des nouveautés en boutique aux événements spéciaux en nous suivant sur votre réseau social favoris.
-        </div>
-        <div class="flex flex-row gap-16 items-center mb-8">
-          <!-- Icône Facebook -->
-          <a
-              href="https://www.facebook.com/p/Marc-et-C%C3%A9cile-61575878759493/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Facebook Marc et Cécile"
-              class="group hover:scale-110 transition"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"
-                 class="w-16 h-16 text-[#1877f3] group-hover:text-[var(--color-secondary)] transition">
-              <path
-                  d="M22.675 0h-21.35C.598 0 0 .598 0 1.326v21.348C0 23.402.598 24 1.326 24h11.495V14.709h-3.13v-3.637h3.13V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.797.142v3.24h-1.918c-1.504 0-1.797.715-1.797 1.763v2.31h3.587l-.467 3.637h-3.12V24h6.116C23.402 24 24 23.402 24 22.674V1.326C24 .598 23.402 0 22.675 0"/>
-            </svg>
-          </a>
-
-          <!-- Icône Instagram -->
-          <a
-              href="https://www.instagram.com/marc_et_cecile/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram Marc et Cécile"
-              class="group hover:scale-110 transition"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"
-                 class="w-16 h-16 text-[#e1306c] group-hover:text-[var(--color-secondary)] transition">
-              <path
-                  d="M12 2.163c3.204 0 3.584.012 4.85.07 1.206.058 1.793.25 2.216.415a4.602 4.602 0 0 1 1.604.965c.423.423.748.944.965 1.604.165.423.357 1.01.415 2.216.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.058 1.206-.25 1.793-.415 2.216a4.602 4.602 0 0 1-.965 1.604c-.423.423-.944.748-1.604.965-.423.165-1.01.357-2.216.415-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.206-.058-1.793-.25-2.216-.415a4.602 4.602 0 0 1-1.604-.965 4.602 4.602 0 0 1-.965-1.604c-.165-.423-.357-1.01-.415-2.216C2.175 15.797 2.163 15.417 2.163 12s.012-3.584.07-4.85c.058-1.206.25-1.793.415-2.216a4.602 4.602 0 0 1 .965-1.604A4.602 4.602 0 0 1 5.217 2.648c.423-.165 1.01-.357 2.216-.415C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.012 7.052.07 5.775.128 4.833.316 4.057.55a6.875 6.875 0 0 0-2.487 1.133A6.875 6.875 0 0 0 .55 4.057C.316 4.833.128 5.775.07 7.052.012 8.332 0 8.741 0 12c0 3.259.012 3.668.07 4.948.058 1.277.246 2.219.48 2.995a6.875 6.875 0 0 0 1.133 2.487c.392.392.847.74 1.349.992a6.875 6.875 0 0 0 2.487 1.133c.776.234 1.718.422 2.995.48C8.332 23.988 8.741 24 12 24c3.259 0 3.668-.012 4.948-.07 1.277-.058 2.219-.246 2.995-.48a6.875 6.875 0 0 0 2.487-1.133 6.875 6.875 0 0 0 1.133-2.487c.234-.776.422-1.718.48-2.995.058-1.28.07-1.689.07-4.948 0-3.259-.012-3.668-.07-4.948-.058-1.277-.246-2.219-.48-2.995a6.875 6.875 0 0 0-1.133-2.487A6.875 6.875 0 0 0 19.943.55c-.776-.234-1.718-.422-2.995-.48C15.668.012 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.999 3.999 3.999 0 0 1 0 7.999zm6.406-11.845a1.44 1.44 0 1 0 0 2.882 1.44 1.44 0 0 0 0-2.882z"/>
-            </svg>
-          </a>
-        </div>
-      </section>
-
-      <section class="relative bg-[var(--color-primary)/10] py-12 md:py-20 overflow-hidden bg-white/80 rounded-xl p-8">
-        <!-- Décoration subtile en background -->
-        <div class="absolute inset-0 bg-gradient-to-tr from-white/5 to-[var(--color-primary)/5] pointer-events-none"></div>
-
-        <div class="container-max grid gap-16 md:grid-cols-2 items-center relative z-10">
-
-          <!-- Texte / adresse -->
-          <div class="flex flex-col gap-6">
-            <h2 class="text-4xl font-bold text-[var(--color-primary)] mb-2">Notre boutique</h2>
-            <p class="text-gray-700 text-lg leading-relaxed">
-              <span class="font-semibold">Marc & Cécile Opticiens</span><br/>
-              23 Av. de la Victoire<br/>
-              59400 Cambrai<br/>
-              France
-            </p>
-            <p class="text-gray-600 text-base">
-              Du Mardi au Samedi<br/>
-              10h00 - 12h30<br/>
-              13h30 - 19h00<br/><br/>
-              Fermé les Dimanches, Lundis et jours fériés.
-            </p>
-
-            <div class="flex flex-wrap gap-4 items-center mt-4">
-              <a href="tel:+33961002910"
-                 class="inline-flex items-center gap-2 text-[var(--color-primary)] hover:underline">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
-                     stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M3 5h2l2 7-2 4 5 5 4-2 7 2v2a2 2 0 01-2 2h-2a19 19 0 01-14-14V5z"/>
-                </svg>
-                09 61 00 29 10
-              </a>
-              <a href="mailto:contact@marcetcecile.fr"
-                 class="inline-flex items-center gap-2 text-[var(--color-primary)] hover:underline">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
-                     stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M16 12h2a2 2 0 012 2v6H4v-6a2 2 0 012-2h2m4-4v4m0 0l-4-4m4 4l4-4"/>
-                </svg>
-                contact@marcetcecile.fr
-              </a>
-            </div>
-
-            <a href="https://maps.app.goo.gl/ADMNBrK8LL8rerjSA"
-               target="_blank"
-               class="btn-secondary mt-6 w-max inline-flex items-center gap-2 transition hover:scale-105">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M17.657 16.657L13.414 12.414a4 4 0 10-5.657 5.657l4.243 4.243a4 4 0 005.657-5.657z"/>
-              </svg>
-              Voir sur Google Maps
+  <section class="section" aria-labelledby="titre-marques">
+    <div class="conteneur">
+      <div class="entete-section">
+        <p class="cote">Les collections</p>
+        <h2 id="titre-marques">Des marques de créateurs, choisies une à une</h2>
+        <p class="chapo">
+          C.CILE, notre collection maison fabriquée dans la boutique, et des lunetiers à l’identité forte.
+        </p>
+      </div>
+      <ul class="marques">
+        {marques.map((marque) => (
+          <li>
+            <a href={`/marques/${marque.id}/`}>
+              <Image src={marque.data.photos[0].src} alt="" widths={[240, 400, 560]} sizes="(min-width: 52rem) 17rem, 50vw" />
+              <span>{marque.data.nom.split(',')[0]}</span>
             </a>
-          </div>
-
-          <!-- Carte Google Map -->
-          <div class="w-full h-96 md:h-[32rem] rounded-2xl shadow-2xl overflow-hidden border border-white/20">
-            <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2555.3088747085694!2d3.2312529765528955!3d50.17406100722598!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c2bb25846bdc77%3A0x2160eb5f42a18130!2sMARC%26CECILE%20-%20OPTICIENS!5e0!3m2!1sfr!2sfr!4v1762286124829!5m2!1sfr!2sfr"
-                title="Carte Google Maps" width="100%" height="100%" class="border-0"
-                allowfullscreen="" loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-          </div>
-
-        </div>
-      </section>
+          </li>
+        ))}
+      </ul>
+      <p class="marques__suite"><a class="lien-fleche" href="/marques/">Toutes les marques</a></p>
     </div>
-  </main>
+  </section>
 
+  <section class="section section--douce" aria-labelledby="titre-avis">
+    <div class="conteneur">
+      <Avis idTitre="titre-avis" variante="note" selection={[3, 2, 1]} />
+    </div>
+  </section>
 
+  <section class="section" aria-labelledby="titre-equipe">
+    <div class="conteneur">
+      <div class="entete-section">
+        <p class="cote">L’équipe</p>
+        <h2 id="titre-equipe">Marc et Cécile vous accueillent</h2>
+      </div>
+      <ul class="equipe">
+        {equipe.map((personne) => (
+          <li>
+            <Image class="photo" src={personne.photo} alt={`Portrait de ${personne.nom}`} widths={[160, 320]} sizes="10rem" />
+            <div>
+              <h3>{personne.nom}</h3>
+              <p class="equipe__role">{personne.role}</p>
+              <p>{personne.texte}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--forte" aria-labelledby="titre-reseaux">
+    <div class="conteneur">
+      <Reseaux idTitre="titre-reseaux" />
+    </div>
+  </section>
+
+  <section class="section section--douce" aria-labelledby="titre-presse">
+    <div class="conteneur">
+      <Presse idTitre="titre-presse" />
+    </div>
+  </section>
+
+  <Reparation />
+
+  <section class="section" aria-labelledby="titre-infos">
+    <div class="conteneur">
+      <InfosPratiques idTitre="titre-infos" />
+    </div>
+  </section>
+
+  <section class="section section--forte" aria-labelledby="titre-rdv">
+    <div class="conteneur appel">
+      <div class="entete-section" style="margin:0">
+        <h2 id="titre-rdv">Envie d’une nouvelle paire ?</h2>
+        <p class="chapo">Prenez rendez-vous en ligne, ou passez nous voir du mardi au samedi.</p>
+      </div>
+      <div class="appel__actions">
+        <a class="bouton" href="/rendezvous/">Prendre rendez-vous</a>
+        <a class="bouton bouton--contour" href={`tel:${site.telephone.lien}`}>{site.telephone.affichage}</a>
+        <a class="bouton bouton--contour" href={site.liens.whatsapp} target="_blank" rel="noopener noreferrer">
+          <IconeWhatsApp />
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .hero {
+    position: relative;
+    background: var(--fond-fort);
+    color: var(--sur-fort);
+    padding-block: clamp(2rem, 6vw, 4.5rem) clamp(2.5rem, 7vw, 5rem);
+    overflow: hidden;
+  }
+
+  .hero__grille {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .hero__texte {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  .hero .cote {
+    color: var(--accent);
+  }
+
+  .hero .chapo {
+    color: var(--sur-fort-doux);
+    max-width: 32rem;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    align-items: center;
+    margin-top: 0.25rem;
+  }
+
+  .hero__avis {
+    display: grid;
+    line-height: 1.25;
+    color: var(--sur-fort);
+    font-size: 0.92rem;
+    text-underline-offset: 0.2em;
+  }
+
+  .hero__note {
+    font-family: var(--police-titre);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--accent);
+  }
+
+  /* Mosaïque : les formes de la fresque de la boutique */
+  .mosaique {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    width: 100%;
+    max-width: 22rem;
+    justify-self: center;
+  }
+
+  .case {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+
+  .case .forme {
+    width: 78%;
+  }
+
+  .case :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .case--menthe { background: var(--menthe); color: var(--marine); }
+  .case--turquoise { background: var(--accent); color: var(--bleu); }
+  .case--blanc { background: var(--blanc); color: var(--bleu); }
+  .case--marine { background: var(--marine); color: var(--menthe); }
+  .case--arche { border-radius: 999px 999px 0 0; }
+  .case--rond { border-radius: 50%; }
+  .case--quart-hd { border-radius: 0 100% 0 0; }
+  .case--quart-hg { border-radius: 100% 0 0 0; }
+  .case--demi-bas { border-radius: 0 0 999px 999px; }
+
+  @media (min-width: 52rem) {
+    .hero__grille {
+      grid-template-columns: 1.25fr 1fr;
+    }
+    .mosaique {
+      max-width: 26rem;
+      justify-self: end;
+    }
+  }
+
+  .surmesure {
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .surmesure__dessin {
+    max-width: 26rem;
+    width: 100%;
+    justify-self: center;
+  }
+
+  .marques {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .marques a {
+    display: grid;
+    gap: 0.6rem;
+    color: var(--texte);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .marques :global(img) {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--rayon);
+    transition: transform 0.2s ease;
+  }
+
+  .marques a:hover :global(img) {
+    transform: scale(0.97);
+  }
+
+  .marques a:hover span {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+  }
+
+  .marques__suite {
+    margin-top: 1.75rem;
+  }
+
+  @media (min-width: 40rem) {
+    .marques {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .marques {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+
+  .equipe {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .equipe li {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 1.25rem;
+    align-items: center;
+  }
+
+  .equipe :global(img) {
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+
+  .equipe__role {
+    font-family: var(--police-cote);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--lien);
+    margin-block: 0.15rem 0.4rem;
+  }
+
+  @media (min-width: 52rem) {
+    .equipe {
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+    .equipe li {
+      grid-template-columns: 9rem 1fr;
+    }
+  }
+</style>
